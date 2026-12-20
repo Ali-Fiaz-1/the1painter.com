@@ -1,0 +1,15 @@
+* Redesigned the1painter.com home page on Next.js with GSAP and smooth scrolling, keeping the purple brand, with every section following the old site's content
+* Built the banner at full screen height with the "Beautiful homes start with the right professional" heading, a trust strip and a once-per-visit intro
+* Made the services showcase on a white section, with 9 services, glass effect, auto-cycling photos and a detail card
+* Added the "Our standard" checklist section with the 5-year warranty note, and the 4-step process as stacked scroll cards
+* Added a pinned right-to-left scrolling projects gallery using the client's own photos (swipe strip on phones)
+* Built the wall-colour tester on the real room video: only the wall changes colour, not the people
+* Added the 3 original Google reviews as Google-style cards with the "G" logo, stars and dates, with all sample reviews removed
+* Added a training videos section with a "Load more" button (8 videos), a 12-community list with hover arrow, and an 8-question FAQ
+* Built the closing "Let's talk" section: pick a project type and community, then go to the booking page or call 918-800-2714
+* Made 3D buttons, lighter glass cards and rounded corners everywhere, as the client asked
+* Made every scroll animation play in and out each time you scroll up or down, with ease-in-out and side entrances
+* Cut page weight from about 4 MB to about 2.7 MB by compressing videos and photos, and added a phone-only bottom call bar
+* Removed the header progress line and the FAQ borders
+* Changed the name to "The 1 Painter" to match the domain, and corrected the copy to match the old site's facts
+* Deployed to the Hostinger staging site over SSH, with the site hidden from search engines for now

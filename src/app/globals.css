@@ -1,0 +1,337 @@
+@import "tailwindcss";
+
+:root {
+  --ink: #140828;
+  --ink-2: #1b0b3a;
+  --purple: #4b168c;
+  --violet: #6b20c9;
+  --magenta: #e91e73;
+  --teal: #00afa5;
+  --cream: #fff9f2;
+  --paper: #f7efe6;
+  --line: rgba(255, 255, 255, 0.14);
+}
+
+@theme inline {
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-purple: var(--purple);
+  --color-violet: var(--violet);
+  --color-magenta: var(--magenta);
+  --color-teal: var(--teal);
+  --color-cream: var(--cream);
+  --color-paper: var(--paper);
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-manrope), system-ui, sans-serif;
+}
+
+html {
+  background: var(--ink);
+}
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+body {
+  font-family: var(--font-manrope), system-ui, sans-serif;
+  color: var(--cream);
+  background: transparent;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+::selection {
+  background: var(--magenta);
+  color: #fff;
+}
+
+.font-display {
+  font-family: var(--font-fraunces), Georgia, serif;
+  font-variation-settings: "SOFT" 50, "WONK" 0;
+  letter-spacing: -0.02em;
+}
+
+/* Eyebrow label */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--teal);
+}
+.eyebrow::before {
+  content: "";
+  width: 2.5rem;
+  height: 2px;
+  background: linear-gradient(90deg, var(--magenta), var(--teal));
+}
+
+/* Buttons: lit like a real convex object. A curved body (light top, shaded
+   bottom), a bright rim light on the upper edge, an inner shade on the lower
+   edge, a lens-shaped specular highlight, then a tight contact shadow plus a
+   soft ambient shadow so it sits ON the page. On desktop the button also
+   tilts in 3D toward the pointer. All variables are written by PointerFX. */
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 1.05rem 2.1rem;
+  border-radius: 14px;
+  font-weight: 800;
+  font-size: 0.9rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  isolation: isolate;
+  border: 1px solid transparent;
+  translate: var(--bx, 0px) var(--by, 0px);
+  transform: perspective(520px) translateY(var(--lift, 0px)) rotateX(var(--brx, 0deg)) rotateY(var(--bry, 0deg)) scale(var(--s, 1));
+  transform-style: preserve-3d;
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.35s;
+  will-change: transform;
+}
+/* Specular highlight: a soft lens on the upper half, inset from the edges */
+.btn::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 2px 3px 52% 3px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0.14) 70%, rgba(255, 255, 255, 0) 100%);
+  border-radius: 11px 11px 60% 60% / 11px 11px 40% 40%;
+  opacity: 0.9;
+  pointer-events: none;
+}
+/* Light that travels across the surface with the pointer */
+.btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  z-index: -1;
+  background: radial-gradient(120px circle at var(--lx, 50%) var(--ly, 0%), rgba(255, 255, 255, 0.35), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+.btn:hover::after {
+  opacity: 1;
+}
+.btn:hover {
+  --lift: -2px;
+}
+.btn:active {
+  --lift: 1px;
+  --s: 0.975;
+  transition-duration: 0.08s;
+}
+
+.btn-primary {
+  color: #fff;
+  text-shadow: 0 -1px 0 rgba(110, 0, 50, 0.55), 0 1px 1px rgba(255, 255, 255, 0.2);
+  background:
+    linear-gradient(180deg, #ff6bb0 0%, #ee2a7c 38%, #d11a68 62%, #b3145a 100%) padding-box,
+    linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(255, 140, 190, 0.45) 40%, rgba(90, 0, 40, 0.65)) border-box;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    inset 0 -6px 10px -2px rgba(100, 0, 45, 0.55),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08),
+    0 1px 1px rgba(60, 0, 25, 0.55),
+    0 3px 3px rgba(60, 0, 25, 0.3),
+    0 10px 16px -6px rgba(180, 20, 90, 0.55),
+    0 24px 36px -14px rgba(233, 30, 115, 0.55);
+}
+.btn-primary:hover {
+  filter: brightness(1.07) saturate(1.05);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    inset 0 -6px 10px -2px rgba(100, 0, 45, 0.5),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.1),
+    0 1px 1px rgba(60, 0, 25, 0.5),
+    0 6px 6px rgba(60, 0, 25, 0.25),
+    0 16px 22px -6px rgba(180, 20, 90, 0.6),
+    0 34px 46px -14px rgba(233, 30, 115, 0.65);
+}
+.btn-primary:active {
+  filter: brightness(0.96);
+  box-shadow:
+    inset 0 3px 8px rgba(80, 0, 35, 0.65),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.25),
+    0 1px 1px rgba(60, 0, 25, 0.5),
+    0 4px 8px -4px rgba(180, 20, 90, 0.5);
+}
+.btn-ghost {
+  color: var(--cream);
+  text-shadow: 0 1px 2px rgba(10, 4, 30, 0.6);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.3) 0%, rgba(255, 255, 255, 0.1) 45%, rgba(255, 255, 255, 0.04) 100%) padding-box,
+    linear-gradient(180deg, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.15) 45%, rgba(255, 255, 255, 0.3)) border-box;
+  -webkit-backdrop-filter: blur(16px) saturate(1.7);
+  backdrop-filter: blur(16px) saturate(1.7);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.65),
+    inset 0 -6px 10px -2px rgba(10, 4, 30, 0.35),
+    0 1px 1px rgba(10, 4, 30, 0.5),
+    0 4px 4px rgba(10, 4, 30, 0.25),
+    0 18px 28px -10px rgba(10, 4, 30, 0.65);
+}
+.btn-ghost:hover {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0.14) 45%, rgba(255, 255, 255, 0.06) 100%) padding-box,
+    linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.2) 45%, rgba(255, 255, 255, 0.4)) border-box;
+}
+.btn-ghost:active {
+  box-shadow:
+    inset 0 3px 8px rgba(10, 4, 30, 0.55),
+    0 1px 1px rgba(10, 4, 30, 0.5);
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn {
+    transition: none;
+    transform: none;
+  }
+}
+
+/* Section tone helpers */
+.section-light {
+  background: var(--cream);
+  color: var(--ink);
+}
+.section-dark {
+  background: var(--ink-2);
+  color: var(--cream);
+}
+
+/* Film grain overlay (tiny tiled noise, no layout cost) */
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.07;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  mix-blend-mode: overlay;
+}
+
+/* Reveal defaults: hidden only when JS is running (class set in layout script) */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 36px, 0);
+}
+/* Directional entrances: content slides in from the side or from above */
+.js [data-reveal][data-from="left"] { transform: translate3d(-90px, 0, 0); }
+.js [data-reveal][data-from="right"] { transform: translate3d(90px, 0, 0); }
+.js [data-reveal][data-from="down"] { transform: translate3d(0, -60px, 0); }
+.js [data-mask] {
+  clip-path: inset(0 100% 0 0);
+}
+
+/* Line mask for rising text. Padding + negative margin keep descenders and
+   italics (g, p, y) from being clipped without changing line spacing. */
+.split-line {
+  display: block;
+  overflow: hidden;
+  padding: 0.04em 0.06em 0.18em;
+  margin: -0.04em -0.06em -0.18em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal],
+  .js [data-mask] {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
+}
+
+/* Glass system: layered like real glass. A blur + saturation "refraction"
+   base, a lit edge (gradient rim, brightest top-left), inner highlights, a
+   soft pointer-tracked specular, a diagonal mirror streak and fine noise.
+   In the components layer so utilities like `absolute` can override it. */
+@layer components {
+  .glass {
+    position: relative;
+    isolation: isolate;
+    border-radius: 20px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.06) 45%, rgba(255, 255, 255, 0.1) 100%);
+    -webkit-backdrop-filter: blur(12px) saturate(1.5);
+    backdrop-filter: blur(12px) saturate(1.5);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.6),
+      inset 0 -10px 18px -12px rgba(255, 255, 255, 0.2),
+      0 24px 50px -24px rgba(10, 4, 30, 0.7);
+  }
+  .glass::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    pointer-events: none;
+    background:
+      radial-gradient(circle at var(--mx, 25%) var(--my, 0%), rgba(255, 255, 255, 0.3), transparent 42%),
+      linear-gradient(118deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0) 30%, rgba(255, 255, 255, 0) 66%, rgba(255, 255, 255, 0.1) 100%);
+  }
+  /* Moving gloss sweep on hover */
+  .glass-sweep::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    overflow: hidden;
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.4) 50%, transparent 65%);
+    transform: translateX(-120%);
+    transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .glass-sweep:hover::after {
+    transform: translateX(120%);
+  }
+  .glass-dark {
+    background:
+      linear-gradient(135deg, rgba(40, 18, 84, 0.6) 0%, rgba(27, 11, 58, 0.28) 45%, rgba(27, 11, 58, 0.4) 100%);
+  }
+  /* 3D tilt (driven by GlassFX through --rx/--ry) */
+  .glass[data-tilt] {
+    transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+  }
+}
+
+/* Gentle ambient motion (transform only) */
+@keyframes floatY { 0%,100% { transform: translate3d(0,0,0) rotate(-1.5deg); } 50% { transform: translate3d(0,-16px,0) rotate(1deg); } }
+@keyframes spinSlow { to { transform: rotate(360deg); } }
+.float-a { animation: floatY 7s ease-in-out infinite; }
+.float-b { animation: floatY 9s ease-in-out infinite reverse; }
+.spin-slow { animation: spinSlow 24s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .float-a, .float-b, .spin-slow { animation: none; } }
+
+/* Softer display type: Fraunces' SOFT axis rounds the serifs and terminals */
+.font-display {
+  font-variation-settings: "SOFT" 100, "WONK" 0;
+}
+
+@media (max-width: 640px) {
+  .btn { white-space: nowrap; font-size: 0.74rem; letter-spacing: 0.04em; padding: 1rem 1.15rem; }
+}
+
+/* Side-sliding reveals must never widen the page on phones. */
+html { overflow-x: clip; }
+main { overflow-x: clip; }

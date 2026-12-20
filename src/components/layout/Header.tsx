@@ -1,0 +1,146 @@
+"use client";
+import Link from "next/link";
+import Image from "next/image";
+import { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
+import { registerGsap } from "@/lib/gsap";
+import { nav, site } from "@/content/site";
+
+export default function Header() {
+  const [solid, setSolid] = useState(false);
+  const [open, setOpen] = useState(false);
+  const [hidden, setHidden] = useState(false);
+  const pathname = usePathname();
+  const menu = useRef<HTMLDivElement>(null);
+
+  useEffect(() => setOpen(false), [pathname]);
+
+  // Solid background after 40px; hide on scroll down, show on scroll up.
+  useEffect(() => {
+    let last = 0;
+    let ticking = false;
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        const y = window.scrollY;
+        setSolid(y > 40);
+        setHidden(y > last && y > 400);
+        last = y;
+        ticking = false;
+      });
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  // Full-screen menu animation.
+  useEffect(() => {
+    const el = menu.current;
+    if (!el) return;
+    const { gsap } = registerGsap();
+    if (open) {
+      window.__lenis?.stop();
+      document.documentElement.style.overflow = "hidden";
+      gsap.set(el, { display: "flex" });
+      gsap.fromTo(el, { clipPath: "circle(0% at 92% 4%)" }, { clipPath: "circle(150% at 92% 4%)", duration: 0.9, ease: "power3.inOut" });
+      gsap.fromTo(el.querySelectorAll("[data-mi]"), { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: "power3.out", stagger: 0.06, delay: 0.3 });
+    } else {
+      window.__lenis?.start();
+      document.documentElement.style.overflow = "";
+      gsap.to(el, { clipPath: "circle(0% at 92% 4%)", duration: 0.6, ease: "power3.in", onComplete: () => { gsap.set(el, { display: "none" }); } });
+    }
+  }, [open]);
+
+  return (
+    <>
+      <header
+        className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${hidden && !open ? "-translate-y-full" : "translate-y-0"} ${
+          solid ? "bg-ink/95 py-2.5 md:bg-ink/60 backdrop-blur-2xl backdrop-saturate-150 ring-1 ring-white/20 shadow-[0_20px_50px_-20px_rgba(0,0,0,0.7),inset_0_1px_0_rgba(255,255,255,0.25)] md:inset-x-4 md:top-3 md:rounded-2xl" : "py-5"
+        }`}
+      >
+        <div className="mx-auto flex max-w-[1500px] items-center justify-between gap-6 px-5 md:px-10">
+          <Link href="/" aria-label={`${site.name} home`} className="flex items-center gap-3">
+            <span className="grid h-14 w-[5.6rem] place-items-center md:h-12 md:w-[4.6rem] overflow-hidden rounded-lg bg-white p-1 shadow-lg">
+              <Image
+                src="/img/header-logo.webp"
+                alt=""
+                width={160}
+                height={96}
+                priority
+                className="h-full w-full object-contain"
+              />
+            </span>
+            <span className="hidden leading-none sm:block">
+              <span className="font-display block text-lg font-semibold text-cream">The Number 1 Painter</span>
+              <span className="mt-1 block text-[0.65rem] font-bold uppercase tracking-[0.24em] text-teal">
+                &amp; Remodeling
+              </span>
+            </span>
+          </Link>
+
+          <nav aria-label="Main" className="hidden items-center gap-8 xl:flex">
+            {nav.map((n) => (
+              <Link
+                key={n.href}
+                href={n.href}
+                className="group relative text-sm font-semibold text-cream/85 transition-colors hover:text-white"
+              >
+                {n.label}
+                <span className="absolute -bottom-1.5 left-0 h-[2px] w-full origin-left scale-x-0 bg-gradient-to-r from-magenta to-teal transition-transform duration-500 group-hover:scale-x-100" />
+              </Link>
+            ))}
+          </nav>
+
+          <div className="flex items-center gap-3">
+            <a href={site.phoneHref} className="hidden text-sm font-bold text-cream md:block">
+              {site.phone}
+            </a>
+            <div className="hidden md:block">
+              <Link href="/estimate" className="btn btn-primary !px-5 !py-3 text-sm">
+                Start My Project
+              </Link>
+            </div>
+            <button
+              type="button"
+              aria-label={open ? "Close menu" : "Open menu"}
+              aria-expanded={open}
+              onClick={() => setOpen((o) => !o)}
+              className="relative z-[70] grid h-12 w-12 place-items-center rounded-xl border border-white/25 bg-white/5 backdrop-blur xl:hidden"
+            >
+              <span className={`absolute h-0.5 w-5 bg-cream transition-transform duration-500 ${open ? "rotate-45" : "-translate-y-1.5"}`} />
+              <span className={`absolute h-0.5 w-5 bg-cream transition-transform duration-500 ${open ? "-rotate-45" : "translate-y-1.5"}`} />
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <div
+        ref={menu}
+        style={{ display: "none" }}
+        className="fixed inset-0 z-[60] flex-col justify-center bg-ink-2 px-8 md:px-16"
+      >
+        <nav aria-label="Mobile" className="flex flex-col gap-2">
+          {[{ label: "Home", href: "/" }, ...nav].map((n) => (
+            <Link
+              key={n.href}
+              data-mi
+              href={n.href}
+              onClick={() => setOpen(false)}
+              className="font-display text-[clamp(2rem,7vw,3.6rem)] font-semibold leading-tight text-cream transition-colors hover:text-magenta"
+            >
+              {n.label}
+            </Link>
+          ))}
+        </nav>
+        <button type="button" aria-label="Close menu" onClick={() => setOpen(false)} className="absolute right-5 top-5 grid h-12 w-12 place-items-center rounded-xl border border-white/25 bg-white/10">
+          <span className="absolute h-0.5 w-5 rotate-45 bg-cream" />
+          <span className="absolute h-0.5 w-5 -rotate-45 bg-cream" />
+        </button>
+        <a data-mi href={site.phoneHref} className="mt-8 text-lg font-bold text-teal">
+          {site.phone}
+        </a>
+      </div>
+    </>
+  );
+}
