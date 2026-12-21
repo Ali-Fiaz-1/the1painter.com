@@ -51,6 +51,7 @@ export default function Footer() {
                 </Link>
               ))}
             <Link href="/estimate">Request an estimate</Link>
+            <a href={site.gmbUrl} target="_blank" rel="noopener noreferrer">Google reviews &amp; map</a>
           </FooterCol>
         </div>
 

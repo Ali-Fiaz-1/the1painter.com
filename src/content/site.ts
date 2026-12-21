@@ -7,6 +7,7 @@ export const site = {
   tagline: "Because nobody wants Number 2 on your house!",
   phone: "918-800-2714",
   phoneHref: "tel:+19188002714",
+  gmbUrl: "https://share.google/CveILjtoSKnWoPIT9",
   region: "Greater Tulsa, Oklahoma",
   bookingUrl:
     "https://book.housecallpro.com/book/The-1-Painter/33b4c150835943f8a9e95fd988ba1a79?v2=true",

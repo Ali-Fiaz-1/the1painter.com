@@ -1,4 +1,5 @@
-import Link from "next/link";
+import { site } from "@/content/site";
+import ReviewsSlider from "./ReviewsSlider";
 
 // The client's original Google Business reviews, retyped word for word from the
 // screenshots on the old site (no wording added or changed). Add more here.
@@ -9,6 +10,14 @@ const reviews = [
     text: "I was blown away by not only how beautiful my home looks now but by the quality and care of Josh and his team! Their attention to detail and how they aren't satisfied until the customer is truly happy amazes me because there isn't much of that anymore in this world. Would definitely recommend them and would definitely use them again!" },
   { name: "Jason dill", meta: "4 reviews · 1 photo", when: "a month ago", tag: "Great price", color: "#4b5a68",
     text: "I had the interior of my house painted and quite a bit of drywall work done. Josh, Serigo and their team did a great job from start to finish. So much prep was done as to not damage anything. 18' walls were painted In a day and even patched a couple small nail pops without being asked or expected which really showed attention to detail. Very happy with the results and was a very reasonable price. Will be using them in the future for any other painting needs." },
+  { name: "Linda Garrett", meta: "2 reviews · 2 photos", when: "7 months ago", tag: "Great price", color: "#5b8c3a",
+    text: "These guys were awesome! They worked with me through my budget. I had my brick painted along with the trim and gables. My house looks like it belongs in the 2020\u2019s and not stuck in the 1960\u2019s. It is beautiful and I am so grateful for the expertise in painting my house! Jacob was awesome to work with and the Painter did a fantastic job! Would recommend these guys to anyone and will definitely call them on my next painting job! Linda Sand Springs" },
+  { name: "Russell Phillips", meta: "10 reviews · 2 photos", when: "8 months ago", tag: "", color: "#3f6e91",
+    text: "I had some leaking windows due to wood rot and That 1 Painter went above and beyond to make sure that all my exterior windows were repaired and now match each other! They repaired all of the wood rot around door jams and the garage door as well. Scheduling was easy and fast. The entire project only took a few days. They pressure washed my house and driveway first! I picked some bold colors that now make my house stand out in the neighborhood in a good way. They weren\u2019t the cheapest or most expensive quote I received, but right in the middle. Their reviews were outstanding and also BBB A+ rated which is important to me. I will be using That 1 Painter for ALL of my future projects! Highly recommended" },
+  { name: "Kaydee Clark", meta: "Local Guide · 18 reviews · 3 photos", when: "4 months ago", tag: "Great price", color: "#8e44ad",
+    text: "We are incredibly grateful that we chose That 1 Painter for our project. Josh and Misty make an outstanding husband and wife team, demonstrating professionalism, dedication, and a genuine passion for their craft. Their commitment to excellence is evident in every aspect of their work. If you ever get the chance to meet the owner Josh, be sure to ask him about his \"story.\" This business is Veteran Owned, and Josh has an inspiring testimony of resilience and strength, having fought for his life and overcome incredible challenges. Supporting a veteran-owned business like theirs not only ensures top quality service but also honors the sacrifices made by those who have served our country. We highly encourage everyone to support them and get to know them. They WILL be your best house guest." },
+  { name: "Sonja Gatewood", meta: "5 reviews", when: "a month ago", tag: "", color: "#c0623b",
+    text: "Josh and his painter were outstanding! Josh answered concern and was so honest , I had positive experience. I highly recommend them you will be happy you did! Great job and keep up the good work!" },
 ];
 
 function GoogleG({ size = 20 }: { size?: number }) {
@@ -56,11 +65,12 @@ export default function Reviews() {
           </div>
         </div>
 
-        <div data-stagger className="mt-14 grid gap-6 md:grid-cols-3">
+        <div data-reveal>
+        <ReviewsSlider>
           {reviews.map((r) => (
             <figure
               key={r.name}
-              className="flex flex-col rounded-xl bg-white p-5 font-[Roboto,Arial,sans-serif] shadow-[0_1px_3px_rgba(60,64,67,0.3),0_4px_8px_3px_rgba(60,64,67,0.15)]"
+              className="flex w-full flex-col rounded-xl bg-white p-5 font-[Roboto,Arial,sans-serif] shadow-[0_1px_3px_rgba(60,64,67,0.3),0_4px_8px_3px_rgba(60,64,67,0.15)]"
             >
               <div className="flex items-start gap-3">
                 <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full text-lg font-medium text-white" style={{ background: r.color }}>
@@ -80,11 +90,12 @@ export default function Reviews() {
               <blockquote className="mt-2 text-[0.9rem] leading-[1.55] text-[#3c4043]">{r.text}</blockquote>
             </figure>
           ))}
+        </ReviewsSlider>
         </div>
 
-        <Link data-reveal href="/reviews" className="btn btn-primary mt-14">
-          See more customer reviews
-        </Link>
+        <a data-reveal href={site.gmbUrl} target="_blank" rel="noopener noreferrer" className="btn btn-primary mt-14">
+          See more customer reviews on Google
+        </a>
       </div>
     </section>
   );
