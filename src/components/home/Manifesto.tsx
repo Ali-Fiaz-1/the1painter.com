@@ -91,7 +91,7 @@ export default function Manifesto() {
                 <span data-count={s.to}>0</span>
                 <span className="text-magenta">{s.to === 5 ? "-yr" : ""}</span>
               </p>
-              <p className="mt-5 text-sm font-semibold uppercase tracking-[0.14em] text-cream/80">{s.label}</p>
+              <p className="mt-5 text-sm font-semibold uppercase tracking-[0.14em] text-cream/80 [overflow-wrap:anywhere] md:max-lg:text-xs md:max-lg:tracking-normal">{s.label}</p>
             </div>
           ))}
         </div>

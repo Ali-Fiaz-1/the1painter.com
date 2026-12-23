@@ -23,10 +23,10 @@ export default function Areas() {
               <li key={c.slug} data-reveal data-from="right" className="border-b border-white/25">
                 <Link
                   href={`/areas/${c.slug}`}
-                  className="group relative flex items-center justify-between gap-6 overflow-hidden rounded-2xl px-3 py-4 md:px-5 md:py-6"
+                  className="group relative flex items-center justify-between gap-3 overflow-hidden rounded-2xl px-2 py-4 md:gap-6 md:px-5 md:py-6"
                 >
                   <span className="absolute inset-0 -z-10 origin-left scale-x-0 bg-cream transition-transform duration-500 ease-out group-hover:scale-x-100" />
-                  <span className="flex items-baseline gap-5 transition-transform duration-500 ease-out group-hover:translate-x-2">
+                  <span className="flex min-w-0 items-baseline gap-3 md:gap-5 transition-transform duration-500 ease-out group-hover:translate-x-2">
                     <span className="text-xs font-bold tabular-nums tracking-widest text-cream/60 transition-colors group-hover:text-magenta">
                       {String(i + 1).padStart(2, "0")}
                     </span>

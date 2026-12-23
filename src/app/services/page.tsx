@@ -187,7 +187,7 @@ export default function ServicesPage() {
         <div className="mx-auto max-w-[1500px] px-5 md:px-10">
           <p data-reveal className="eyebrow !text-purple">Plan ahead</p>
           <h2 data-reveal className="font-display mt-5 max-w-3xl text-[clamp(2.2rem,4.6vw,4rem)] font-semibold leading-[1.03] text-ink">Painting and repairs through the Tulsa year.</h2>
-          <div className="relative mt-12 grid gap-5 md:grid-cols-4">
+          <div className="relative mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             <span aria-hidden data-line className="absolute inset-x-0 -top-4 hidden h-1 rounded-full bg-gradient-to-r from-magenta via-purple to-teal md:block" />
             {seasons.map((s) => (
               <article key={s.title} data-reveal className="rounded-3xl bg-white p-7 shadow-[0_24px_50px_-30px_rgba(27,11,58,0.45)]">
