@@ -1,7 +1,7 @@
 import { site } from "@/content/site";
 
 /** Page-specific FAQ accordion with matching FAQ structured data. */
-export default function Faqs({ title, items }: { title: string; items: { q: string; a: string }[] }) {
+export default function Faqs({ title, items, eyebrow = "Service FAQs" }: { eyebrow?: string; title: string; items: { q: string; a: string }[] }) {
   return (
     <section data-tone="purple" className="relative py-20 md:py-28">
       <script
@@ -16,7 +16,7 @@ export default function Faqs({ title, items }: { title: string; items: { q: stri
       />
       <div className="mx-auto grid max-w-[1500px] gap-12 px-5 md:px-10 lg:grid-cols-[1fr_1.4fr]">
         <div>
-          <p data-reveal data-from="left" className="eyebrow">Service FAQs</p>
+          <p data-reveal data-from="left" className="eyebrow">{eyebrow}</p>
           <h2 data-reveal data-from="left" className="font-display mt-5 text-[clamp(2.2rem,4.4vw,3.8rem)] font-semibold leading-[1.03]">{title}</h2>
           <a data-reveal href={site.phoneHref} className="btn btn-primary mt-8">Call {site.phone}</a>
         </div>

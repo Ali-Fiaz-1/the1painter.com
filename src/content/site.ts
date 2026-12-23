@@ -8,6 +8,8 @@ export const site = {
   phone: "918-800-2714",
   phoneHref: "tel:+19188002714",
   gmbUrl: "https://share.google/CveILjtoSKnWoPIT9",
+  mapEmbedUrl:
+    "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d6450.041660285187!2d-95.7968928883606!3d36.06859601328623!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x87b68bc87450a827%3A0x531ac31a495bc1e5!2sThe%20Number%201%20Painter!5e0!3m2!1sen!2s!4v1797880037574!5m2!1sen!2s",
   region: "Greater Tulsa, Oklahoma",
   bookingUrl:
     "https://book.housecallpro.com/book/The-1-Painter/33b4c150835943f8a9e95fd988ba1a79?v2=true",

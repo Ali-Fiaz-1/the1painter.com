@@ -1,19 +1,19 @@
-export type City = { slug: string; name: string; zips?: string[]; areas?: string[] };
+export type City = { slug: string; name: string; zips?: string[]; moreZips?: string[]; areas?: string[]; blurb: string };
 
 // ZIP codes and neighbourhood names are taken from the old site (the1painter.com).
 export const cities: City[] = [
-  { slug: "tulsa", name: "Tulsa", zips: ["74105", "74114", "74133", "74136", "74137"], areas: ["Brookside", "Cherry Street", "Maple Ridge", "Midtown", "Southern Hills"] },
-  { slug: "broken-arrow", name: "Broken Arrow", zips: ["74011", "74012", "74014"], areas: ["Forest Ridge", "Indian Springs", "Rose District"] },
-  { slug: "bixby", name: "Bixby", zips: ["74008"], areas: ["Lantern Hill", "Rabbit Run", "White Hawk"] },
-  { slug: "jenks", name: "Jenks", zips: ["74037"], areas: ["Downtown Jenks", "River District", "South Lakes"] },
-  { slug: "owasso", name: "Owasso", zips: ["74055"], areas: ["Bailey Ranch", "Lake Valley", "Stone Canyon"] },
-  { slug: "sapulpa", name: "Sapulpa", zips: ["74066"], areas: ["Downtown Sapulpa", "Holiday Hills", "South Heights"] },
-  { slug: "sand-springs", name: "Sand Springs", zips: ["74063"], areas: ["Angus Valley", "Downtown Sand Springs", "Stone Villa"] },
-  { slug: "glenpool", name: "Glenpool", zips: ["74033"], areas: ["Downtown Glenpool", "Glenpool Estates"] },
-  { slug: "coweta", name: "Coweta", zips: ["74429"], areas: ["Downtown Coweta", "North Coweta", "South Coweta"] },
-  { slug: "wagoner", name: "Wagoner", zips: ["74467"], areas: ["Downtown Wagoner", "North Wagoner", "South Wagoner"] },
-  { slug: "catoosa", name: "Catoosa", zips: ["74015"], areas: ["Catoosa Hills", "Cherokee Area", "Port Catoosa"] },
-  { slug: "claremore", name: "Claremore", zips: ["74017", "74019"], areas: ["Country Club Area", "Downtown Claremore", "Rogers State Area"] },
+  { slug: "tulsa", name: "Tulsa", zips: ["74105", "74114", "74133", "74136", "74137"], moreZips: ["74104", "74106", "74107", "74112", "74115", "74116", "74119", "74120", "74126", "74127", "74129", "74130", "74131", "74132", "74134", "74135", "74145", "74146"], areas: ["Brookside", "Cherry Street", "Maple Ridge", "Midtown", "Southern Hills"], blurb: "The heart of our service area, from established Midtown streets to the neighbourhoods further south. Older trim, plaster and wood siding often need careful preparation before any new coating." },
+  { slug: "broken-arrow", name: "Broken Arrow", zips: ["74011", "74012", "74014"], areas: ["Forest Ridge", "Indian Springs", "Rose District"], blurb: "Southeast of Tulsa, with a mix of long-settled streets near the Rose District and newer subdivisions. Common requests include exterior repaints, cabinet painting and deck or fence care." },
+  { slug: "bixby", name: "Bixby", zips: ["74008"], areas: ["Lantern Hill", "Rabbit Run", "White Hawk"], blurb: "South of Tulsa along the Arkansas River. Homeowners here often ask about whole-home repaints, kitchen and bathroom updates and outdoor carpentry." },
+  { slug: "jenks", name: "Jenks", zips: ["74037"], areas: ["Downtown Jenks", "River District", "South Lakes"], blurb: "Across the river to the southwest of Tulsa. Projects range from refreshing interiors to repairing and staining decks and fences that take the full summer sun." },
+  { slug: "owasso", name: "Owasso", zips: ["74055"], areas: ["Bailey Ranch", "Lake Valley", "Stone Canyon"], blurb: "North of Tulsa, with many family neighbourhoods. Interior painting, drywall repair and trim work are good places to start when a home has seen busy years." },
+  { slug: "sapulpa", name: "Sapulpa", zips: ["74066"], areas: ["Downtown Sapulpa", "Holiday Hills", "South Heights"], blurb: "Southwest of Tulsa, with a historic downtown and a range of home ages. Wood repair and exterior preparation can matter as much as the paint itself." },
+  { slug: "sand-springs", name: "Sand Springs", zips: ["74063"], areas: ["Angus Valley", "Downtown Sand Springs", "Stone Villa"], blurb: "Just west of Tulsa. Ask about exterior painting, siding and trim repairs, and interior updates before moving in or listing a home." },
+  { slug: "glenpool", name: "Glenpool", zips: ["74033"], areas: ["Downtown Glenpool", "Glenpool Estates"], blurb: "South of Tulsa. Request help with repaints, popcorn ceiling removal, drywall patching and other updates that make rooms feel current." },
+  { slug: "coweta", name: "Coweta", zips: ["74429"], areas: ["Downtown Coweta", "North Coweta", "South Coweta"], blurb: "Southeast of the metro beyond Broken Arrow. Fence staining, deck work and exterior repaints are natural fits for properties with more outdoor space." },
+  { slug: "wagoner", name: "Wagoner", zips: ["74467"], areas: ["Downtown Wagoner", "North Wagoner", "South Wagoner"], blurb: "Further southeast, serving homes in and around town. Tell us the property address and the work you need and we will confirm availability." },
+  { slug: "catoosa", name: "Catoosa", zips: ["74015"], areas: ["Catoosa Hills", "Cherokee Area", "Port Catoosa"], blurb: "East of Tulsa. Residential repaints, commercial spaces and repair work can all be requested, subject to professional availability." },
+  { slug: "claremore", name: "Claremore", zips: ["74017", "74019"], areas: ["Country Club Area", "Downtown Claremore", "Rogers State Area"], blurb: "Northeast of Tulsa, with downtown, country club and university-area homes. Use the property's physical address when you request an estimate." },
 ];
 
 export const cityBySlug = (slug: string) => cities.find((c) => c.slug === slug);

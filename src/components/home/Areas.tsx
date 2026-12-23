@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { cities } from "@/content/cities";
+import { site } from "@/content/site";
 
 /** Big editorial index: each community is a full-width row that fills on hover. */
 export default function Areas() {
@@ -55,7 +56,7 @@ export default function Areas() {
         <div data-reveal className="mt-16 overflow-hidden rounded-3xl bg-white/10 p-2 shadow-2xl md:mt-24 md:p-3">
           <iframe
             title="The Number 1 Painter on Google Maps"
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d6450.041660285187!2d-95.7968928883606!3d36.06859601328623!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x87b68bc87450a827%3A0x531ac31a495bc1e5!2sThe%20Number%201%20Painter!5e0!3m2!1sen!2s!4v1797880037574!5m2!1sen!2s"
+            src={site.mapEmbedUrl}
             loading="lazy"
             referrerPolicy="strict-origin-when-cross-origin"
             className="block h-[320px] w-full rounded-2xl border-0 md:h-[460px]"
