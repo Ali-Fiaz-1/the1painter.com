@@ -97,6 +97,15 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
           },
         );
       });
+      // Connector lines draw themselves as the section scrolls into view
+      gsap.utils.toArray<HTMLElement>("[data-line]").forEach((el) => {
+        gsap.fromTo(el, { scaleX: 0 }, {
+          scaleX: 1,
+          transformOrigin: "left center",
+          ease: "none",
+          scrollTrigger: { trigger: el.parentElement, start: "top 85%", end: "top 45%", scrub: true },
+        });
+      });
       // Staggered entrance for groups of cards / rows
       gsap.utils.toArray<HTMLElement>("[data-stagger]").forEach((el) => {
         gsap.from(el.children, {

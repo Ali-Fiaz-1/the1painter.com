@@ -83,7 +83,7 @@ export default function Hero() {
       <div data-copy className="relative mx-auto grid w-full max-w-[1500px] items-center gap-12 px-5 md:px-10 lg:grid-cols-[1.55fr_1fr]">
         <div>
           <p data-h2 className="eyebrow mb-4 md:mb-6">Professional referral &amp; matching &middot; Greater Tulsa</p>
-          <h1 className="font-display text-[clamp(2.3rem,min(6.4vw,10.5vh),6.25rem)] font-semibold leading-[0.98] text-cream">
+          <h1 className="font-display text-[clamp(min(2.3rem,10vw),min(6.4vw,10.5vh),6.25rem)] font-semibold leading-[0.98] text-cream">
             {LINES.map((l, i) => (
               <span key={l} data-h className="split-line">
                 <span className={`block ${i === 2 ? "italic text-magenta" : ""}`}>{l}</span>

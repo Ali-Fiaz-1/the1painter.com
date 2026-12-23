@@ -35,7 +35,6 @@ export const metadata: Metadata = {
   description:
     "Get matched with qualified independent painting and remodeling professionals in Greater Tulsa. Request an estimate online or call 918-800-2714.",
   robots: indexable ? { index: true, follow: true } : { index: false, follow: false },
-  icons: { icon: "/img/favicon.png" },
   openGraph: {
     type: "website",
     siteName: site.name,

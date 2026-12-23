@@ -6,7 +6,7 @@ export default function Standard() {
   return (
     <section id="standards" data-tone="ink" className="section-light relative overflow-hidden py-28 md:py-40">
       <div className="mx-auto grid max-w-[1500px] items-center gap-16 px-5 md:px-10 lg:grid-cols-[1.05fr_1fr]">
-        <div className="relative">
+        <div className="relative min-w-0">
           <div data-mask className="relative aspect-[4/5] overflow-hidden shadow-[0_50px_100px_-40px_rgba(27,11,58,0.6)] md:aspect-[5/6] rounded-3xl">
             <Image
               src="/photos/standard-room.jpg"
@@ -33,7 +33,7 @@ export default function Standard() {
           </div>
         </div>
 
-        <div>
+        <div className="min-w-0">
           <p data-reveal className="eyebrow !text-purple">The standard behind the finish</p>
           <h2 data-reveal className="font-display mt-5 text-[clamp(2.4rem,5vw,4.6rem)] font-semibold leading-[1.02] text-ink">
             Professional isn&apos;t a label. It&apos;s a process.

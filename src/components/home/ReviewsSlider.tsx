@@ -2,8 +2,8 @@
 
 import { Children, useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 
-/** Endless review slider: small round arrows, drifts on its own, pauses on hover. */
-export default function ReviewsSlider({ children }: { children: ReactNode }) {
+/** Endless card slider (reviews, services): small round arrows, drifts on its own, pauses on hover. */
+export default function ReviewsSlider({ children, noun = "review" }: { children: ReactNode; noun?: string }) {
   const slides = Children.toArray(children);
   const n = slides.length;
   const [perView, setPerView] = useState(3);
@@ -71,10 +71,10 @@ export default function ReviewsSlider({ children }: { children: ReactNode }) {
       </div>
 
       <div className="mt-6 flex items-center gap-3">
-        <button type="button" aria-label="Previous review" className={arrow} onClick={() => go(-1)}>
+        <button type="button" aria-label={`Previous ${noun}`} className={arrow} onClick={() => go(-1)}>
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M15 5l-7 7 7 7" /></svg>
         </button>
-        <button type="button" aria-label="Next review" className={arrow} onClick={() => go(1)}>
+        <button type="button" aria-label={`Next ${noun}`} className={arrow} onClick={() => go(1)}>
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M9 5l7 7-7 7" /></svg>
         </button>
       </div>

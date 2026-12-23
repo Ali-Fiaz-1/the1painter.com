@@ -5,6 +5,8 @@ import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { registerGsap } from "@/lib/gsap";
 import { nav, site } from "@/content/site";
+import { topLevel, childrenOf } from "@/content/catalog";
+import { cities } from "@/content/cities";
 
 export default function Header() {
   const [solid, setSolid] = useState(false);
@@ -80,16 +82,57 @@ export default function Header() {
           </Link>
 
           <nav aria-label="Main" className="hidden items-center gap-8 xl:flex">
-            {nav.map((n) => (
-              <Link
-                key={n.href}
-                href={n.href}
-                className="group relative text-sm font-semibold text-cream/85 transition-colors hover:text-white"
-              >
-                {n.label}
-                <span className="absolute -bottom-1.5 left-0 h-[2px] w-full origin-left scale-x-0 bg-gradient-to-r from-magenta to-teal transition-transform duration-500 group-hover:scale-x-100" />
-              </Link>
-            ))}
+            {nav.map((n) => {
+              const link = (
+                <Link
+                  href={n.href}
+                  className="group/l relative block py-2 text-sm font-semibold text-cream/85 transition-colors hover:text-white"
+                >
+                  {n.label}
+                  {(n.label === "Services" || n.label === "Service Areas") && <span aria-hidden className="ml-1.5 inline-block text-[0.6rem] opacity-70">&#9660;</span>}
+                  <span className="absolute -bottom-0.5 left-0 h-[2px] w-full origin-left scale-x-0 bg-gradient-to-r from-magenta to-teal transition-transform duration-500 group-hover/l:scale-x-100" />
+                </Link>
+              );
+              if (n.label !== "Services" && n.label !== "Service Areas") return <div key={n.href}>{link}</div>;
+              return (
+                <div key={n.href} className="group">
+                  {link}
+                  <div className="invisible absolute left-1/2 top-full w-[min(1100px,94vw)] -translate-x-1/2 translate-y-2 pt-4 opacity-0 transition-all duration-300 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
+                    <div className="rounded-2xl bg-ink-2/95 p-7 shadow-[0_40px_80px_-30px_rgba(0,0,0,0.8)] ring-1 ring-white/15 backdrop-blur-2xl">
+                      {n.label === "Services" ? (
+                        <div className="grid grid-cols-5 gap-6">
+                          {topLevel.map((p) => (
+                            <div key={p.slug}>
+                              <Link href={`/services/${p.slug}`} className="font-display block border-b border-white/15 pb-2 text-base font-semibold text-cream transition-colors hover:text-magenta">
+                                {p.title}
+                              </Link>
+                              <ul className="mt-3 space-y-2">
+                                {childrenOf(p.slug).map((c) => (
+                                  <li key={c.slug}>
+                                    <Link href={`/services/${c.slug}`} className="text-sm text-cream/70 transition-colors hover:text-teal">{c.title}</Link>
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+                          ))}
+                        </div>
+                      ) : (
+                        <>
+                          <p className="eyebrow mb-4">Greater Tulsa communities we serve</p>
+                          <ul className="grid grid-cols-4 gap-x-6 gap-y-2">
+                            {cities.map((c) => (
+                              <li key={c.slug}>
+                                <Link href={`/areas/${c.slug}`} className="block rounded-lg px-3 py-2 text-sm font-semibold text-cream/85 transition-colors hover:bg-white/10 hover:text-teal">{c.name}</Link>
+                              </li>
+                            ))}
+                          </ul>
+                        </>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
           </nav>
 
           <div className="flex items-center gap-3">

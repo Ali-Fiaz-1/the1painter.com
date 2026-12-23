@@ -17,8 +17,8 @@ export const site = {
 };
 
 export const nav = [
-  { label: "Services", href: "/#services" },
-  { label: "Locations", href: "/locations" },
+  { label: "Services", href: "/services" },
+  { label: "Service Areas", href: "/locations" },
   { label: "Our Standard", href: "/professional-standards" },
   { label: "Reviews", href: "/reviews" },
   { label: "Projects", href: "/gallery" },

@@ -79,8 +79,8 @@ export const services: Service[] = [
       "Residential carpentry in Greater Tulsa: trim, wood repair, built-ins and project carpentry.",
   },
   {
-    slug: "general-remodeling",
-    title: "General Remodeling",
+    slug: "home-remodeling",
+    title: "Home Remodeling",
     short:
       "Room updates, wall changes, repairs and coordinated multi-trade improvements.",
     image: "/photos/general-remodeling.jpg",

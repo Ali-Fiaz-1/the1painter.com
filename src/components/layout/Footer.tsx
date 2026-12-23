@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { site, nav } from "@/content/site";
-import { services } from "@/content/services";
+import { topLevel } from "@/content/catalog";
 import { cities } from "@/content/cities";
 
 export default function Footer() {
@@ -27,7 +27,7 @@ export default function Footer() {
           </div>
 
           <FooterCol title="Services">
-            {services.map((s) => (
+            {topLevel.map((s) => (
               <Link key={s.slug} href={`/services/${s.slug}`}>
                 {s.title}
               </Link>

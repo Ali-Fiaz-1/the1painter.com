@@ -1,6 +1,8 @@
 import Hero from "@/components/home/Hero";
 import TrustMarquee from "@/components/home/TrustMarquee";
 import ServicesShowcase from "@/components/home/ServicesShowcase";
+import CraftInMotion from "@/components/home/CraftInMotion";
+import Transformation from "@/components/home/Transformation";
 import Standard from "@/components/home/Standard";
 import ProcessStack from "@/components/home/ProcessStack";
 import Manifesto from "@/components/home/Manifesto";
@@ -30,6 +32,8 @@ export default function Home() {
       <Hero />
       <TrustMarquee />
       <ServicesShowcase />
+      <Transformation />
+      <CraftInMotion />
       <Manifesto />
       <Standard />
       <HorizontalProjects />

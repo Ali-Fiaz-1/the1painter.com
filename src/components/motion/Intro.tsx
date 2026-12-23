@@ -12,7 +12,7 @@ declare global {
 }
 
 /**
- * Opening sequence on REAL footage: a brush working teal paint on a palette.
+ * Opening sequence on REAL footage: painters working blue paint onto a home wall.
  * Brand name rises in, holds, then the whole screen lifts away while the hero
  * headline starts animating underneath (the event fires mid-exit, so there is
  * no dead moment). Plays once per session; click to skip.
