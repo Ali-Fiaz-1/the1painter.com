@@ -1,6 +1,6 @@
 "use client";
 import Image from "next/image";
-import { useEffect, useRef } from "react";
+import { useLayoutEffect, useRef } from "react";
 import { registerGsap } from "@/lib/gsap";
 
 // Project photos from the old site's gallery (ownership to be confirmed before launch).
@@ -25,7 +25,9 @@ export default function HorizontalProjects() {
   const root = useRef<HTMLElement>(null);
   const track = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
+  // Layout effect: its cleanup runs before React removes the section, so the pin
+  // wrapper is undone first. With useEffect, leaving the page crashed (removeChild).
+  useLayoutEffect(() => {
     const { gsap } = registerGsap();
     const mm = gsap.matchMedia();
     mm.add("(min-width: 1024px) and (prefers-reduced-motion: no-preference)", () => {
