@@ -32,3 +32,5 @@ Replaces the earlier service-page stand-ins. residential-painting 1786295866839-
 Page banners (public/services/*-banner.jpg), Unsplash IDs: services 1511822148790-e7b58ba14c72; residential-painting 1634051808461-ed18ed27c942; interior-painting 1595814432314-90095f342694; home-remodeling 1652549884754-86bb2de48c69; bathroom-remodeling 1646974400439-8472d58bb19e; kitchen-remodeling 1588796460718-f457ad1e1a1f; carpentry 1646640381839-02748ae8ddf0; deck-building 1716904519810-349244919824; wood-repair 1738817628138-b794ed944ed5; deck-fence-staining 1689102816270-dc301aeaec35; general-contracting 1503387762-592deb58ef4e; odor-removal 1721932423849-e9033192b190. The other banners are the former "-hero" files listed above.
 
 Service Areas page: areas-banner 1758936382065-40f83f88b53c; areas-street 1748444146081-d141d1034fcb (generic neighbourhoods, not Tulsa).
+
+Replaced (mismatched subject): brick-painting 1688906350179-9cb5aa758c04; commercial-painting 1745092707630-c00ef0a006c4; deck-fence-staining 1788399629860-042a6c4a0ff6; interior-painting-banner 1693985120993-e9b203ce7631.

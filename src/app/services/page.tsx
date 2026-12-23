@@ -8,10 +8,11 @@ import Faq from "@/components/home/Faq";
 import TrustMarquee from "@/components/home/TrustMarquee";
 import BookingSteps from "@/components/inner/BookingSteps";
 import { cities } from "@/content/cities";
-import { topLevel, childrenOf } from "@/content/catalog";
+import { catalog, itemBySlug, topLevel, childrenOf } from "@/content/catalog";
 import { site, standardChecklist } from "@/content/site";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/services" },
   title: "Painting & Remodeling Services in Greater Tulsa",
   description:
     "Residential painting, home remodeling, carpentry, general contracting and mold & moisture assessment in Greater Tulsa. Get matched with a qualified independent professional.",
@@ -54,9 +55,42 @@ const tips = [
   { title: "Share your timing", body: "Move dates, events, tenants or pets. Availability depends on the project and the professional." },
 ];
 
+const guide = [
+  { problem: "Paint is peeling or fading outside", slug: "exterior-painting" },
+  { problem: "Rooms look marked and dated", slug: "interior-painting" },
+  { problem: "Kitchen cabinets are worn but solid", slug: "cabinet-painting" },
+  { problem: "Painted or bare brick needs a new look", slug: "brick-painting" },
+  { problem: "The bathroom needs updating", slug: "bathroom-remodeling" },
+  { problem: "The kitchen no longer works for you", slug: "kitchen-remodeling" },
+  { problem: "Trim or boards feel soft", slug: "wood-repair" },
+  { problem: "Deck boards or rails are loose", slug: "deck-building" },
+  { problem: "Fence or deck has turned grey", slug: "deck-fence-staining" },
+  { problem: "Holes or cracks in the walls", slug: "drywall-repair" },
+  { problem: "Textured ceiling looks old", slug: "popcorn-ceiling-removal" },
+  { problem: "Stains or musty smell keep returning", slug: "mold-moisture-assessment" },
+  { problem: "Smoke or pet odor will not leave", slug: "odor-removal" },
+  { problem: "Cracks or holes in stucco", slug: "stucco-repair" },
+  { problem: "Offices or shop need repainting", slug: "commercial-painting" },
+  { problem: "A long list needing several trades", slug: "general-contracting" },
+];
+
+const seasons = [
+  { title: "Spring", body: "Check siding, trim, decks and fences after winter. Book exterior work before the calendar fills." },
+  { title: "Summer", body: "Exterior coating is planned around heat and storms. Surfaces in direct sun may need to wait for shade." },
+  { title: "Autumn", body: "Caulk and repair before cold nights arrive. Mild, dry days can suit outdoor finishes." },
+  { title: "Winter", body: "A good time for interiors, cabinets, drywall and ceiling work, and for planning remodels." },
+];
+
 export default function ServicesPage() {
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.the1painter.com";
+  const list = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    itemListElement: catalog.map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.title, url: `${siteUrl}/services/${c.slug}` })),
+  };
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(list) }} />
       <InnerHero
         crumbs={[{ label: "Home", href: "/" }, { label: "Services" }]}
         eyebrow="Painting, repairs & remodeling"
@@ -124,6 +158,41 @@ export default function ServicesPage() {
                   </ul>
                   <Link href={`/services/${s.slug}`} className="btn btn-primary mt-8">Explore {s.title}</Link>
                 </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Problem finder */}
+      <section data-tone="purple" className="relative py-20 md:py-28">
+        <div className="mx-auto max-w-[1500px] px-5 md:px-10">
+          <p data-reveal className="eyebrow">Find the right service</p>
+          <h2 data-reveal className="font-display mt-5 max-w-3xl text-[clamp(2.2rem,4.6vw,4rem)] font-semibold leading-[1.03]">What are you seeing at home?</h2>
+          <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {guide.map((g) => (
+              <div key={g.slug} data-reveal className="h-full">
+                <Link href={`/services/${g.slug}`} className="group flex h-full flex-col justify-between gap-6 rounded-3xl bg-white/10 p-6 ring-1 ring-white/15 transition-all duration-500 hover:-translate-y-2 hover:bg-cream hover:text-ink">
+                  <span className="font-display text-xl font-semibold leading-snug">{g.problem}</span>
+                  <span className="text-sm font-bold text-teal group-hover:text-magenta">{itemBySlug(g.slug)!.title} &rarr;</span>
+                </Link>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Seasonal planning */}
+      <section data-tone="ink" className="section-light relative py-20 md:py-28">
+        <div className="mx-auto max-w-[1500px] px-5 md:px-10">
+          <p data-reveal className="eyebrow !text-purple">Plan ahead</p>
+          <h2 data-reveal className="font-display mt-5 max-w-3xl text-[clamp(2.2rem,4.6vw,4rem)] font-semibold leading-[1.03] text-ink">Painting and repairs through the Tulsa year.</h2>
+          <div className="relative mt-12 grid gap-5 md:grid-cols-4">
+            <span aria-hidden data-line className="absolute inset-x-0 -top-4 hidden h-1 rounded-full bg-gradient-to-r from-magenta via-purple to-teal md:block" />
+            {seasons.map((s) => (
+              <article key={s.title} data-reveal className="rounded-3xl bg-white p-7 shadow-[0_24px_50px_-30px_rgba(27,11,58,0.45)]">
+                <h3 className="font-display text-3xl font-semibold text-purple">{s.title}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-ink/70">{s.body}</p>
               </article>
             ))}
           </div>

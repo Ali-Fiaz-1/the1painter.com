@@ -80,7 +80,7 @@ export const catalog: Item[] = [
     design:
       "We serve offices, retail spaces and other commercial properties in the Greater Tulsa area. Existing surfaces and finishes, accessibility, occupancy, repair requirements and coating performance are evaluated before a written estimate is prepared.",
     image: "/services/commercial-painting.jpg",
-    alt: "Painter rolling a large commercial wall",
+    alt: "Painter spraying a commercial block wall",
   },
   {
     slug: "cabinet-painting",
@@ -113,7 +113,7 @@ export const catalog: Item[] = [
       "Limewash option: a mineral-style masonry finish selected for the existing brick and desired appearance",
     ],
     image: "/services/brick-painting.jpg",
-    alt: "White painted brick entry with a blue door",
+    alt: "Brick wall partly painted white",
   },
 
   // ---- Home remodeling ----
@@ -223,7 +223,7 @@ export const catalog: Item[] = [
       "Protective stain selected for exposure and existing finish",
     ],
     image: "/services/deck-fence-staining.jpg",
-    alt: "Brushing a protective coating onto a fence",
+    alt: "Hand sanding wooden slats before staining",
   },
 
   // ---- General contracting (drywall and ceiling work sit under it) ----

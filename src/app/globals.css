@@ -368,3 +368,10 @@ main { overflow-x: clip; }
 @layer base {
   .grid > * { min-width: 0; }
 }
+
+/* Thin reading-progress bar on long service pages (where scroll timelines exist). */
+.scroll-progress{display:none}
+@supports (animation-timeline: scroll()){
+  .scroll-progress{display:block;position:fixed;inset:0 0 auto 0;height:3px;z-index:100;transform-origin:left;background:linear-gradient(90deg,#e91e73,#6b20c9,#00afa5);animation:scroll-grow linear both;animation-timeline:scroll(root);pointer-events:none}
+}
+@keyframes scroll-grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}

@@ -12,9 +12,10 @@ import Reviews from "@/components/home/Reviews";
 import ReviewsSlider from "@/components/home/ReviewsSlider";
 import { catalog, itemBySlug, childrenOf } from "@/content/catalog";
 import { serviceDetails } from "@/content/serviceDetails";
+import { serviceContent } from "@/content/serviceContent";
 import { cities } from "@/content/cities";
 import TrustMarquee from "@/components/home/TrustMarquee";
-import { questions } from "@/content/site";
+import { questions, site } from "@/content/site";
 
 export const dynamicParams = false;
 export const generateStaticParams = () => catalog.map((i) => ({ slug: i.slug }));
@@ -24,7 +25,15 @@ type Props = { params: Promise<{ slug: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const item = itemBySlug(slug);
-  return item ? { title: `${item.title} in Greater Tulsa`, description: item.intro } : {};
+  if (!item) return {};
+  const { seoTitle, description } = serviceContent[slug];
+  const url = `/services/${slug}`;
+  return {
+    title: seoTitle,
+    description,
+    alternates: { canonical: url },
+    openGraph: { title: seoTitle, description, url, images: [`/services/${slug}-banner.jpg`] },
+  };
 }
 
 // Services whose overview shows the old-to-new slider instead of a photo.
@@ -42,6 +51,7 @@ export default async function ServicePage({ params }: Props) {
   const item = itemBySlug(slug);
   if (!item) notFound();
   const detail = serviceDetails[item.slug];
+  const content = serviceContent[item.slug];
   const parent = item.parent ? itemBySlug(item.parent) : undefined;
   const kids = childrenOf(item.slug);
   const included = item.include.length ? item.include : kids.map((k) => k.title);
@@ -51,8 +61,30 @@ export default async function ServicePage({ params }: Props) {
     .filter((s) => s.slug !== item.slug && s.parent !== item.slug)
     .sort((a, b) => Number(b.parent === item.parent) - Number(a.parent === item.parent));
 
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.the1painter.com";
+  const trail = [{ name: "Home", path: "/" }, { name: "Services", path: "/services" }, ...(parent ? [{ name: parent.title, path: `/services/${parent.slug}` }] : []), { name: item.title, path: `/services/${item.slug}` }];
+  const schema = [
+    {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      name: item.title,
+      serviceType: item.title,
+      description: content.description,
+      areaServed: cities.map((c) => ({ "@type": "City", name: `${c.name}, OK` })),
+      provider: { "@type": "Organization", name: site.fullName, url: siteUrl, telephone: site.phone },
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: trail.map((t, i) => ({ "@type": "ListItem", position: i + 1, name: t.name, item: `${siteUrl}${t.path}` })),
+    },
+  ];
+  const jumps = [["overview", "Overview"], ["signs", "When to call"], ["details", "What's included"], ["process", "Process"], ["faqs", "FAQs"]];
+
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+      <span aria-hidden className="scroll-progress" />
       <InnerHero
         crumbs={[
           { label: "Home", href: "/" },
@@ -70,19 +102,25 @@ export default async function ServicePage({ params }: Props) {
 
       <TrustMarquee />
 
+      <nav aria-label="On this page" className="section-light border-b border-ink/10">
+        <ul className="mx-auto flex max-w-[1500px] flex-wrap gap-2 px-5 py-4 md:px-10">
+          {jumps.map(([id, label]) => (
+            <li key={id}><a href={`#${id}`} className="block rounded-full bg-white px-4 py-2 text-sm font-bold text-ink ring-1 ring-ink/10 transition-colors hover:bg-purple hover:text-cream">{label}</a></li>
+          ))}
+        </ul>
+      </nav>
+
       {/* 1. Service overview */}
-      <section data-tone="ink" className="section-light relative overflow-hidden py-20 md:py-28">
+      <section id="overview" data-tone="ink" className="section-light relative scroll-mt-24 overflow-hidden py-20 md:py-28">
         <div className={`mx-auto grid max-w-[1500px] items-center gap-14 px-5 md:px-10 ${transform ? "" : "lg:grid-cols-2"}`}>
           <div className={transform ? "max-w-3xl" : ""}>
             <p data-reveal data-from="left" className="eyebrow !text-purple">Service overview</p>
             <h2 data-reveal data-from="left" className="font-display mt-5 text-[clamp(2.2rem,4.6vw,4rem)] font-semibold leading-[1.03] text-ink">
-              {item.title}, planned properly.
+              {item.title} in Greater Tulsa, planned properly.
             </h2>
-            <p data-reveal data-from="left" className="mt-6 text-lg leading-relaxed text-ink/75">{item.short}</p>
+            <p data-reveal data-from="left" className="mt-6 text-lg leading-relaxed text-ink/75">{content.overview[0]}</p>
+            {content.overview.slice(1).map((t) => <p key={t} data-reveal data-from="left" className="mt-4 leading-relaxed text-ink/70">{t}</p>)}
             {item.design && <p data-reveal data-from="left" className="mt-4 leading-relaxed text-ink/70">{item.design}</p>}
-            <p data-reveal data-from="left" className="mt-4 leading-relaxed text-ink/70">
-              Tell us what you want changed and we connect you with a qualified independent professional in the Greater Tulsa area. They discuss scope, pricing and scheduling with you directly.
-            </p>
           </div>
           {transform ? (
             <div data-reveal><BeforeAfter start={transform} tabs={false} dark={false} /></div>
@@ -91,6 +129,28 @@ export default async function ServicePage({ params }: Props) {
               <Image src={item.image} alt={item.alt} fill sizes="(min-width:1024px) 50vw, 100vw" data-pimg className="object-cover" />
             </div>
           )}
+        </div>
+      </section>
+
+      {/* Signs it is time */}
+      <section id="signs" data-tone="magenta" className="relative scroll-mt-24 overflow-hidden py-20 md:py-28">
+        <div className="mx-auto grid max-w-[1500px] gap-12 px-5 md:px-10 lg:grid-cols-[1fr_1.2fr]">
+          <div className="min-w-0 lg:sticky lg:top-32 lg:self-start">
+            <p data-reveal className="eyebrow">When to call</p>
+            <h2 data-reveal className="font-display mt-5 text-[clamp(2rem,4.2vw,3.6rem)] font-semibold leading-[1.04]">Signs it may be time for {item.title.toLowerCase()}.</h2>
+            <p data-reveal className="mt-5 max-w-md text-cream/75">Recognise any of these? Mention them in your request so the professional knows what to look at first.</p>
+            <Link data-reveal href="/estimate" className="btn btn-primary mt-8">Request a Free Estimate</Link>
+          </div>
+          <ul className="space-y-4">
+            {content.signs.map((t, i) => (
+              <li key={t} data-reveal data-from="right">
+                <div className="group flex items-center gap-5 rounded-2xl bg-white/10 px-5 py-5 ring-1 ring-white/15 transition-all duration-500 hover:translate-x-2 hover:bg-cream hover:text-ink">
+                  <span className="font-display grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-magenta to-purple text-lg font-semibold text-white transition-transform duration-500 group-hover:rotate-6">{i + 1}</span>
+                  <span className="min-w-0 text-lg font-semibold">{t}</span>
+                </div>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
@@ -116,7 +176,7 @@ export default async function ServicePage({ params }: Props) {
       </section>
 
       {/* 3. Service details: included, options, booking */}
-      <section data-tone="ink" className="section-light relative py-20 md:py-28">
+      <section id="details" data-tone="ink" className="section-light relative scroll-mt-24 py-20 md:py-28">
         <div className="mx-auto max-w-[1500px] px-5 md:px-10">
           <div className="grid gap-12 lg:grid-cols-[1fr_1.2fr]">
             <div>
@@ -143,6 +203,30 @@ export default async function ServicePage({ params }: Props) {
                 <p className="mt-3 text-sm leading-relaxed text-ink/70">{o.body}</p>
               </article>
             ))}
+          </div>
+
+          <h3 data-reveal className="font-display mt-20 text-[clamp(1.6rem,3vw,2.4rem)] font-semibold text-ink">What affects your {item.title.toLowerCase()} project</h3>
+          <div className="mt-8 grid gap-5 md:grid-cols-3">
+            {content.factors.map((o) => (
+              <article key={o.title} data-reveal className="rounded-3xl border-t-4 border-magenta bg-white p-7 shadow-[0_24px_50px_-30px_rgba(27,11,58,0.45)]">
+                <h4 className="font-display text-2xl font-semibold text-ink">{o.title}</h4>
+                <p className="mt-3 text-sm leading-relaxed text-ink/70">{o.body}</p>
+              </article>
+            ))}
+          </div>
+
+          <div id="process" className="mt-20 scroll-mt-28">
+            <h3 data-reveal className="font-display text-[clamp(1.6rem,3vw,2.4rem)] font-semibold text-ink">How the work usually goes</h3>
+            <ol className="relative mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+              {content.process.map((s, i) => (
+                <li key={s.title} data-reveal data-from={i % 2 ? "down" : undefined} className="group relative overflow-hidden rounded-3xl bg-ink p-7 text-cream transition-transform duration-500 hover:-translate-y-2">
+                  <span aria-hidden className="font-display pointer-events-none absolute -right-1 -top-7 text-[8rem] font-semibold text-white/10 transition-colors duration-500 group-hover:text-magenta/30">{i + 1}</span>
+                  <span className="block h-1.5 w-12 rounded-full bg-gradient-to-r from-magenta to-teal transition-all duration-500 group-hover:w-24" />
+                  <h4 className="font-display relative mt-8 text-2xl font-semibold">{s.title}</h4>
+                  <p className="relative mt-3 text-sm leading-relaxed text-cream/75">{s.body}</p>
+                </li>
+              ))}
+            </ol>
           </div>
 
           <BookingSteps />
@@ -178,11 +262,14 @@ export default async function ServicePage({ params }: Props) {
       <Reviews />
 
       {/* 6. Service FAQs */}
-      <Faqs title={`${item.title} questions.`} items={[...detail.faqs, ...questions.slice(0, 1), ...questions.slice(3, 4)]} />
+      <div id="faqs" className="scroll-mt-24">
+        <Faqs title={`${item.title} questions.`} items={[...detail.faqs, ...content.faqs, ...questions.slice(3, 4)]} />
+      </div>
 
       <section data-tone="ink" className="relative py-16 md:py-20">
         <div className="mx-auto max-w-[1500px] px-5 md:px-10">
           <p data-reveal className="eyebrow">Where we serve</p>
+          <h2 data-reveal className="font-display mt-4 text-[clamp(1.6rem,3vw,2.4rem)] font-semibold">{item.title} near you</h2>
           <div data-reveal className="mt-5 flex flex-wrap gap-3">
             {cities.map((c) => (
               <Link key={c.slug} href={`/areas/${c.slug}`} className="rounded-full bg-white/10 px-5 py-2.5 text-sm font-semibold ring-1 ring-white/15 transition-colors hover:bg-cream hover:text-ink">{c.name}</Link>
