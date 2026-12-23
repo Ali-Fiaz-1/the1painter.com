@@ -73,20 +73,20 @@ export default function Header() {
                 className="h-full w-full object-contain"
               />
             </span>
-            <span className="hidden leading-none sm:block">
-              <span className="font-display block text-lg font-semibold text-cream">The Number 1 Painter</span>
+            <span className="hidden whitespace-nowrap leading-none sm:block">
+              <span className="font-display block text-lg xl:text-base 2xl:text-lg font-semibold text-cream">The Number 1 Painter</span>
               <span className="mt-1 block text-[0.65rem] font-bold uppercase tracking-[0.24em] text-teal">
                 &amp; Remodeling
               </span>
             </span>
           </Link>
 
-          <nav aria-label="Main" className="hidden items-center gap-8 xl:flex">
+          <nav aria-label="Main" className="hidden items-center gap-4 whitespace-nowrap xl:flex 2xl:gap-7">
             {nav.map((n) => {
               const link = (
                 <Link
                   href={n.href}
-                  className="group/l relative block py-2 text-sm font-semibold text-cream/85 transition-colors hover:text-white"
+                  className="group/l relative block py-2 text-[0.8rem] 2xl:text-sm font-semibold text-cream/85 transition-colors hover:text-white"
                 >
                   {n.label}
                   {(n.label === "Services" || n.label === "Service Areas") && <span aria-hidden className="ml-1.5 inline-block text-[0.6rem] opacity-70">&#9660;</span>}
@@ -136,7 +136,7 @@ export default function Header() {
           </nav>
 
           <div className="flex items-center gap-3">
-            <a href={site.phoneHref} className="hidden text-sm font-bold text-cream md:block">
+            <a href={site.phoneHref} className="hidden whitespace-nowrap text-sm font-bold text-cream md:block xl:max-[1439px]:hidden">
               {site.phone}
             </a>
             <div className="hidden md:block">

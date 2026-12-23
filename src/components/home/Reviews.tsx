@@ -3,7 +3,7 @@ import ReviewsSlider from "./ReviewsSlider";
 
 // The client's original Google Business reviews, retyped word for word from the
 // screenshots on the old site (no wording added or changed). Add more here.
-const reviews = [
+export const reviews = [
   { name: "Krista Seffel", meta: "11 reviews · 4 photos", when: "a year ago", tag: "", color: "#7b5ea7",
     text: "WOW!! I'm so impressed with the quality of service and level of perfection provided by That 1 Painter's team! They take time to prep so that nothing is damaged and the area painted looks like new again. Misty even helped me decide on the perfect paint color. Excited for our next project! Highly recommend Josh and his team for all of your painting needs!!" },
   { name: "Amanda Priest", meta: "3 reviews · 1 photo", when: "10 months ago", tag: "Reasonable price", color: "#5f6f7f",
@@ -20,7 +20,7 @@ const reviews = [
     text: "Josh and his painter were outstanding! Josh answered concern and was so honest , I had positive experience. I highly recommend them you will be happy you did! Great job and keep up the good work!" },
 ];
 
-function GoogleG({ size = 20 }: { size?: number }) {
+export function GoogleG({ size = 20 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 48 48" aria-label="Google" role="img">
       <path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.800 2.400 30.300 0 24 0 14.600 0 6.500 5.400 2.600 13.200l7.900 6.100C12.400 13.600 17.700 9.500 24 9.500z" />
@@ -31,7 +31,7 @@ function GoogleG({ size = 20 }: { size?: number }) {
   );
 }
 
-function Stars() {
+export function Stars() {
   return (
     <span aria-label="5 out of 5 stars" className="flex gap-px">
       {[0, 1, 2, 3, 4].map((i) => (
@@ -40,6 +40,29 @@ function Stars() {
         </svg>
       ))}
     </span>
+  );
+}
+
+export function ReviewCard({ r }: { r: (typeof reviews)[number] }) {
+  return (
+    <figure className="flex w-full flex-col rounded-xl bg-white p-5 font-[Roboto,Arial,sans-serif] shadow-[0_1px_3px_rgba(60,64,67,0.3),0_4px_8px_3px_rgba(60,64,67,0.15)]">
+      <div className="flex items-start gap-3">
+        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full text-lg font-medium text-white" style={{ background: r.color }}>
+          {r.name[0]}
+        </span>
+        <div className="min-w-0 flex-1">
+          <figcaption className="text-sm font-medium text-[#202124]">{r.name}</figcaption>
+          <p className="text-xs text-[#70757a]">{r.meta}</p>
+        </div>
+        <GoogleG size={20} />
+      </div>
+      <div className="mt-3 flex items-center gap-2">
+        <Stars />
+        <span className="text-xs text-[#70757a]">{r.when}</span>
+      </div>
+      {r.tag && <p className="mt-2 text-xs text-[#70757a]">{r.tag}</p>}
+      <blockquote className="mt-2 text-[0.9rem] leading-[1.55] text-[#3c4043]">{r.text}</blockquote>
+    </figure>
   );
 }
 
@@ -68,27 +91,7 @@ export default function Reviews() {
         <div data-reveal>
         <ReviewsSlider>
           {reviews.map((r) => (
-            <figure
-              key={r.name}
-              className="flex w-full flex-col rounded-xl bg-white p-5 font-[Roboto,Arial,sans-serif] shadow-[0_1px_3px_rgba(60,64,67,0.3),0_4px_8px_3px_rgba(60,64,67,0.15)]"
-            >
-              <div className="flex items-start gap-3">
-                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full text-lg font-medium text-white" style={{ background: r.color }}>
-                  {r.name[0]}
-                </span>
-                <div className="min-w-0 flex-1">
-                  <figcaption className="text-sm font-medium text-[#202124]">{r.name}</figcaption>
-                  <p className="text-xs text-[#70757a]">{r.meta}</p>
-                </div>
-                <GoogleG size={20} />
-              </div>
-              <div className="mt-3 flex items-center gap-2">
-                <Stars />
-                <span className="text-xs text-[#70757a]">{r.when}</span>
-              </div>
-              {r.tag && <p className="mt-2 text-xs text-[#70757a]">{r.tag}</p>}
-              <blockquote className="mt-2 text-[0.9rem] leading-[1.55] text-[#3c4043]">{r.text}</blockquote>
-            </figure>
+            <ReviewCard key={r.name} r={r} />
           ))}
         </ReviewsSlider>
         </div>
