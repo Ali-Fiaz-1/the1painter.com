@@ -1,3 +1,4 @@
+import { pageTitle } from "@/lib/title";
 import type { Metadata } from "next";
 import InnerHero from "@/components/inner/InnerHero";
 import CtaBand from "@/components/inner/CtaBand";
@@ -8,7 +9,7 @@ import { reviews } from "@/content/reviews";
 import { site } from "@/content/site";
 
 export const metadata: Metadata = {
-  title: "Customer Reviews | Tulsa Painters & Remodelers",
+  title: pageTitle("Customer Reviews | Tulsa Painters & Remodelers"),
   description: `Read ${reviews.length} Google reviews of our painting and remodeling team: preparation, communication, carpentry, brick, cabinets and exteriors.`,
   alternates: { canonical: "/reviews" },
 };

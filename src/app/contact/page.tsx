@@ -1,3 +1,4 @@
+import { pageTitle } from "@/lib/title";
 import type { Metadata } from "next";
 import Link from "next/link";
 import InnerHero from "@/components/inner/InnerHero";
@@ -9,7 +10,7 @@ import { cities } from "@/content/cities";
 import { questions, site } from "@/content/site";
 
 export const metadata: Metadata = {
-  title: "Contact Us & Free Estimate | Tulsa Painters",
+  title: pageTitle("Contact Us & Free Estimate | Tulsa Painters"),
   description: "Contact The Number 1 Painter & Remodeling: call 918-800-2714 or book a free estimate online. Serving Tulsa and Northeast Oklahoma.",
   alternates: { canonical: "/contact" },
 };
@@ -90,7 +91,7 @@ export default function ContactPage() {
         </div>
       </section>
 
-      <Faqs eyebrow="Questions" title="Before you book." items={questions} />
+      <Faqs eyebrow="Questions" title="Before you book." items={[{ q: "I have a question about a past project. Who do I call?", a: `${site.owners} now operate ${site.fullName}. Call ${site.phone} with your project information and original written agreement so we can review the concern and help identify the next step.` }, ...questions]} />
     </>
   );
 }

@@ -14,6 +14,7 @@ import { site } from "@/content/site";
 export const metadata: Metadata = {
   title: "Service Areas in Greater Tulsa, Oklahoma",
   description: "House painters and remodelers serving Tulsa, Broken Arrow, Bixby, Jenks, Owasso, Sapulpa, Sand Springs, Glenpool, Coweta, Wagoner, Catoosa and Claremore.",
+  alternates: { canonical: "/locations" },
 };
 
 const conditions = [

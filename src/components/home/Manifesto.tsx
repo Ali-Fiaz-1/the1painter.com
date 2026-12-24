@@ -2,13 +2,14 @@
 import Image from "next/image";
 import { useEffect, useRef } from "react";
 import { registerGsap, prefersReducedMotion } from "@/lib/gsap";
+import { catalog } from "@/content/catalog";
 
 const TEXT =
   "People hire The Number 1 Painter because they don't want number 2 on their house. We define the scope, prepare the surface, protect your space, check the work every day and walk it with you.";
 
 const STATS = [
   { to: 12, label: "Greater Tulsa communities served" },
-  { to: 30, label: "Painting, remodeling and property services" },
+  { to: catalog.filter((i) => i.parent).length, label: "Painting, remodeling and property services" },
   { to: 4, label: "Simple steps from request to finished home" },
   { to: 5, label: "Year workmanship warranty" },
 ];

@@ -19,7 +19,16 @@ export const guides: Guide[] = [
         "id": "house-painting-cost",
         "q": "How Much Does It Cost to Paint a House in Tulsa?",
         "a": [
-          "House painting estimates depend on surfaces, size, condition, access, preparation, materials and the number of areas included. Use the main Tulsa painting cost guide and calculator for planning, then ask for a written estimate."
+          "House painting estimates depend on surfaces, size, condition, access, preparation, materials and the number of areas included. Use the planning ranges below as a starting point, then ask for a written estimate."
+        ]
+      },
+      {
+        "id": "price-ranges",
+        "q": "What Are Typical Painting Price Ranges in Tulsa?",
+        "a": [
+          "Exterior painting: $4,000 to $18,000 or more. Interior painting: $2,000 to $12,000 or more.",
+          "Cabinet painting: $3,000 to $9,000 or more. Deck and fence staining: $800 to $6,000 or more.",
+          "These are general planning ranges, not a quote. Surface condition, preparation, access and finish level all affect the final written proposal."
         ]
       },
       {

@@ -59,6 +59,9 @@ export const reviews: Review[] = [
   r("marilyn gates", "Interior", "Great communication. Jacob was always there when he was supposed to be and was very friendly and professional. He did a beautiful job on the painting and was very neat and cleaned up after the job was done."),
   r("Sam Bracken", "Kitchen & cabinets", "That 1 Painter has done multiple jobs at our home in Tulsa. They have been on time, on budget, clean and professional, and delivered excellent results. Hands down a great recommendation!"),
   r("Jim Saunders", "Exterior", "Did a great job, had a number in my head, told them they could quote me some extras and they did and it was still below what I was thinking."),
+  r("Randi At Cityscape", "Service", "Everything looks great! Thank you!"),
+  r("Fabian Pineda", "Service", "Great service"),
+  r("robert proctor", "Service", "very nice and friendly staff! They did a professional job and will recommend this company for all your painting needs plus more! Reasonable pricing too! Thank you, KAYLA PROCTOR"),
 ];
 
 const featured = ["Krista Seffel", "Amanda Priest", "Jason dill", "Linda Garrett", "Russell Phillips", "Maria Smith", "Lisa Scavezze"];

@@ -1,3 +1,4 @@
+import { pageTitle } from "@/lib/title";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -17,7 +18,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const g = guideBySlug(slug);
   if (!g) return {};
-  return { title: g.seoTitle, description: `${g.summary} ${g.items.length} short answers from The Number 1 Painter.`, alternates: { canonical: `/learn/${slug}` } };
+  return { title: pageTitle(g.seoTitle), description: `${g.summary} ${g.items.length} short answers from The Number 1 Painter.`, alternates: { canonical: `/learn/${slug}` } };
 }
 
 export default async function GuidePage({ params }: Props) {

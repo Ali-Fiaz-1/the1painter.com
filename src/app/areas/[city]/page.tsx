@@ -1,3 +1,4 @@
+import { pageTitle } from "@/lib/title";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -23,7 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!c) return {};
   const title = `House Painters & Remodeling in ${c.name}, OK`;
   const description = `Hire painters and remodelers directly in ${c.name}, OK (${c.zips?.slice(0, 3).join(", ")}). Interior, exterior, cabinets, repairs and make-ready. 5-year workmanship warranty.`;
-  return { title, description, alternates: { canonical: `/areas/${c.slug}` }, openGraph: { title, description, images: [`/areas/${c.slug}.jpg`] } };
+  return { title: pageTitle(title), description, alternates: { canonical: `/areas/${c.slug}` }, openGraph: { title, description, images: [`/areas/${c.slug}.jpg`] } };
 }
 
 const popular = ["interior-painting", "exterior-painting", "cabinet-painting", "bathroom-remodeling", "kitchen-remodeling", "deck-staining", "drywall-repair", "popcorn-ceiling-removal"];

@@ -1,3 +1,4 @@
+import { pageTitle } from "@/lib/title";
 import type { Metadata } from "next";
 import Link from "next/link";
 import InnerHero from "@/components/inner/InnerHero";
@@ -8,7 +9,7 @@ import { Cards, Head } from "@/components/inner/Parts";
 import { site } from "@/content/site";
 
 export const metadata: Metadata = {
-  title: "5-Year Painting & Remodeling Workmanship Warranty",
+  title: pageTitle("5-Year Painting & Remodeling Workmanship Warranty"),
   description: "Our painting and remodeling projects carry a 5-year workmanship warranty. See what it may cover, what it does not and how to request help.",
   alternates: { canonical: "/warranty" },
 };

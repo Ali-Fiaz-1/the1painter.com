@@ -35,3 +35,8 @@ Services (Painting · Remodeling · Carpentry & Exterior Wood · Repairs & Contr
 - Office hours and street address, if they should be shown.
 - Which gallery photos are the company's own work.
 - Licences, insurance, financing and veteran-owned status (mentioned only in reviews, so not claimed).
+
+## Added after the re-check, please confirm with the owner
+- The painting cost guide now shows the price ranges published in the client package (exterior, interior, cabinets, deck and fence). Confirm they are still current.
+- Two reviews are not shown: T KO (mentions franchise owners and financing) and Chris Beach (text cut off in the screenshot).
+- The package had a price calculator and a DIY savings calculator. They are not rebuilt.

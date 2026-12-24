@@ -1,3 +1,4 @@
+import { pageTitle } from "@/lib/title";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -13,7 +14,7 @@ import { site, standardChecklist } from "@/content/site";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/services" },
-  title: "Painting & Remodeling Services in Greater Tulsa",
+  title: pageTitle("Painting & Remodeling Services in Greater Tulsa"),
   description:
     "Painting, home remodeling, carpentry, repairs and property make-ready services in Greater Tulsa. Hire one company directly, with a 5-year workmanship warranty.",
 };

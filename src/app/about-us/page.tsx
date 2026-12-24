@@ -1,3 +1,4 @@
+import { pageTitle } from "@/lib/title";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -11,7 +12,7 @@ import { topLevel } from "@/content/catalog";
 import { site } from "@/content/site";
 
 export const metadata: Metadata = {
-  title: "About Us | Locally Owned Tulsa Painting Company",
+  title: pageTitle("About Us | Locally Owned Tulsa Painting Company"),
   description: `Meet ${site.owners}, owners of The Number 1 Painter & Remodeling. Certified painters, daily quality checks and owner access 24/7.`,
   alternates: { canonical: "/about-us" },
 };

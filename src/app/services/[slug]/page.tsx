@@ -1,3 +1,4 @@
+import { pageTitle } from "@/lib/title";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -29,7 +30,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { seoTitle, description } = serviceContent[slug];
   const url = `/services/${slug}`;
   return {
-    title: seoTitle,
+    title: pageTitle(seoTitle),
     description,
     alternates: { canonical: url },
     openGraph: { title: seoTitle, description, url, images: [`/services/${slug}-banner.jpg`] },

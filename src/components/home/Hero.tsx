@@ -116,7 +116,7 @@ export default function Hero() {
           <div data-tilt className="glass flex max-w-[20rem] items-center gap-5 p-5">
             <Image src="/img/warranty-seal.webp" alt="5-year workmanship warranty" width={96} height={96} className="h-24 w-24 shrink-0 object-contain" />
             <p className="text-sm leading-relaxed text-cream/85">
-              Qualifying work may include a 5-year workmanship warranty provided under the applicable project terms.
+              Painting and remodeling projects are backed by a 5-year workmanship warranty under the written project terms.
             </p>
           </div>
         </div>
