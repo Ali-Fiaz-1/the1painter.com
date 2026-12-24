@@ -9,6 +9,7 @@ import Header from "@/components/layout/Header";
 import MobileBar from "@/components/layout/MobileBar";
 import Footer from "@/components/layout/Footer";
 import { site } from "@/content/site";
+import { businessSchema, siteUrl } from "@/lib/schema";
 
 const fraunces = Fraunces({
   variable: "--font-fraunces",
@@ -22,18 +23,17 @@ const manrope = Manrope({
   display: "swap",
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.the1painter.com";
 // Staging must never be indexed. Set NEXT_PUBLIC_INDEXABLE=true only on production.
 const indexable = process.env.NEXT_PUBLIC_INDEXABLE === "true";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: `${site.name} | Painting & Remodeling Professionals in Greater Tulsa`,
+    default: `${site.name} | House Painters & Remodeling in Tulsa, OK`,
     template: `%s | ${site.name}`,
   },
   description:
-    "Get matched with qualified independent painting and remodeling professionals in Greater Tulsa. Request an estimate online or call 918-800-2714.",
+    "Hire Tulsa and Northeast Oklahoma painters and remodelers directly. Certified painters, daily quality checks and a 5-year workmanship warranty. Call 918-800-2714.",
   robots: indexable ? { index: true, follow: true } : { index: false, follow: false },
   openGraph: {
     type: "website",
@@ -59,6 +59,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(businessSchema) }} />
         <ColourFlow />
         <PointerFX />
         <Intro />

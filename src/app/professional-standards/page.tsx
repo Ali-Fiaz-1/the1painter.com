@@ -8,8 +8,8 @@ import { Cards, Split, Head } from "@/components/inner/Parts";
 import { questions } from "@/content/site";
 
 export const metadata: Metadata = {
-  title: "Our Professional Painting Standard",
-  description: "The standard behind the finish: surface preparation, coating selection, property protection, final walkthrough and a 5-year workmanship warranty on qualifying work.",
+  title: "Painter Certification & Quality Control",
+  description: "The standard behind the finish: surface preparation, coating selection, property protection, final walkthrough and a 5-year workmanship warranty.",
   alternates: { canonical: "/professional-standards" },
 };
 
@@ -43,7 +43,8 @@ export default function StandardsPage() {
         paragraphs={[
           "A new coat can look good on the day it goes on and still fail early. Peeling, flashing patches and stains that return usually trace back to a surface that was dirty, damp, glossy or unsound.",
           "Our standard sets out what a good job should include, so you can ask for it, see it in a written scope and check it at the end.",
-          "Professionals in our referral network are background checked and have their qualifications evaluated before they are eligible to receive homeowner projects.",
+          "Every painter must pass our internal certification, which covers surface identification, preparation, material selection, application, safety, property protection and finish quality. It is our own training and does not replace legally required credentials.",
+          "A dedicated project manager visits every active jobsite every day.",
         ]}
         image="/photos/standard-room.jpg"
         alt="Freshly painted room with a blue accent wall"
@@ -51,7 +52,7 @@ export default function StandardsPage() {
       <Cards eyebrow="The checklist" title="Six things every project should cover." items={checks} />
       <section data-tone="ink" className="section-light relative py-20 md:py-28">
         <div className="mx-auto max-w-[1500px] px-5 md:px-10">
-          <Head eyebrow="Workmanship warranty" title="5-year warranty on qualifying work." />
+          <Head eyebrow="Workmanship warranty" title="5-year warranty on painting and remodeling work." />
           <p data-reveal className="mt-5 max-w-2xl leading-relaxed text-ink/70">Coverage, exclusions, transferability and the claim process are set out in your written project documents. Read them before work begins.</p>
           <div className="mt-10 grid gap-6 lg:grid-cols-2">
             {[{ h: "Coverage may include", list: covered, mark: "\u2713" }, { h: "Not normally covered", list: excluded, mark: "\u2715" }].map((g) => (
@@ -66,7 +67,7 @@ export default function StandardsPage() {
         </div>
       </section>
       <Videos />
-      <Faqs eyebrow="Questions to ask" title="Before you hire anyone." items={questions.slice(0, 3).concat(questions.slice(4, 5), questions.slice(7, 8))} />
+      <Faqs eyebrow="Questions to ask" title="Before you hire anyone." items={questions.slice(0, 3).concat(questions.slice(5, 8))} />
       <CtaBand />
     </>
   );

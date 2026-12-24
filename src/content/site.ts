@@ -1,5 +1,5 @@
-// Single source of truth for facts taken from the live site (the1painter.com).
-// Do not add claims here that are not on the old site.
+// Single source of truth for company facts, taken from the client's package v11.1
+// (18 Dec 2026). Do not add claims here that the client has not supplied.
 
 export const site = {
   name: "The Number 1 Painter",
@@ -13,9 +13,12 @@ export const site = {
   region: "Greater Tulsa, Oklahoma",
   bookingUrl:
     "https://book.housecallpro.com/book/The-1-Painter/33b4c150835943f8a9e95fd988ba1a79?v2=true",
+  owners: "Joshua and Misty McGee",
+  sisterName: "Maid Joyful Cleaning Co.",
+  sisterUrl: "https://maidjoyful.com/",
   disclaimer:
-    "The Number 1 Painter helps homeowners connect with independent painting and remodeling professionals. Professionals in our referral network are screened and evaluated before they are eligible to receive homeowner project opportunities. Painting and remodeling work is performed by independent professionals matched with homeowners through The Number 1 Painter.",
-  footerStatement: "We connect homeowners with qualified independent professionals",
+    "Hire The Number 1 Painter & Remodeling directly. Our company is responsible for the agreed scope, project management, quality control and customer satisfaction. Cleaning is performed by our sister company, Maid Joyful Cleaning Co. Warranty coverage and offer eligibility are set out in your written project documents.",
+  footerStatement: "One company accountable from estimate to final walkthrough",
 };
 
 export const nav = [
@@ -24,20 +27,21 @@ export const nav = [
   { label: "Our Standard", href: "/professional-standards" },
   { label: "Reviews", href: "/reviews" },
   { label: "Projects", href: "/gallery" },
-  { label: "About Us", href: "/about-us" },
-  { label: "How It Works", href: "/how-it-works" },
+  { label: "About", href: "/about-us" },
+  { label: "Contact", href: "/contact" },
 ];
 
 export const trustChips = [
-  "Independent Professionals",
-  "Background Checked",
-  "Qualifications Evaluated",
-  "Project Matching",
+  "Certified Painters",
+  "Daily Jobsite Visits",
+  "Owners Available 24/7",
+  "5-Year Warranty",
 ];
 
 export const trustStrip = [
-  "Locally Served",
-  "Professionally Standardized",
+  "Locally Owned",
+  "Certified Painters",
+  "Daily Quality Checks",
   "Clear Written Scope",
   "Final Walkthrough",
   "5-Year Warranty",
@@ -49,25 +53,25 @@ export const standardChecklist = [
   "Match primer, coating and sheen to the application.",
   "Protect the home and keep the worksite organized.",
   "Inspect the work and finish with a customer walkthrough.",
-  "Back qualifying workmanship with a 5-year warranty.",
+  "Back painting and remodeling workmanship with a 5-year warranty.",
 ];
 
 export const steps = [
   {
-    title: "Tell us about your project",
-    body: "Submit the painting or remodeling work you need.",
+    title: "Request your estimate",
+    body: "Tell us your goals, the address and what you want painted or remodeled.",
   },
   {
-    title: "We review your needs",
-    body: "We review the project information and identify an appropriate independent professional from our network.",
+    title: "Agree on the work",
+    body: "We evaluate the project and explain the written scope, price and schedule.",
   },
   {
-    title: "We match your project",
-    body: "Once you are ready to move forward, your project is referred to a qualified independent professional.",
+    title: "We manage and complete it",
+    body: "Your project manager visits daily to oversee the work, quality and communication.",
   },
   {
-    title: "Your professional contacts you",
-    body: "The matched professional discusses pricing, scheduling, project details and the work to be performed.",
+    title: "Walk through together",
+    body: "We review the finished work, address agreed items and explain the warranty terms.",
   },
 ];
 
@@ -85,24 +89,32 @@ export const questions = [
     a: "Our process emphasizes quality-control expectations and a final walkthrough so completion is a defined step rather than an assumption.",
   },
   {
-    q: "Is The Number 1 Painter the company that does the work?",
-    a: "No. We are a referral and professional-matching service. Painting and remodeling work is performed by independent professionals matched with homeowners through The Number 1 Painter.",
+    q: "Who am I hiring when I request an estimate?",
+    a: "You hire The Number 1 Painter & Remodeling directly. Our company is responsible for the agreed scope, project management, quality control and customer satisfaction.",
   },
   {
-    q: "How are the professionals in your network screened?",
-    a: "Professionals in our referral network are background checked and have their qualifications evaluated before they are eligible to receive homeowner project opportunities.",
+    q: "Who oversees my project?",
+    a: "Every job has a dedicated project manager who visits the jobsite every day during active work to check quality, progress and customer satisfaction.",
   },
   {
-    q: "What happens after I submit my project?",
-    a: "We review the project information, identify an appropriate independent professional from our network, and that professional contacts you to discuss the work.",
+    q: "Are your painters certified?",
+    a: "All our painters must complete our extensive internal certification process before performing painting work. It is our own company training, not a substitute for legally required credentials.",
+  },
+  {
+    q: "Can I contact the owners if I have a concern?",
+    a: "Yes. Our owners are available 24/7 for customer service and project concerns. This is owner access, not a promise of round-the-clock field work.",
+  },
+  {
+    q: "Do you offer a workmanship warranty?",
+    a: "Yes. Our 5-year workmanship warranty applies to painting and remodeling projects. Your written project documents specify coverage, exclusions and terms.",
   },
   {
     q: "Which projects and areas do you cover?",
-    a: "We help with interior and exterior painting, cabinet painting, bathroom and kitchen remodeling, deck building, carpentry, general remodeling and general contracting across Greater Tulsa. Availability depends on the project and the professional.",
+    a: "Painting, remodeling, carpentry, repairs and property make-ready work across Tulsa, Broken Arrow, Bixby, Jenks, Owasso, Sapulpa, Sand Springs, Glenpool, Coweta, Wagoner, Catoosa and Claremore. We confirm availability for each property address.",
   },
   {
-    q: "Is the work backed by a warranty?",
-    a: "Qualifying work may include a 5-year workmanship warranty provided under the applicable project terms.",
+    q: "Can I receive a free cleaning service with my project?",
+    a: "Qualifying painting and remodeling projects may include a complimentary one-time cleaning service from Maid Joyful Cleaning Co. Confirm eligibility and the included service in your written estimate.",
   },
 ];
 
@@ -159,5 +171,4 @@ export const learningVideos = [
   },
 ];
 
-// Old site hosts the video files; staging links to them until we self-host.
-export const OLD_SITE_VIDEO_BASE = "https://www.the1painter.com/assets/videos/";
+export const VIDEO_BASE = "/videos/";

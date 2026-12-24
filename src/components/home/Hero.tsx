@@ -6,7 +6,7 @@ import { registerGsap, prefersReducedMotion } from "@/lib/gsap";
 import { INTRO_EVENT } from "@/components/motion/Intro";
 import { site, trustChips } from "@/content/site";
 
-const LINES = ["Beautiful homes", "start with the", "right professional."];
+const LINES = ["House painters", "and remodelers", "you can trust."];
 
 export default function Hero() {
   const root = useRef<HTMLElement>(null);
@@ -82,7 +82,7 @@ export default function Hero() {
 
       <div data-copy className="relative mx-auto grid w-full max-w-[1500px] items-center gap-12 px-5 md:px-10 lg:grid-cols-[1.55fr_1fr]">
         <div>
-          <p data-h2 className="eyebrow mb-4 md:mb-6">Professional referral &amp; matching &middot; Greater Tulsa</p>
+          <p data-h2 className="eyebrow mb-4 md:mb-6">Residential &amp; commercial &middot; Northeast Oklahoma</p>
           <h1 className="font-display text-[clamp(min(2.3rem,10vw),min(6.4vw,10.5vh),6.25rem)] font-semibold leading-[0.98] text-cream">
             {LINES.map((l, i) => (
               <span key={l} data-h className="split-line">
@@ -91,12 +91,12 @@ export default function Hero() {
             ))}
           </h1>
           <p data-h2 className="mt-5 max-w-xl text-base leading-relaxed md:mt-6 md:text-lg text-cream/80">
-            Tell us about your project. We match Greater Tulsa homeowners with an independent painting or remodeling
-            professional whose qualifications have been evaluated for our network.
+            Hire us directly for painting and remodeling in Greater Tulsa, with certified painters, daily quality checks
+            and one company accountable from estimate to final walkthrough.
           </p>
           <div data-h2 className="mt-8 flex flex-wrap gap-3 md:mt-8 md:gap-4">
-            <Link href="/estimate" className="btn btn-primary">
-              Get Matched With a Professional
+            <Link href="/contact" className="btn btn-primary">
+              Request a Free Estimate
             </Link>
             <a href={site.phoneHref} className="btn btn-ghost">
               Call {site.phone}

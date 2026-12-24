@@ -10,7 +10,7 @@ All stock below is from Mixkit (https://mixkit.co), free for commercial use unde
 
 Other downloaded but not yet used: 41611, 40310, 2298, 43427, 43445 (in `media-src/`).
 
-Site photos, gallery images, logo, warranty seal and the training videos come from the old the1painter.com site (ownership to be confirmed by the client; see OLD_SITE_NOTES.md). Review images are placeholders.
+Site photos, gallery images, logo, warranty seal and the training videos come from the old the1painter.com site (ownership to be confirmed by the client; see OLD_SITE_NOTES.md). Reviews are now real Google reviews (src/content/reviews.ts).
 
 ## Photos (Unsplash, free commercial licence: https://unsplash.com/license)
 Stored in `public/photos/`. Unsplash photo IDs: interior-painting 1562259949-e8e7689d7828; exterior-painting 1574359411659-15573a27fd0c; cabinet-painting 1600489000022-c2086d79f9d4; bathroom-remodeling 1584622650111-993a426fbf0a; kitchen-remodeling 1484154218962-a197022b5858; deck-building 1656646549633-80ad4bd2ab40; carpentry 1659930087003-2d64e33181f7; general-remodeling 1517581177682-a085bb7ffb15; general-contracting 1554995207-c18c203602cb; standard-room 1634638415860-cef1aafb60c4; rollers 1525909002-1b05e0c869d8. Look up at unsplash.com/photos/<id> for photographer credit if wanted. These are stand-ins; replace with real project photos when the client supplies them.
@@ -34,3 +34,31 @@ Page banners (public/services/*-banner.jpg), Unsplash IDs: services 151182214879
 Service Areas page: areas-banner 1758936382065-40f83f88b53c; areas-street 1748444146081-d141d1034fcb (generic neighbourhoods, not Tulsa).
 
 Replaced (mismatched subject): brick-painting 1688906350179-9cb5aa758c04; commercial-painting 1745092707630-c00ef0a006c4; deck-fence-staining 1788399629860-042a6c4a0ff6; interior-painting-banner 1693985120993-e9b203ce7631.
+
+## Client package update (public/services, public/media, public/areas, public/projects)
+Project photos (public/projects/), owner photo, Maid Joyful logo, training videos (public/videos/), warranty banner, cabinet guide banner, Tulsa skyline and several service photos come from the client-supplied site package. Unsplash photo IDs (free licence) for the rest:
+- limewash: 1534294505385-f75e9b20471c, 1512573867494-6de26c43892b
+- caulking banner: 1607400201515-c2c41c07d307
+- deck-staining banner: 1656646549633-80ad4bd2ab40
+- fence-staining: 1673967683504-d23d3ab5b011, 1769831190663-95fe8454d8c9
+- repair-maintenance banner: 1645651964715-d200ce0939cc
+- property-services: 1613668816690-546c6fa9ad42
+- property-services banner: 1612637968894-660373e23b03
+- apartment-painting: 1460317442991-0ec209397118, 1784853879843-f3c5aacf2569
+- rental-property-painting: 1792630861803-0d4502fa3211, 1789353527986-8ed7c7e75dc8
+- airbnb-painting: 1770414173168-f6c666501225, 1621215052063-6ed29c948b31
+- make-ready-services: 1652829069862-87874e119527
+- make-ready banner: 1789352844477-7a8885ffeb17
+- sell-ready: 1751050743813-03d46859896c, 1781797221329-c3d083ab6d99
+- construction-cleanup: 1669101602108-fa5ba89507ee, 1758273238594-9a9d6c20eaa2
+- diy-partnership: 1595814433015-e6f5ce69614e
+- diy banner: 1595814432314-90095f342694
+- contact banner: 1613844044163-1ad2f2d0b152
+- learn banners: 1631127887321-0a2cf902a002, 1716471330475-f0669db8947a
+- cleaning banner: 1758272421516-9593de0fb5bf
+- cost guide: 1674376360445-2996327553e7
+- exterior guide: 1745665777586-09381ba528d6
+- interior guide: 1693985120993-e9b203ce7631
+- deck guide: 1488441200229-6a4be8f4013d
+- brick guide: 1673135676600-998aa75870cd
+- City banners (generic US houses, not photos of those cities or of client work): broken-arrow 1605276374104-dee2a0ed3cd6; bixby 1792716543476-0758eee6f6b8; jenks 1747188460368-9e61441e97fa; owasso 1649160697540-919919405e76; sapulpa 1778800051399-edb92a0088bd; sand-springs 1631238426783-0fa98b5fb3be; glenpool 1560170412-0f7df0eb0fb1; coweta 1789352050947-c87040ebe0cb; wagoner 1785471722707-7231b1effb8a; catoosa 1675583131102-53b3155b57d4; claremore 1655961539194-fc970b063bc5

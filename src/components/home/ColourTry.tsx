@@ -132,7 +132,7 @@ export default function ColourTry() {
             See the wall before the brush touches it.
           </h2>
           <p data-reveal className="mt-6 max-w-md text-lg text-cream/80">
-            Pick a colour and watch the room change. A preview only. Your matched professional will help you finalize
+            Pick a colour and watch the room change. A preview only. We will help you finalize
             colour and finish.
           </p>
           <div data-reveal className="mt-10 flex flex-wrap gap-4" role="radiogroup" aria-label="Wall colour">

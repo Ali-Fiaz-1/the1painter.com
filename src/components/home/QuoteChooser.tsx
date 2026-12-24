@@ -59,7 +59,7 @@ export default function QuoteChooser() {
         <a href={site.phoneHref} className="btn btn-ghost">Call {site.phone}</a>
       </div>
       <p className="mt-5 text-xs text-cream/75">
-        Next you&apos;ll choose a time on our secure scheduling page. Professionals are independent and matched through our network.
+        Next you&apos;ll choose a time on our secure scheduling page. You are booking directly with our company.
       </p>
     </div>
   );

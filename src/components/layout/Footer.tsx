@@ -50,7 +50,10 @@ export default function Footer() {
                   {n.label}
                 </Link>
               ))}
-            <Link href="/estimate">Request an estimate</Link>
+            <Link href="/how-it-works">How it works</Link>
+            <Link href="/learn">Learning Center</Link>
+            <Link href="/warranty">Warranty</Link>
+            <Link href="/maid-joyful">Maid Joyful cleaning</Link>
             <a href={site.gmbUrl} target="_blank" rel="noopener noreferrer">Google reviews &amp; map</a>
           </FooterCol>
         </div>

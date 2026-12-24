@@ -50,7 +50,7 @@ export default function InnerHero({
         <p className="hero-up mt-5 max-w-xl text-base md:text-lg leading-relaxed text-cream/85" style={{ animationDelay: "0.55s" }}>{intro}</p>
         {showCtas && (
           <div className="hero-up mt-7 flex flex-wrap gap-4" style={{ animationDelay: "0.7s" }}>
-            <Link href="/estimate" className="btn btn-primary">Request a Free Estimate</Link>
+            <Link href="/contact" className="btn btn-primary">Request a Free Estimate</Link>
             <a href={site.phoneHref} className="btn btn-ghost">Call {site.phone}</a>
           </div>
         )}

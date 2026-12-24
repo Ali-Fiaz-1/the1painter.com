@@ -12,7 +12,7 @@ export const cities: City[] = [
   { slug: "glenpool", name: "Glenpool", zips: ["74033"], areas: ["Downtown Glenpool", "Glenpool Estates"], blurb: "South of Tulsa. Request help with repaints, popcorn ceiling removal, drywall patching and other updates that make rooms feel current." },
   { slug: "coweta", name: "Coweta", zips: ["74429"], areas: ["Downtown Coweta", "North Coweta", "South Coweta"], blurb: "Southeast of the metro beyond Broken Arrow. Fence staining, deck work and exterior repaints are natural fits for properties with more outdoor space." },
   { slug: "wagoner", name: "Wagoner", zips: ["74467"], areas: ["Downtown Wagoner", "North Wagoner", "South Wagoner"], blurb: "Further southeast, serving homes in and around town. Tell us the property address and the work you need and we will confirm availability." },
-  { slug: "catoosa", name: "Catoosa", zips: ["74015"], areas: ["Catoosa Hills", "Cherokee Area", "Port Catoosa"], blurb: "East of Tulsa. Residential repaints, commercial spaces and repair work can all be requested, subject to professional availability." },
+  { slug: "catoosa", name: "Catoosa", zips: ["74015"], areas: ["Catoosa Hills", "Cherokee Area", "Port Catoosa"], blurb: "East of Tulsa. Residential repaints, commercial spaces and repair work can all be requested, subject to scheduling." },
   { slug: "claremore", name: "Claremore", zips: ["74017", "74019"], areas: ["Country Club Area", "Downtown Claremore", "Rogers State Area"], blurb: "Northeast of Tulsa, with downtown, country club and university-area homes. Use the property's physical address when you request an estimate." },
 ];
 

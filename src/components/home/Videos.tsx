@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { learningVideos, OLD_SITE_VIDEO_BASE } from "@/content/site";
+import { learningVideos, VIDEO_BASE } from "@/content/site";
 
 const FIRST = 3;
 
@@ -34,7 +34,7 @@ export default function Videos() {
                 preload="none"
                 poster={v.poster || undefined}
                 className="aspect-video w-full bg-black object-cover"
-                src={`${OLD_SITE_VIDEO_BASE}${v.src}.mp4#t=0.5`}
+                src={`${VIDEO_BASE}${v.src}.mp4#t=0.5`}
               />
               <div className="p-7">
                 <h3 className="font-display text-2xl font-semibold">{v.title}</h3>

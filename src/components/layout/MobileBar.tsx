@@ -24,7 +24,7 @@ export default function MobileBar() {
         style={{ paddingBottom: "max(0.75rem, env(safe-area-inset-bottom))" }}
       >
         <a href={site.phoneHref} className="btn btn-ghost !px-3 !py-3.5 text-xs">Call now</a>
-        <Link href="/estimate" className="btn btn-primary !px-3 !py-3.5 text-xs">Get matched</Link>
+        <Link href="/contact" className="btn btn-primary !px-3 !py-3.5 text-xs">Free estimate</Link>
       </div>
     </>
   );

@@ -77,11 +77,11 @@ export default function ProcessStack() {
         </div>
 
         <p data-reveal className="mt-12 max-w-3xl text-sm leading-relaxed text-cream/65">
-          The Number 1 Painter provides referral and professional-matching services. Painting and remodeling work is
-          performed by independent professionals, not employees of The Number 1 Painter.
+          You hire The Number 1 Painter &amp; Remodeling directly. A dedicated project manager visits the jobsite every
+          day during active work, and our owners are available 24/7 for concerns.
         </p>
-        <Link data-reveal href="/estimate" className="btn btn-primary mt-8">
-          Get Matched With a Professional
+        <Link data-reveal href="/contact" className="btn btn-primary mt-8">
+          Request a Free Estimate
         </Link>
       </div>
     </section>

@@ -52,6 +52,8 @@ export default async function ServicePage({ params }: Props) {
   if (!item) notFound();
   const detail = serviceDetails[item.slug];
   const content = serviceContent[item.slug];
+  // Lower-case the title inside sentences, keeping names such as Airbnb and DIY.
+  const phrase = item.title.toLowerCase().replace("airbnb", "Airbnb").replace("diy", "DIY");
   const parent = item.parent ? itemBySlug(item.parent) : undefined;
   const kids = childrenOf(item.slug);
   const included = item.include.length ? item.include : kids.map((k) => k.title);
@@ -71,7 +73,7 @@ export default async function ServicePage({ params }: Props) {
       serviceType: item.title,
       description: content.description,
       areaServed: cities.map((c) => ({ "@type": "City", name: `${c.name}, OK` })),
-      provider: { "@type": "Organization", name: site.fullName, url: siteUrl, telephone: site.phone },
+      provider: { "@id": `${siteUrl}/#business` },
     },
     {
       "@context": "https://schema.org",
@@ -137,9 +139,9 @@ export default async function ServicePage({ params }: Props) {
         <div className="mx-auto grid max-w-[1500px] gap-12 px-5 md:px-10 lg:grid-cols-[1fr_1.2fr]">
           <div className="min-w-0 lg:sticky lg:top-32 lg:self-start">
             <p data-reveal className="eyebrow">When to call</p>
-            <h2 data-reveal className="font-display mt-5 text-[clamp(2rem,4.2vw,3.6rem)] font-semibold leading-[1.04]">Signs it may be time for {item.title.toLowerCase()}.</h2>
-            <p data-reveal className="mt-5 max-w-md text-cream/75">Recognise any of these? Mention them in your request so the professional knows what to look at first.</p>
-            <Link data-reveal href="/estimate" className="btn btn-primary mt-8">Request a Free Estimate</Link>
+            <h2 data-reveal className="font-display mt-5 text-[clamp(2rem,4.2vw,3.6rem)] font-semibold leading-[1.04]">Signs it may be time for {phrase}.</h2>
+            <p data-reveal className="mt-5 max-w-md text-cream/75">Recognise any of these? Mention them in your request so we know what to look at first.</p>
+            <Link data-reveal href="/contact" className="btn btn-primary mt-8">Request a Free Estimate</Link>
           </div>
           <ul className="space-y-4">
             {content.signs.map((t, i) => (
@@ -159,10 +161,10 @@ export default async function ServicePage({ params }: Props) {
         <div className="mx-auto max-w-[1500px] px-5 md:px-10">
           <p data-reveal className="eyebrow">Why choose us</p>
           <h2 data-reveal className="font-display mt-5 max-w-3xl text-[clamp(2.2rem,4.6vw,4rem)] font-semibold leading-[1.03]">
-            Why homeowners start here for {item.title.toLowerCase()}.
+            Why customers hire us for {phrase}.
           </h2>
           <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
-            {[...detail.why, { title: "Screened professionals", body: "Professionals in our referral network are background checked and have their qualifications evaluated." }].map((w, i) => (
+            {[...detail.why, { title: "Daily quality checks", body: "A dedicated project manager visits the jobsite every day during active work." }].map((w, i) => (
               <div key={w.title} data-reveal data-from={i % 2 ? "down" : undefined} className="h-full">
               <article data-tilt className="glass glass-dark h-full p-7">
                 <span className="font-display grid h-12 w-12 place-items-center rounded-2xl bg-gradient-to-br from-magenta to-purple text-lg font-semibold">{i + 1}</span>
@@ -182,7 +184,7 @@ export default async function ServicePage({ params }: Props) {
             <div>
               <p data-reveal data-from="left" className="eyebrow !text-purple">Service details</p>
               <h2 data-reveal data-from="left" className="font-display mt-5 text-[clamp(2rem,4.2vw,3.4rem)] font-semibold leading-[1.04] text-ink">What can be included</h2>
-              <p data-reveal data-from="left" className="mt-5 max-w-md text-ink/70">The final list is set in your written scope, after the professional has seen the project.</p>
+              <p data-reveal data-from="left" className="mt-5 max-w-md text-ink/70">The final list is set in your written scope, after we have seen the project.</p>
             </div>
             <ul className="grid gap-3 sm:grid-cols-2">
               {included.map((t) => (
@@ -205,7 +207,7 @@ export default async function ServicePage({ params }: Props) {
             ))}
           </div>
 
-          <h3 data-reveal className="font-display mt-20 text-[clamp(1.6rem,3vw,2.4rem)] font-semibold text-ink">What affects your {item.title.toLowerCase()} project</h3>
+          <h3 data-reveal className="font-display mt-20 text-[clamp(1.6rem,3vw,2.4rem)] font-semibold text-ink">What affects your {phrase} project</h3>
           <div className="mt-8 grid gap-5 md:grid-cols-3">
             {content.factors.map((o) => (
               <article key={o.title} data-reveal className="rounded-3xl border-t-4 border-magenta bg-white p-7 shadow-[0_24px_50px_-30px_rgba(27,11,58,0.45)]">
@@ -263,7 +265,7 @@ export default async function ServicePage({ params }: Props) {
 
       {/* 6. Service FAQs */}
       <div id="faqs" className="scroll-mt-24">
-        <Faqs title={`${item.title} questions.`} items={[...detail.faqs, ...content.faqs, ...questions.slice(3, 4)]} />
+        <Faqs title={`${item.title} questions.`} items={[...detail.faqs, ...content.faqs, ...questions.slice(0, 1)]} />
       </div>
 
       <section data-tone="ink" className="relative py-16 md:py-20">
@@ -275,11 +277,11 @@ export default async function ServicePage({ params }: Props) {
               <Link key={c.slug} href={`/areas/${c.slug}`} className="rounded-full bg-white/10 px-5 py-2.5 text-sm font-semibold ring-1 ring-white/15 transition-colors hover:bg-cream hover:text-ink">{c.name}</Link>
             ))}
           </div>
-          <p className="mt-5 text-sm text-cream/60">Service availability depends on the project and professional availability.</p>
+          <p className="mt-5 text-sm text-cream/60">We confirm availability for each property address.</p>
         </div>
       </section>
 
-      <CtaBand title={`Ready to talk about ${item.title.toLowerCase()}?`} />
+      <CtaBand title={`Ready to talk about ${phrase}?`} />
     </>
   );
 }

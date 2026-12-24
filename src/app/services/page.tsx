@@ -15,16 +15,16 @@ export const metadata: Metadata = {
   alternates: { canonical: "/services" },
   title: "Painting & Remodeling Services in Greater Tulsa",
   description:
-    "Residential painting, home remodeling, carpentry, general contracting and mold & moisture assessment in Greater Tulsa. Get matched with a qualified independent professional.",
+    "Painting, home remodeling, carpentry, repairs and property make-ready services in Greater Tulsa. Hire one company directly, with a 5-year workmanship warranty.",
 };
 
 const reasons = [
-  { title: "Background checked", body: "Professionals in our referral network are checked before they are eligible to receive homeowner projects, so you are not starting from an anonymous listing." },
-  { title: "Qualifications evaluated", body: "Screening looks at qualifications, not just who happens to be free. The aim is someone suited to the kind of work you are asking for." },
-  { title: "Matched to your project", body: "We review what you need, including the surfaces, condition and timing you describe, and identify an appropriate independent professional." },
+  { title: "Certified painters", body: "Every painter completes our extensive internal certification process before performing painting work." },
+  { title: "Daily jobsite visits", body: "Your dedicated project manager visits every day during active work to check quality, progress and your satisfaction." },
+  { title: "Owners available 24/7", body: "Direct access for customer service and project concerns. This is owner access, not round-the-clock field work." },
   { title: "Clear written scope", body: "Surfaces, preparation, finishes and exclusions are defined before work starts, which makes proposals easier to compare and surprises less likely." },
-  { title: "Final walkthrough", body: "Completion is a defined step. The work is inspected and walked through with you, and open items are talked over before it is called finished." },
-  { title: "Warranty on qualifying work", body: "Qualifying work may include a 5-year workmanship warranty under the applicable project terms. Ask what is covered and what is excluded." },
+  { title: "Final walkthrough", body: "Completion is a defined step. The work is inspected and walked through with you, and open items are addressed." },
+  { title: "Five-year workmanship warranty", body: "Applies to painting and remodeling projects. Your written documents set out coverage, exclusions and terms." },
 ];
 
 // Longer copy under each category on this page.
@@ -35,10 +35,10 @@ const more: Record<string, string> = {
     "Remodeling usually touches more than one trade. Thinking through layout, materials and the order of work early helps avoid doing anything twice. Tell us which rooms matter most, what is not working today and what you would like to keep.",
   carpentry:
     "Wood outside takes sun, rain and freezing nights, and small soft spots grow if they are painted over. Repairing or replacing damaged boards and trim first gives decks, fences and siding a sound base for stain or paint.",
-  "general-contracting":
-    "Many homes have a list rather than one big job: a damaged ceiling, a dated texture, trim that needs attention. Grouping these into one request makes it easier to plan who does what and in which order.",
-  "mold-moisture-assessment":
-    "Stains, odours and peeling finishes are often signs of moisture. Finding where the water comes from matters before anything is covered. An assessment helps you decide what needs to be fixed, cleaned or repaired next.",
+  "repair-maintenance":
+    "Stains, odours, cracks and peeling finishes are often signs of a cause underneath. Finding it before anything is covered is what makes a repair last.",
+  "property-services":
+    "Turnovers run better when paint, repairs and cleaning share one plan. Send the address, unit count and target date, and one project manager oversees the agreed work.",
 };
 
 const clients = [
@@ -50,9 +50,9 @@ const clients = [
 
 const tips = [
   { title: "Describe the surfaces", body: "Walls, ceilings, trim, cabinets, siding, brick or decking. Rough room counts or sizes are enough to start." },
-  { title: "Point out damage", body: "Cracks, stains, peeling paint, soft wood or past leaks. Photos help the professional understand preparation." },
+  { title: "Point out damage", body: "Cracks, stains, peeling paint, soft wood or past leaks. Photos help us understand the preparation." },
   { title: "Say what finish you want", body: "Colours and sheens you like, or that you would like advice. Note anything that must be matched." },
-  { title: "Share your timing", body: "Move dates, events, tenants or pets. Availability depends on the project and the professional." },
+  { title: "Share your timing", body: "Move dates, events, tenants or pets. Tell us your deadline so the schedule can be planned around it." },
 ];
 
 const guide = [
@@ -64,7 +64,7 @@ const guide = [
   { problem: "The kitchen no longer works for you", slug: "kitchen-remodeling" },
   { problem: "Trim or boards feel soft", slug: "wood-repair" },
   { problem: "Deck boards or rails are loose", slug: "deck-building" },
-  { problem: "Fence or deck has turned grey", slug: "deck-fence-staining" },
+  { problem: "Fence or deck has turned grey", slug: "deck-staining" },
   { problem: "Holes or cracks in the walls", slug: "drywall-repair" },
   { problem: "Textured ceiling looks old", slug: "popcorn-ceiling-removal" },
   { problem: "Stains or musty smell keep returning", slug: "mold-moisture-assessment" },
@@ -95,7 +95,7 @@ export default function ServicesPage() {
         crumbs={[{ label: "Home", href: "/" }, { label: "Services" }]}
         eyebrow="Painting, repairs & remodeling"
         title="Our residential & commercial services."
-        intro="Tell us about your project and we connect you with a qualified independent professional. Choose a service to see what it can include."
+        intro="Hire us directly. We manage the agreed work, assign a dedicated project manager and stand behind painting and remodeling workmanship."
         image="/services/services-banner.jpg"
         alt="Two painters rolling a wall in red and blue"
         level="main"
@@ -112,7 +112,7 @@ export default function ServicesPage() {
           </div>
           <div className="min-w-0 space-y-5 text-lg leading-relaxed text-cream/80">
             <p data-reveal>Most projects are more than a coat of paint. A room may need drywall repair first, an exterior may hide soft trim, and a kitchen refresh can involve cabinets, walls and carpentry at once. These services are listed together so you can describe the whole job in one place.</p>
-            <p data-reveal>You tell us what you need. We review it and identify an appropriate independent professional from our network, who then talks with you about pricing, scheduling and the details of the work.</p>
+            <p data-reveal>You tell us what you need. We evaluate the project, explain the written scope, price and schedule, then manage the work with daily visits from your project manager.</p>
             <p data-reveal>Not sure which service fits? Describe the problem in your own words, such as a stain that keeps coming back or a deck that has turned grey. We can work out where it belongs from there.</p>
           </div>
         </div>
@@ -123,7 +123,7 @@ export default function ServicesPage() {
         <div className="mx-auto max-w-[1500px] px-5 md:px-10">
           <p data-reveal className="eyebrow !text-purple">Our services</p>
           <h2 data-reveal className="font-display mt-5 max-w-3xl text-[clamp(2.4rem,5.2vw,4.8rem)] font-semibold leading-[1.02] text-ink">
-            Five ways we help with your home.
+            Five ways we help with your property.
           </h2>
           <nav aria-label="Service categories" data-reveal className="mt-8 flex flex-wrap gap-3">
             {topLevel.map((s) => (
@@ -260,19 +260,19 @@ export default function ServicesPage() {
             <p data-reveal className="eyebrow">About us</p>
             <h2 data-reveal className="font-display mt-5 text-[clamp(2.4rem,5vw,4.6rem)] font-semibold leading-[1.02]">{site.tagline}</h2>
             <p data-reveal className="mt-7 text-lg leading-relaxed text-cream/85">
-              {site.fullName} helps homeowners across {site.region} connect with independent painting and remodeling professionals.
+              {site.fullName} is a locally owned painting and remodeling company serving homes and businesses across {site.region}. Owners: {site.owners}.
             </p>
             <p data-reveal className="mt-4 leading-relaxed text-cream/75">
-              Professionals in our referral network are screened and evaluated before they are eligible to receive homeowner project opportunities. Painting and remodeling work is performed by the independent professionals matched with you.
+              All our painters complete our extensive internal certification, and every job has a dedicated project manager who visits the jobsite each day during active work.
             </p>
             <p data-reveal className="mt-4 leading-relaxed text-cream/75">
               Our goal is simple: a clear scope, careful preparation and a finish you are glad to live with.
             </p>
             <p data-reveal className="mt-4 leading-relaxed text-cream/75">
-              Choosing someone to work in your home takes trust. Our part is to make that first choice easier: we collect the details of your project, match it with a screened professional and give you clear questions to ask before anything begins.
+              Choosing someone to work in your home takes trust. Our owners are available 24/7 for customer service and project concerns, so you always know who is responsible.
             </p>
             <div data-reveal className="mt-9 flex flex-wrap gap-4">
-              <Link href="/estimate" className="btn btn-primary">Request a Free Estimate</Link>
+              <Link href="/contact" className="btn btn-primary">Request a Free Estimate</Link>
               <a href={site.phoneHref} className="btn btn-ghost">Call {site.phone}</a>
             </div>
           </div>
@@ -284,7 +284,7 @@ export default function ServicesPage() {
         <div className="mx-auto max-w-[1500px] px-5 md:px-10">
           <p data-reveal className="eyebrow !text-purple">Why choose us</p>
           <h2 data-reveal className="font-display mt-5 max-w-3xl text-[clamp(2.4rem,5vw,4.4rem)] font-semibold leading-[1.02] text-ink">
-            A better way to find the right professional.
+            One company, accountable to you.
           </h2>
           <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {reasons.map((r, i) => (

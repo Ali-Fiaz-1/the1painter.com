@@ -23,7 +23,7 @@ export default function Standard() {
           {/* Glass badges floating over the photo */}
           <div data-reveal data-from="right" className="glass glass-dark absolute -right-3 top-10 w-60 p-5 md:-right-10">
             <p className="font-display text-4xl font-semibold text-cream">5-Year</p>
-            <p className="mt-1 text-sm font-semibold text-cream/85">Workmanship warranty on qualifying work</p>
+            <p className="mt-1 text-sm font-semibold text-cream/85">Workmanship warranty on painting and remodeling</p>
           </div>
           <div data-reveal data-from="left" className="glass glass-dark absolute -left-3 bottom-10 w-64 p-5 md:-left-8">
             <p className="eyebrow !text-[0.65rem]">Final walkthrough</p>

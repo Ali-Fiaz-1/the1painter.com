@@ -1,66 +1,89 @@
 import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
 import InnerHero from "@/components/inner/InnerHero";
 import CtaBand from "@/components/inner/CtaBand";
 import TrustMarquee from "@/components/home/TrustMarquee";
-import Link from "next/link";
 import Reviews from "@/components/home/Reviews";
-import { Cards, Split, Head } from "@/components/inner/Parts";
+import { Cards, Head, Split } from "@/components/inner/Parts";
 import { cities } from "@/content/cities";
 import { topLevel } from "@/content/catalog";
 import { site } from "@/content/site";
 
 export const metadata: Metadata = {
-  title: "About Us",
-  description: "The Number 1 Painter helps Greater Tulsa homeowners connect with screened independent painting and remodeling professionals.",
+  title: "About Us | Locally Owned Tulsa Painting Company",
+  description: `Meet ${site.owners}, owners of The Number 1 Painter & Remodeling. Certified painters, daily quality checks and owner access 24/7.`,
   alternates: { canonical: "/about-us" },
 };
 
 const values = [
-  { title: "Be straight with people", body: "Say what we are: a referral and professional-matching service. The work is performed by independent professionals." },
-  { title: "Screen before we refer", body: "Background checks and an evaluation of qualifications come before any homeowner project." },
-  { title: "Clear scope", body: "Encourage written detail on surfaces, preparation, finishes and exclusions so nothing is assumed." },
-  { title: "Respect the home", body: "A home is where people live. Protection, cleanliness and courtesy are part of the job." },
-  { title: "Finish properly", body: "A final walkthrough turns done into agreed." },
-  { title: "Stand behind quality", body: "Qualifying work may include a 5-year workmanship warranty under the project terms." },
+  { title: "Direct company accountability", body: "You hire us. Responsibility for the finished work stays with us." },
+  { title: "Written estimates and scope", body: "What is included, how it will be prepared and what it costs are set out before work starts." },
+  { title: "Respect for your property", body: "Floors, belongings and work areas are protected and kept organized." },
+  { title: "Daily checks and walkthrough", body: "Your project manager visits every active day, then walks the result with you." },
+  { title: "Five-year warranty", body: "Workmanship warranty on painting and remodeling work." },
+  { title: "Customer-friendly", body: "Our goal is to be the most customer-friendly painting company in Northeast Oklahoma. We want to show you, not just tell you." },
 ];
 
 export default function AboutPage() {
   return (
     <>
       <InnerHero
-        crumbs={[{ label: "Home", href: "/" }, { label: "About Us" }]}
-        eyebrow="Who we are"
-        title="Because nobody wants Number 2 on your house."
-        intro="A Greater Tulsa service that helps homeowners find the right independent professional for painting, repairs and remodeling."
+        crumbs={[{ label: "Home", href: "/" }, { label: "About" }]}
+        eyebrow="Locally owned"
+        title="Meet The Number 1 Painter."
+        intro="A locally owned painting and remodeling company committed to earning your trust through our work."
         image="/services/home-remodeling.jpg"
         alt="Tradespeople working inside a home renovation"
         level="main"
       />
       <TrustMarquee />
+
+      <section data-tone="ink" className="section-light relative overflow-hidden py-20 md:py-28">
+        <div className="mx-auto grid max-w-[1500px] items-center gap-12 px-5 md:px-10 lg:grid-cols-2 lg:gap-16">
+          <div data-mask className="sheen relative aspect-[6/5] overflow-hidden rounded-3xl bg-white shadow-[0_50px_100px_-45px_rgba(27,11,58,0.65)]">
+            <Image src="/media/owners.webp" alt={`${site.owners}, owners of ${site.fullName}`} fill sizes="(min-width:1024px) 50vw, 100vw" className="object-contain object-bottom" />
+          </div>
+          <div className="min-w-0">
+            <Head eyebrow="Meet the owners" title="Joshua & Misty McGee." />
+            <div className="mt-7 space-y-4 text-lg leading-relaxed text-ink/70">
+              <p data-reveal>We serve homeowners and businesses throughout Northeast Oklahoma. When you hire us, you hire the company responsible for the finished work, quality control and your experience.</p>
+              <p data-reveal>We are available 24/7 for customer service and project concerns, so you are never left wondering who to talk to.</p>
+              <p data-reveal className="font-display text-2xl text-purple">&ldquo;{site.tagline}&rdquo;</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <Cards eyebrow="Our commitment" title="The Number 1 Standard." items={values} />
+
       <Split
-        eyebrow="About us"
-        title="Local help choosing who works on your home."
+        eyebrow="Our sister company"
+        title="A beautiful finish. A joyful clean."
         paragraphs={[
-          `${site.fullName} serves homeowners, landlords and businesses across ${site.region}. The line in our name is half a joke and all serious: the person you let into your home should be a first choice, not a fallback.`,
-          "We connect you with independent painting and remodeling professionals. Those in our referral network are screened and evaluated before they are eligible to receive homeowner projects.",
-          "Our part is to understand your project, match it sensibly and help you know what to ask for. The professional prices it, schedules it and does the work.",
+          "Maid Joyful Cleaning Co. completes the experience with post-construction cleanup, move-in and move-out cleaning, rental turnover cleaning and residential cleaning.",
+          "Ask about sister-company discounts and a complimentary one-time cleaning service on qualifying painting and remodeling projects.",
         ]}
         image="/services/about.jpg"
         alt="Loading a paint brush from a tray"
       />
-      <Cards eyebrow="What we care about" title="The way we like things done." items={values} />
-      <section data-tone="ink" className="section-light relative py-20 md:py-28">
+
+      <section data-tone="ink" className="relative py-20 md:py-28">
         <div className="mx-auto max-w-[1500px] px-5 md:px-10">
-          <Head eyebrow="What and where" title="Services across Greater Tulsa." />
-          {[topLevel.map((s) => ({ name: s.title, href: `/services/${s.slug}` })), cities.map((c) => ({ name: c.name, href: `/areas/${c.slug}` }))].map((group, i) => (
-            <div key={i} data-reveal className="mt-8 flex flex-wrap gap-3">
-              {group.map((l) => <Link key={l.href} href={l.href} className="rounded-full bg-white px-5 py-2.5 text-sm font-bold text-ink shadow-[0_12px_30px_-20px_rgba(27,11,58,0.6)] transition-colors hover:bg-purple hover:text-cream">{l.name}</Link>)}
-            </div>
-          ))}
+          <Head eyebrow="What we do" title="Painting, remodeling and property services." dark />
+          <div data-reveal className="mt-8 flex flex-wrap gap-3">
+            {topLevel.map((s) => <Link key={s.slug} href={`/services/${s.slug}`} className="rounded-full bg-white/10 px-5 py-2.5 text-sm font-semibold ring-1 ring-white/15 hover:bg-cream hover:text-ink">{s.title}</Link>)}
+            <Link href="/maid-joyful" className="rounded-full bg-white/10 px-5 py-2.5 text-sm font-semibold ring-1 ring-white/15 hover:bg-cream hover:text-ink">Maid Joyful cleaning</Link>
+          </div>
+          <p data-reveal className="eyebrow mt-12">Where we work</p>
+          <div data-reveal className="mt-5 flex flex-wrap gap-3">
+            {cities.map((c) => <Link key={c.slug} href={`/areas/${c.slug}`} className="rounded-full bg-white/10 px-5 py-2.5 text-sm font-semibold ring-1 ring-white/15 hover:bg-cream hover:text-ink">{c.name}</Link>)}
+          </div>
         </div>
       </section>
+
       <Reviews />
-      <CtaBand />
+      <CtaBand title="Let us show you the difference." />
     </>
   );
 }

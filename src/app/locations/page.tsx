@@ -13,7 +13,7 @@ import { site } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Service Areas in Greater Tulsa, Oklahoma",
-  description: "Painting and remodeling professionals serving Tulsa, Broken Arrow, Bixby, Jenks, Owasso, Sapulpa, Sand Springs, Glenpool, Coweta, Wagoner, Catoosa and Claremore.",
+  description: "House painters and remodelers serving Tulsa, Broken Arrow, Bixby, Jenks, Owasso, Sapulpa, Sand Springs, Glenpool, Coweta, Wagoner, Catoosa and Claremore.",
 };
 
 const conditions = [
@@ -35,7 +35,7 @@ const faqs = [
   { q: "My town is not listed. Can I still ask?", a: `Yes. Call ${site.phone} or request an estimate with the property address and we will confirm whether a professional is available.` },
   { q: "Is every service offered in every community?", a: "You can request any listed service. What can be scheduled depends on the project and on professional availability." },
   { q: "Can I use my mailing ZIP code?", a: "Use the address where the work will happen. A mailing or PO box ZIP code does not identify the jobsite; for example, 74018 in Claremore is a mailing code." },
-  { q: "Who will do the work at my home?", a: "An independent professional from our referral network, matched to your project. That professional discusses pricing, scheduling and the details with you." },
+  { q: "Who will do the work at my home?", a: "Our own team. We assign a dedicated project manager and discuss pricing, scheduling and the details with you." },
 ];
 
 export default function LocationsPage() {
@@ -44,7 +44,7 @@ export default function LocationsPage() {
       <InnerHero
         crumbs={[{ label: "Home", href: "/" }, { label: "Service Areas" }]}
         eyebrow="Greater Tulsa communities we serve"
-        title="Find a qualified painter in your area."
+        title="Painters and remodelers near you."
         intro="Twelve communities around Tulsa, one place to request painting, repair and remodeling work. Choose yours to see its ZIP codes and neighbourhoods."
         image="/services/areas-banner.jpg"
         alt="Aerial view of a tree-lined residential neighbourhood"
@@ -60,12 +60,12 @@ export default function LocationsPage() {
             <p data-reveal className="eyebrow !text-purple">Local service</p>
             <h2 data-reveal className="font-display mt-5 text-[clamp(2.3rem,4.8vw,4.4rem)] font-semibold leading-[1.02] text-ink">Painting and remodeling across {site.region}.</h2>
             <div className="mt-7 max-w-2xl space-y-4 text-lg leading-relaxed text-ink/70">
-              <p data-reveal>{site.fullName} helps homeowners, landlords and businesses in and around Tulsa connect with independent painting and remodeling professionals.</p>
+              <p data-reveal>{site.fullName} paints and remodels for homeowners, landlords and businesses in and around Tulsa. You hire us directly.</p>
               <p data-reveal>Homes here differ a great deal, from older houses with wood trim and plaster to new subdivisions with drywall and fibre siding. That is why each request starts with your property: where it is, what condition it is in and what you want done.</p>
-              <p data-reveal>Tell us the address and the work. We review it and identify an appropriate independent professional who can confirm availability and talk through the next step.</p>
+              <p data-reveal>Tell us the address and the work. We confirm availability for your address and arrange your estimate.</p>
             </div>
             <div data-reveal className="mt-9 flex flex-wrap gap-4">
-              <Link href="/estimate" className="btn btn-primary">Request a Free Estimate</Link>
+              <Link href="/contact" className="btn btn-primary">Request a Free Estimate</Link>
               <a href="#communities" className="text-sm font-bold text-purple hover:text-magenta">See all communities &rarr;</a>
             </div>
           </div>

@@ -97,7 +97,7 @@ export default function Header() {
               return (
                 <div key={n.href} className="group">
                   {link}
-                  <div className="invisible absolute left-1/2 top-full w-[min(1100px,94vw)] -translate-x-1/2 translate-y-2 pt-4 opacity-0 transition-all duration-300 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
+                  <div className="invisible absolute left-1/2 top-full whitespace-normal w-[min(1100px,94vw)] -translate-x-1/2 translate-y-2 pt-4 opacity-0 transition-all duration-300 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
                     <div className="rounded-2xl bg-ink-2/95 p-7 shadow-[0_40px_80px_-30px_rgba(0,0,0,0.8)] ring-1 ring-white/15 backdrop-blur-2xl">
                       {n.label === "Services" ? (
                         <div className="grid grid-cols-5 gap-6">
@@ -140,7 +140,7 @@ export default function Header() {
               {site.phone}
             </a>
             <div className="hidden md:block">
-              <Link href="/estimate" className="btn btn-primary !px-5 !py-3 text-sm">
+              <Link href="/contact" className="btn btn-primary !px-5 !py-3 text-sm">
                 Start My Project
               </Link>
             </div>

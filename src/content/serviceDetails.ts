@@ -1,6 +1,6 @@
 // Page copy for each service: why it matters, the common options and service FAQs.
 // General guidance written for this site. It states no prices, timelines or
-// company claims; those belong to the written estimate from the professional.
+// company claims; those belong to the written estimate.
 
 export type Point = { title: string; body: string };
 export type Faq = { q: string; a: string };
@@ -14,7 +14,7 @@ export const serviceDetails: Record<string, Detail> = {
     why: [
       p("Preparation comes first", "Scraping, patching, sanding and priming are defined up front, because they decide how long a finish holds."),
       p("Coatings chosen for the surface", "Walls, siding, cabinets and brick each need a different primer, coating and sheen."),
-      p("One point of contact to start", "Tell us once. We match the project with an independent professional suited to the surfaces involved."),
+      p("One point of contact to start", "Tell us once. A dedicated project manager oversees the surfaces involved."),
     ],
     options: [
       p("Inside", "Walls, ceilings, trim, doors and cabinets."),
@@ -22,8 +22,8 @@ export const serviceDetails: Record<string, Detail> = {
       p("Business properties", "Offices, retail and other commercial spaces planned around opening hours."),
     ],
     faqs: [
-      f("Can interior and exterior work be done in one project?", "It can. Describe both when you submit your project so the matched professional can plan the order of work and protection for each."),
-      f("Who chooses the paint and colours?", "You make the final choice. The professional can explain which products and sheens suit each surface."),
+      f("Can interior and exterior work be done in one project?", "It can. Describe both when you contact us so we can plan the order of work and protection for each."),
+      f("Who chooses the paint and colours?", "You make the final choice. We can explain which products and sheens suit each surface."),
     ],
   },
   "interior-painting": {
@@ -38,7 +38,7 @@ export const serviceDetails: Record<string, Detail> = {
       p("Trim and doors only", "A crisp update where the walls are still in good shape."),
     ],
     faqs: [
-      f("Do I need to move my furniture?", "Agree this in the written scope. Some professionals move and cover larger pieces; small and fragile items are usually best moved by you."),
+      f("Do I need to move my furniture?", "Agree this in the written scope. Larger pieces can often be moved and covered; small and fragile items are usually best moved by you."),
       f("Can I stay at home during the work?", "Most interior projects can be done in an occupied home. Tell us about children, pets or sensitivities so ventilation and room order can be planned."),
     ],
   },
@@ -70,7 +70,7 @@ export const serviceDetails: Record<string, Detail> = {
       p("Exterior", "Siding, masonry and trim, where suitable."),
     ],
     faqs: [
-      f("Can work happen outside opening hours?", "Ask for it when you submit the project. Availability depends on the matched professional."),
+      f("Can work happen outside opening hours?", "Ask for it when you request your estimate. Availability depends on the schedule."),
       f("Do you handle drywall patching too?", "Patching and surface preparation can be included in the same scope."),
     ],
   },
@@ -86,7 +86,7 @@ export const serviceDetails: Record<string, Detail> = {
       p("Colour change", "From dark stain to a light painted finish, or the reverse."),
     ],
     faqs: [
-      f("How soon can I use the cabinets?", "Coatings dry before they fully cure. Ask the professional how gently to treat doors and drawers in the first weeks."),
+      f("How soon can I use the cabinets?", "Coatings dry before they fully cure. Ask us how gently to treat doors and drawers in the first weeks."),
       f("Are the doors removed?", "Removing doors and hardware generally gives a cleaner result. Confirm the method in the written scope."),
     ],
   },
@@ -110,7 +110,7 @@ export const serviceDetails: Record<string, Detail> = {
     why: [
       p("One plan across trades", "Carpentry, drywall and paint are sequenced so one trade does not undo another."),
       p("Scope written down", "Assumptions, repairs and exclusions are listed before work begins."),
-      p("Matched to the project", "We look for an independent professional suited to the rooms and work involved."),
+      p("One accountable company", "Certified painters and a dedicated project manager for the rooms and work involved."),
     ],
     options: [
       p("Room update", "Finishes, trim and fixtures in one space."),
@@ -118,7 +118,7 @@ export const serviceDetails: Record<string, Detail> = {
       p("Multi-room renovation", "Coordinated improvements planned in stages."),
     ],
     faqs: [
-      f("Where should I start?", "List the rooms, what is not working today and what you want to keep. That gives the professional a clear starting scope."),
+      f("Where should I start?", "List the rooms, what is not working today and what you want to keep. That gives us a clear starting scope."),
       f("What if something unexpected is found?", "Hidden damage can appear once surfaces are opened. Changes to the scope should be discussed and agreed in writing before extra work starts."),
     ],
   },
@@ -166,7 +166,7 @@ export const serviceDetails: Record<string, Detail> = {
       p("Outdoor wood", "Decks, fences, stairs and railings."),
     ],
     faqs: [
-      f("Repair or replace?", "It depends on how far damage goes and whether the source of moisture is fixed. The professional should explain the reason for either."),
+      f("Repair or replace?", "It depends on how far damage goes and whether the source of moisture is fixed. We explain the reason for either."),
       f("Is painting included?", "It can be. Ask for priming and finish coats to be listed with the carpentry."),
     ],
   },
@@ -183,7 +183,7 @@ export const serviceDetails: Record<string, Detail> = {
     ],
     faqs: [
       f("Do I need a permit?", "Requirements vary by city and by the size and height of the deck. Confirm who checks and obtains any permit before work starts."),
-      f("When can a new deck be stained?", "New wood often needs time to dry before stain will take. Ask the professional for timing based on the lumber used."),
+      f("When can a new deck be stained?", "New wood often needs time to dry before stain will take. Ask us for timing based on the lumber used."),
     ],
   },
   "wood-repair": {
@@ -198,24 +198,8 @@ export const serviceDetails: Record<string, Detail> = {
       p("Trim and built-ins", "Repairing or adding detail work."),
     ],
     faqs: [
-      f("How do I know if wood is rotten?", "Soft spots, peeling paint and dark staining are common signs. A professional can probe and confirm."),
+      f("How do I know if wood is rotten?", "Soft spots, peeling paint and dark staining are common signs. We can probe and confirm."),
       f("Can you match old trim?", "Often a close profile is available, and some can be made up. Ask before the work is agreed."),
-    ],
-  },
-  "deck-fence-staining": {
-    why: [
-      p("Clean wood takes stain", "Washing and drying are part of the job, not extras."),
-      p("Stain suited to exposure", "Sun, rain and the existing finish guide the product."),
-      p("Protection, not just colour", "A sound coating helps wood stand up to the weather."),
-    ],
-    options: [
-      p("Clear or natural", "Shows the grain with light protection."),
-      p("Semi-transparent", "Adds colour while the grain still shows."),
-      p("Solid", "Even colour that covers weathered or mixed boards."),
-    ],
-    faqs: [
-      f("How often should it be re-coated?", "It depends on sun exposure, traffic and the product. Horizontal deck boards usually wear sooner than fences."),
-      f("Can you stain over old stain?", "Usually after cleaning and preparation, if the products are compatible. Peeling coatings need removal first."),
     ],
   },
   "general-contracting": {
@@ -230,7 +214,7 @@ export const serviceDetails: Record<string, Detail> = {
       p("Remodel support", "Coordination for qualifying multi-trade work."),
     ],
     faqs: [
-      f("What counts as a qualifying project?", "Submit the details and we will review them. Availability depends on the scope and on a suitable professional."),
+      f("What counts as a qualifying project?", "Submit the details and we will review them. Availability depends on the scope and the schedule."),
       f("Who handles permits and licensed trades?", "Confirm this in the written scope before work starts, including which parts need a licensed specialist."),
     ],
   },
@@ -313,5 +297,75 @@ export const serviceDetails: Record<string, Detail> = {
       f("Are hairline cracks a problem?", "Many are cosmetic, but they can let water in over time. Have them assessed, especially around windows and doors."),
       f("Will the repair match?", "Texture and colour can be matched closely. Coating the full wall gives the most uniform look."),
     ],
+  },
+  "limewash": {
+    why: [p("Tested before it is applied", "We check absorption and moisture so the finish suits your brick."), p("Sample approval", "You see the look on your own wall before the whole surface is done."), p("Five-year workmanship warranty", "Our painting work is backed by our written warranty.")],
+    options: [p("Full coverage", "A clean, even, matte appearance."), p("Distressed", "Areas of brick left showing for an aged look."), p("Fireplaces", "Interior brick updated without losing texture.")],
+    faqs: [],
+  },
+  "caulking": {
+    why: [p("Right joints only", "Drainage gaps are left open and true joints are sealed."), p("Flexible products", "Sealant is chosen for movement and exposure."), p("Finished properly", "Joints are tooled neatly and left ready for paint.")],
+    options: [p("Exterior", "Windows, doors, trim and siding joints."), p("Interior trim", "Baseboards, casings and crown before painting."), p("Wet areas", "Tubs, showers and vanities with suitable sealant.")],
+    faqs: [],
+  },
+  "pressure-washing": {
+    why: [p("Matched pressure", "Gentle where it needs to be, stronger where it is safe."), p("Protection first", "Openings, plants and fixtures are considered."), p("Part of a system", "Cleaning is planned with the coating that follows.")],
+    options: [p("House wash", "Siding, trim and soffits."), p("Flatwork", "Driveways, walks and patios."), p("Wood", "Decks and fences before staining.")],
+    faqs: [],
+  },
+  "deck-staining": {
+    why: [p("Preparation first", "Cleaning and sanding are written into the scope."), p("Repairs included", "Carpentry can be handled by the same company."), p("Weather-aware", "Work is planned around dry conditions.")],
+    options: [p("Clear or toned", "Shows the most natural grain."), p("Semi-transparent", "Colour with grain still visible."), p("Solid", "Maximum colour and coverage for older wood.")],
+    faqs: [],
+  },
+  "fence-staining": {
+    why: [p("Even coverage", "Spray and brush work together so gaps are not missed."), p("Protected surroundings", "Plants, pavement and neighbours are considered."), p("Repairs too", "Carpentry is available if boards need replacing.")],
+    options: [p("Semi-transparent", "Grain shows with added colour."), p("Solid", "Uniform colour on older fences."), p("Repair and stain", "Boards replaced, then finished to match.")],
+    faqs: [],
+  },
+  "repair-maintenance": {
+    why: [p("One company", "Repairs and finishing are not split between contractors."), p("Daily oversight", "A project manager checks progress while work is active."), p("Honest limits", "Specialised remediation is referred to qualified providers.")],
+    options: [p("Walls and ceilings", "Drywall, texture and popcorn work."), p("Exterior", "Stucco, caulking and washing."), p("Air and moisture", "Mold, moisture and odor concerns.")],
+    faqs: [],
+  },
+  "property-services": {
+    why: [p("One accountable company", "Paint, repairs and improvements under one scope."), p("Daily oversight", "A project manager visits each active day."), p("Cleaning available", "Sister company Maid Joyful handles turnover cleaning.")],
+    options: [p("Apartments", "Unit repaints and common areas."), p("Rentals", "Move-out repaints and repairs."), p("Short-term rentals", "Refreshes between bookings.")],
+    faqs: [],
+  },
+  "apartment-painting": {
+    why: [p("Built around move-in dates", "Work is sequenced to your calendar."), p("Certified painters", "Every painter completes our internal certification."), p("Five-year workmanship warranty", "Applies to painting and remodeling projects under written terms.")],
+    options: [p("Unit turns", "Full repaint or touch-up between residents."), p("Common areas", "Halls, lobbies, stairwells and amenities."), p("Exteriors", "Siding, trim and wood repair.")],
+    faqs: [],
+  },
+  "rental-property-painting": {
+    why: [p("One company to call", "Paint, patching and repairs together."), p("Clear written scope", "You know what is included before work starts."), p("Owner access", "Our owners are available 24/7 for concerns.")],
+    options: [p("Refresh", "Touch-ups and high-wear areas."), p("Repaint", "Walls, trim and doors throughout."), p("Upgrade", "Cabinets, kitchen or bath improvements.")],
+    faqs: [],
+  },
+  "airbnb-painting": {
+    why: [p("Calendar-aware", "Work planned around your bookings."), p("Guest-ready finish", "Final walkthrough before the property is handed back."), p("Cleaning available", "Maid Joyful can prepare the space.")],
+    options: [p("Quick refresh", "Touch-ups and high-touch surfaces."), p("New look", "Full repaint and accent walls."), p("Upgrade", "Kitchen and bathroom updates.")],
+    faqs: [],
+  },
+  "make-ready-services": {
+    why: [p("Single scope", "One list, one company, one point of contact."), p("Daily visits", "Progress is checked every active day."), p("Ready to occupy", "Cleaning can be coordinated at the end.")],
+    options: [p("Basic turn", "Paint touch-up and patching."), p("Full turn", "Repaint, repairs and hardware-level fixes."), p("Renovation", "Kitchen, bath and larger updates.")],
+    faqs: [],
+  },
+  "sell-ready": {
+    why: [p("Priorities first", "We help you choose, not upsell."), p("One schedule", "Repairs, paint and cleaning lined up before photos."), p("Warranty", "Painting and remodeling workmanship is covered for five years under written terms.")],
+    options: [p("Curb appeal", "Door, trim, deck and fence."), p("Interior refresh", "Neutral repaint and patching."), p("Repair list", "Items from your inspection or agent.")],
+    faqs: [],
+  },
+  "construction-cleanup": {
+    why: [p("Sister company", "Painting and cleaning are easy to coordinate."), p("Written scope", "You know what will be cleaned."), p("Discounts", "Ask about sister-company savings.")],
+    options: [p("Post-construction", "After painting or remodeling."), p("Move-in / move-out", "For homes and rentals."), p("Turnover", "Between tenants or guests.")],
+    faqs: [],
+  },
+  "diy-partnership": {
+    why: [p("Clear split", "No confusion about who does what."), p("Skill where it shows", "Certified painters on detail work."), p("Flexible", "Start small and add help if needed.")],
+    options: [p("Trim and doors", "We handle the fine lines."), p("Heights", "Ceilings, stairwells and exterior ladders."), p("Cabinets", "A durable finish system.")],
+    faqs: [],
   },
 };

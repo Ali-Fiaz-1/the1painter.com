@@ -10,7 +10,7 @@ export default function Transformation() {
             Watch an old home become new.
           </h2>
           <p data-reveal data-from="left" className="mt-6 max-w-xl text-cream/80">
-            Fresh paint, remodeled kitchens and bathrooms. Qualified professionals prepare, protect and finish the work so the result lasts.
+            Fresh paint, remodeled kitchens and bathrooms. Certified painters prepare, protect and finish the work so the result lasts.
           </p>
         </div>
         <div data-reveal className="mx-auto mt-12 max-w-[1200px]">

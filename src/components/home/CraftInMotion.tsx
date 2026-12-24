@@ -6,7 +6,7 @@ const tiles = [
   { clip: "carpenter-drill", title: "Carpentry", sub: "Trim, repair, built-ins", href: "/services/carpentry", span: "" },
   { clip: "deck-frame", title: "Deck building", sub: "New decks and repair", href: "/services/deck-building", span: "" },
   { clip: "brick", title: "Brick and masonry", sub: "Brick painting", href: "/services/brick-painting", span: "" },
-  { clip: "sanding", title: "Preparation first", sub: "Sanding and staining", href: "/services/deck-fence-staining", span: "" },
+  { clip: "sanding", title: "Preparation first", sub: "Sanding and staining", href: "/services/deck-staining", span: "" },
   { clip: "house-framing", title: "General contracting", sub: "One point of coordination", href: "/services/general-contracting", span: "md:col-span-2" },
   { clip: "planning", title: "Planning your remodel", sub: "Kitchens and bathrooms", href: "/services/home-remodeling", span: "md:col-span-2" },
 ];

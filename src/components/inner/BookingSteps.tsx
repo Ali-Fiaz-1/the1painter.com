@@ -17,7 +17,7 @@ export default function BookingSteps() {
         ))}
       </ol>
       <div data-reveal className="mt-10 flex flex-wrap items-center gap-4">
-        <Link href="/estimate" className="btn btn-primary">Request a Free Estimate</Link>
+        <Link href="/contact" className="btn btn-primary">Request a Free Estimate</Link>
         <a href={site.bookingUrl} target="_blank" rel="noopener noreferrer" className="text-sm font-bold text-purple hover:text-magenta">Book online &rarr;</a>
         <a href={site.phoneHref} className="text-sm font-bold text-purple hover:text-magenta">Call {site.phone}</a>
       </div>

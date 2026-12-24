@@ -4,13 +4,13 @@ import { useEffect, useRef } from "react";
 import { registerGsap, prefersReducedMotion } from "@/lib/gsap";
 
 const TEXT =
-  "We don't hold the brush. We match your home with the right professional: someone screened for our network, who defines the scope, prepares the surface, protects your space and walks the finished work with you.";
+  "People hire The Number 1 Painter because they don't want number 2 on their house. We define the scope, prepare the surface, protect your space, check the work every day and walk it with you.";
 
 const STATS = [
   { to: 12, label: "Greater Tulsa communities served" },
-  { to: 9, label: "Services under one roof" },
+  { to: 30, label: "Painting, remodeling and property services" },
   { to: 4, label: "Simple steps from request to finished home" },
-  { to: 5, label: "Year workmanship warranty on qualifying work" },
+  { to: 5, label: "Year workmanship warranty" },
 ];
 
 /**

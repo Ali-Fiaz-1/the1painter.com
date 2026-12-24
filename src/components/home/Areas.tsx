@@ -11,10 +11,10 @@ export default function Areas() {
           <div className="lg:sticky lg:top-32 lg:self-start">
             <p className="eyebrow">Greater Tulsa communities we serve</p>
             <h2 className="font-display mt-5 text-[clamp(2.4rem,5vw,4.6rem)] font-semibold leading-[1.02]">
-              Find a qualified painter in your area.
+              Painters and remodelers near you.
             </h2>
             <p className="mt-6 max-w-sm text-cream/75">
-              Service availability depends on the project and professional availability.
+              We confirm availability for each property address.
             </p>
           </div>
 
