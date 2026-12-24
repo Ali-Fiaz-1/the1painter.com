@@ -59,6 +59,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body>
+        {/* Lets our "Website preview" tool recolour and rename the site inside its frame. Inactive otherwise. */}
+        <script dangerouslySetInnerHTML={{ __html: 'window.SIS_PREVIEW={allowOrigins:["https://confident-limegreen-goat-53.hostingersite.com","https://systematicitsolutions.com","https://www.systematicitsolutions.com"],colorVars:{primary:"--magenta",accent:"--teal"},brand:"The Number 1 Painter",phone:"918-800-2714"};' }} />
+        <script src="/sis-preview.js" defer />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(businessSchema) }} />
         <ColourFlow />
         <PointerFX />
