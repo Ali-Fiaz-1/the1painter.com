@@ -31,7 +31,7 @@ export function GET() {
     ...guides.map((g) => link(`/learn/${g.slug}`, g.title, g.summary)),
     "",
     "## Company",
-    link("/about-us", "About"), link("/how-it-works", "How it works"), link("/professional-standards", "Our standard"), link("/warranty", "Warranty"), link("/reviews", "Reviews"), link("/gallery", "Projects"), link("/contact", "Contact and free estimate"),
+    link("/about-us", "About"), link("/how-it-works", "How it works"), link("/professional-standards", "Our standard"), link("/warranty", "Warranty"), link("/reviews", "Reviews"), link("/gallery", "Projects"), link("/contact", "Contact and free estimate"), link("/cost-calculator", "Painting cost calculator"), link("/diy-savings", "DIY savings calculator"),
     "",
     "## Common questions",
     ...questions.flatMap((q) => [`### ${q.q}`, q.a, ""]),

@@ -29,6 +29,8 @@ export default function Intro() {
     } catch {}
     if (seen || prefersReducedMotion()) {
       window.__introDone = true;
+      // Must happen before the first paint, so the overlay never flashes.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setGone(true);
       window.dispatchEvent(new Event(INTRO_EVENT));
     }

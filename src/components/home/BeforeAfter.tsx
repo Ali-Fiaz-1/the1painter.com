@@ -35,7 +35,10 @@ export default function BeforeAfter({ start = "exterior", dark = true, tabs = tr
     const io = new IntersectionObserver(([e]) => (visible.current = e.isIntersecting), { threshold: 0.3 });
     io.observe(el);
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce) { setP(1); return () => io.disconnect(); }
+    if (reduce) {
+      const still = requestAnimationFrame(() => setP(1));
+      return () => { cancelAnimationFrame(still); io.disconnect(); };
+    }
     let raf = 0;
     const loop = (now: number) => {
       raf = requestAnimationFrame(loop);

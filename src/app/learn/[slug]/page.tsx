@@ -58,6 +58,7 @@ export default async function GuidePage({ params }: Props) {
                 {i.a.map((t) => <p key={t} className="mt-4 leading-relaxed text-ink/75">{t}</p>)}
               </article>
             ))}
+            {g.slug === "house-painting-cost" && <Link href="/cost-calculator" className="btn btn-primary">Open the cost calculator</Link>}
             <p data-reveal className="text-ink/70">These are general answers. For your property, <Link href="/contact" className="font-bold text-purple hover:text-magenta">ask us for an estimate</Link>.</p>
           </div>
         </div>

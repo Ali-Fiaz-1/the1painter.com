@@ -12,10 +12,16 @@ export default function Header() {
   const [solid, setSolid] = useState(false);
   const [open, setOpen] = useState(false);
   const [hidden, setHidden] = useState(false);
+  const [section, setSection] = useState(""); // open list inside the phone menu
   const pathname = usePathname();
   const menu = useRef<HTMLDivElement>(null);
 
-  useEffect(() => setOpen(false), [pathname]);
+  // Close the menu when the page changes (state adjusted during render, not in an effect).
+  const [shownPath, setShownPath] = useState(pathname);
+  if (shownPath !== pathname) {
+    setShownPath(pathname);
+    setOpen(false);
+  }
 
   // Solid background after 40px; hide on scroll down, show on scroll up.
   useEffect(() => {
@@ -161,28 +167,59 @@ export default function Header() {
       <div
         ref={menu}
         style={{ display: "none" }}
-        className="fixed inset-0 z-[60] flex-col justify-center bg-ink-2 px-8 md:px-16"
+        className="fixed inset-0 z-[60] flex-col bg-ink-2"
       >
-        <nav aria-label="Mobile" className="flex flex-col gap-2">
-          {[{ label: "Home", href: "/" }, ...nav].map((n) => (
-            <Link
-              key={n.href}
-              data-mi
-              href={n.href}
-              onClick={() => setOpen(false)}
-              className="font-display text-[clamp(2rem,7vw,3.6rem)] font-semibold leading-tight text-cream transition-colors hover:text-magenta"
-            >
-              {n.label}
-            </Link>
-          ))}
-        </nav>
-        <button type="button" aria-label="Close menu" onClick={() => setOpen(false)} className="absolute right-5 top-5 grid h-12 w-12 place-items-center rounded-xl border border-white/25 bg-white/10">
+        <div data-lenis-prevent className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-8 pb-28 pt-24 md:px-16">
+          <nav aria-label="Mobile" className="flex flex-col gap-2">
+            {[{ label: "Home", href: "/" }, ...nav].map((n) => {
+              const big = "font-display text-[clamp(1.9rem,6.5vw,3.2rem)] font-semibold leading-tight text-cream transition-colors hover:text-magenta";
+              const link = <Link href={n.href} onClick={() => setOpen(false)} className={big}>{n.label}</Link>;
+              if (n.label !== "Services" && n.label !== "Service Areas") return <div key={n.href} data-mi>{link}</div>;
+              const groups = n.label === "Services"
+                ? topLevel.map((p) => ({ title: p.title, href: `/services/${p.slug}`, items: childrenOf(p.slug).map((c) => ({ label: c.title, href: `/services/${c.slug}` })) }))
+                : [{ title: "", href: "", items: cities.map((c) => ({ label: c.name, href: `/areas/${c.slug}` })) }];
+              return (
+                <div key={n.href} data-mi>
+                  <div className="flex items-center justify-between gap-4">
+                    {link}
+                    <button
+                      type="button"
+                      aria-label={`Show ${n.label.toLowerCase()} list`}
+                      aria-expanded={section === n.label}
+                      onClick={() => setSection((v) => (v === n.label ? "" : n.label))}
+                      className="grid h-12 w-12 shrink-0 place-items-center rounded-xl border border-white/25 text-cream"
+                    >
+                      <span aria-hidden className={`text-xs transition-transform ${section === n.label ? "rotate-180" : ""}`}>&#9660;</span>
+                    </button>
+                  </div>
+                  {section === n.label && (
+                    <div className="mt-3 space-y-5 border-l-2 border-magenta/60 pl-5">
+                      {groups.map((g) => (
+                        <div key={g.title || n.label}>
+                          {g.title && <Link href={g.href} onClick={() => setOpen(false)} className="font-display block text-xl font-semibold text-teal">{g.title}</Link>}
+                          <ul className="mt-1">
+                            {g.items.map((i) => (
+                              <li key={i.href}>
+                                <Link href={i.href} onClick={() => setOpen(false)} className="block py-2 text-base text-cream/80 hover:text-teal">{i.label}</Link>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </nav>
+          <a data-mi href={site.phoneHref} className="mt-8 inline-block text-lg font-bold text-teal">
+            {site.phone}
+          </a>
+        </div>
+        <button type="button" aria-label="Close menu" onClick={() => setOpen(false)} className="absolute right-5 top-5 grid h-12 w-12 place-items-center rounded-xl border border-white/25 bg-ink-2">
           <span className="absolute h-0.5 w-5 rotate-45 bg-cream" />
           <span className="absolute h-0.5 w-5 -rotate-45 bg-cream" />
         </button>
-        <a data-mi href={site.phoneHref} className="mt-8 text-lg font-bold text-teal">
-          {site.phone}
-        </a>
       </div>
     </>
   );

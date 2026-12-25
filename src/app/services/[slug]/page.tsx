@@ -16,7 +16,7 @@ import { serviceDetails } from "@/content/serviceDetails";
 import { serviceContent } from "@/content/serviceContent";
 import { cities } from "@/content/cities";
 import TrustMarquee from "@/components/home/TrustMarquee";
-import { questions, site } from "@/content/site";
+import { questions } from "@/content/site";
 
 export const dynamicParams = false;
 export const generateStaticParams = () => catalog.map((i) => ({ slug: i.slug }));
@@ -124,6 +124,7 @@ export default async function ServicePage({ params }: Props) {
             <p data-reveal data-from="left" className="mt-6 text-lg leading-relaxed text-ink/75">{content.overview[0]}</p>
             {content.overview.slice(1).map((t) => <p key={t} data-reveal data-from="left" className="mt-4 leading-relaxed text-ink/70">{t}</p>)}
             {item.design && <p data-reveal data-from="left" className="mt-4 leading-relaxed text-ink/70">{item.design}</p>}
+            {item.slug === "diy-partnership" && <Link href="/diy-savings" className="btn btn-primary mt-7">Estimate your DIY savings</Link>}
           </div>
           {transform ? (
             <div data-reveal><BeforeAfter start={transform} tabs={false} dark={false} /></div>

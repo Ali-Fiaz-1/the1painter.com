@@ -52,6 +52,7 @@ export default function Footer() {
               ))}
             <Link href="/how-it-works">How it works</Link>
             <Link href="/learn">Learning Center</Link>
+            <Link href="/cost-calculator">Cost calculator</Link>
             <Link href="/warranty">Warranty</Link>
             <Link href="/maid-joyful">Maid Joyful cleaning</Link>
             <a href={site.gmbUrl} target="_blank" rel="noopener noreferrer">Google reviews &amp; map</a>

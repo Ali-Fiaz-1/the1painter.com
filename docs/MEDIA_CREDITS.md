@@ -62,3 +62,4 @@ Project photos (public/projects/), owner photo, Maid Joyful logo, training video
 - deck guide: 1488441200229-6a4be8f4013d
 - brick guide: 1673135676600-998aa75870cd
 - City banners (generic US houses, not photos of those cities or of client work): broken-arrow 1605276374104-dee2a0ed3cd6; bixby 1792716543476-0758eee6f6b8; jenks 1747188460368-9e61441e97fa; owasso 1649160697540-919919405e76; sapulpa 1778800051399-edb92a0088bd; sand-springs 1631238426783-0fa98b5fb3be; glenpool 1560170412-0f7df0eb0fb1; coweta 1789352050947-c87040ebe0cb; wagoner 1785471722707-7231b1effb8a; catoosa 1675583131102-53b3155b57d4; claremore 1655961539194-fc970b063bc5
+- Calculator banners (Unsplash): cost 1581079948988-537795b40f5f; DIY savings 1511822148790-e7b58ba14c72
