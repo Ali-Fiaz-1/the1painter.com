@@ -22,7 +22,7 @@ export default function LearnPage() {
         title="Know what you are buying."
         intro="Understand the choices behind a better paint and remodeling project before you approve one."
         image="/media/learn-banner.jpg"
-        alt="Hands choosing from paint colour swatches"
+        alt="Hands choosing from paint color swatches"
         level="main"
       />
       <TrustMarquee />

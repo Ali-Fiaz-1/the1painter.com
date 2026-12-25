@@ -142,7 +142,7 @@ export default async function ServicePage({ params }: Props) {
           <div className="min-w-0 lg:sticky lg:top-32 lg:self-start">
             <p data-reveal className="eyebrow">When to call</p>
             <h2 data-reveal className="font-display mt-5 text-[clamp(2rem,4.2vw,3.6rem)] font-semibold leading-[1.04]">Signs it may be time for {phrase}.</h2>
-            <p data-reveal className="mt-5 max-w-md text-cream/75">Recognise any of these? Mention them in your request so we know what to look at first.</p>
+            <p data-reveal className="mt-5 max-w-md text-cream/75">Recognize any of these? Mention them in your request so we know what to look at first.</p>
             <Link data-reveal href="/contact" className="btn btn-primary mt-8">Request a Free Estimate</Link>
           </div>
           <ul className="space-y-4">

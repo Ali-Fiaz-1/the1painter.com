@@ -20,7 +20,7 @@ const ready = [
   { title: "What you want done", body: "Rooms, surfaces, cabinets, siding, deck or a full list. Rough sizes are enough to start." },
   { title: "Anything damaged", body: "Cracks, stains, peeling paint, soft wood or past leaks. Photos help." },
   { title: "Your timing", body: "Move dates, tenants, guests or events we should plan around." },
-  { title: "Colours and finishes", body: "What you have in mind, or tell us you would like advice." },
+  { title: "Colors and finishes", body: "What you have in mind, or tell us you would like advice." },
   { title: "Who decides", body: "For rentals and businesses, tell us who approves the scope and how we get access." },
 ];
 

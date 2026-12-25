@@ -134,9 +134,9 @@ export default function BeforeAfter({ start = "exterior", dark = true, tabs = tr
           {s.note}
           {"chips" in s && s.chips && (
             <span className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider opacity-90">
-              <span className="h-5 w-5 rounded-full ring-2 ring-white/60" style={{ background: s.chips[0] }} aria-label="Old siding colour" />
+              <span className="h-5 w-5 rounded-full ring-2 ring-white/60" style={{ background: s.chips[0] }} aria-label="Old siding color" />
               &rarr;
-              <span className="h-5 w-5 rounded-full ring-2 ring-white/60" style={{ background: s.chips[1] }} aria-label="New siding colour" />
+              <span className="h-5 w-5 rounded-full ring-2 ring-white/60" style={{ background: s.chips[1] }} aria-label="New siding color" />
             </span>
           )}
         </p>

@@ -23,14 +23,14 @@ export const serviceDetails: Record<string, Detail> = {
     ],
     faqs: [
       f("Can interior and exterior work be done in one project?", "It can. Describe both when you contact us so we can plan the order of work and protection for each."),
-      f("Who chooses the paint and colours?", "You make the final choice. We can explain which products and sheens suit each surface."),
+      f("Who chooses the paint and colors?", "You make the final choice. We can explain which products and sheens suit each surface."),
     ],
   },
   "interior-painting": {
     why: [
       p("Your home stays protected", "Floors, furniture and fixtures are part of the scope, not an afterthought."),
       p("Sheen matched to the room", "Bathrooms, kitchens, bedrooms and hallways take different wear and moisture."),
-      p("Repairs before colour", "Holes, cracks and stains are addressed first so they do not show through the new finish."),
+      p("Repairs before color", "Holes, cracks and stains are addressed first so they do not show through the new finish."),
     ],
     options: [
       p("Single room refresh", "One room or an accent wall."),
@@ -49,7 +49,7 @@ export const serviceDetails: Record<string, Detail> = {
       p("Clear coverage", "The scope lists which elevations, trim, doors and details are included."),
     ],
     options: [
-      p("Full repaint", "Siding, trim and doors in one coordinated colour plan."),
+      p("Full repaint", "Siding, trim and doors in one coordinated color plan."),
       p("Trim and doors", "Refresh the details that usually wear first."),
       p("Repair and repaint", "Wood repair and caulking followed by the new coating."),
     ],
@@ -83,7 +83,7 @@ export const serviceDetails: Record<string, Detail> = {
     options: [
       p("Kitchen cabinets", "Doors, drawer fronts and frames."),
       p("Bathroom vanities", "A smaller project that changes the whole room."),
-      p("Colour change", "From dark stain to a light painted finish, or the reverse."),
+      p("Color change", "From dark stain to a light painted finish, or the reverse."),
     ],
     faqs: [
       f("How soon can I use the cabinets?", "Coatings dry before they fully cure. Ask us how gently to treat doors and drawers in the first weeks."),
@@ -97,9 +97,9 @@ export const serviceDetails: Record<string, Detail> = {
       p("An honest decision", "Painting brick is hard to reverse, so options are discussed before work starts."),
     ],
     options: [
-      p("Solid paint", "An even, uniform colour across the brick."),
+      p("Solid paint", "An even, uniform color across the brick."),
       p("Limewash", "A mineral-style masonry finish that lets character show through."),
-      p("Trim coordination", "Trim and doors updated to suit the new brick colour."),
+      p("Trim coordination", "Trim and doors updated to suit the new brick color."),
     ],
     faqs: [
       f("Can any brick be painted?", "Not always. Moisture problems, loose mortar or some existing coatings need attention first."),
@@ -231,7 +231,7 @@ export const serviceDetails: Record<string, Detail> = {
     ],
     faqs: [
       f("Will the patch show?", "A well-feathered and primed patch blends closely. Painting the whole wall gives the most even result."),
-      f("Can water-damaged drywall be saved?", "Only after the leak is fixed and the area is assessed. Soft or mouldy board is normally replaced."),
+      f("Can water-damaged drywall be saved?", "Only after the leak is fixed and the area is assessed. Soft or moldy board is normally replaced."),
     ],
   },
   "popcorn-ceiling-removal": {
@@ -257,7 +257,7 @@ export const serviceDetails: Record<string, Detail> = {
       p("Repairs coordinated after", "Drywall, wood and paint can follow once conditions are dry."),
     ],
     options: [
-      p("Stained walls or ceilings", "Assess what is wet, damaged or only discoloured."),
+      p("Stained walls or ceilings", "Assess what is wet, damaged or only discolored."),
       p("Persistent odors", "Trace the source before choosing a treatment."),
       p("Exterior cracks", "Check stucco and finishes where water may enter."),
     ],
@@ -295,7 +295,7 @@ export const serviceDetails: Record<string, Detail> = {
     ],
     faqs: [
       f("Are hairline cracks a problem?", "Many are cosmetic, but they can let water in over time. Have them assessed, especially around windows and doors."),
-      f("Will the repair match?", "Texture and colour can be matched closely. Coating the full wall gives the most uniform look."),
+      f("Will the repair match?", "Texture and color can be matched closely. Coating the full wall gives the most uniform look."),
     ],
   },
   "limewash": {
@@ -315,16 +315,16 @@ export const serviceDetails: Record<string, Detail> = {
   },
   "deck-staining": {
     why: [p("Preparation first", "Cleaning and sanding are written into the scope."), p("Repairs included", "Carpentry can be handled by the same company."), p("Weather-aware", "Work is planned around dry conditions.")],
-    options: [p("Clear or toned", "Shows the most natural grain."), p("Semi-transparent", "Colour with grain still visible."), p("Solid", "Maximum colour and coverage for older wood.")],
+    options: [p("Clear or toned", "Shows the most natural grain."), p("Semi-transparent", "Color with grain still visible."), p("Solid", "Maximum color and coverage for older wood.")],
     faqs: [],
   },
   "fence-staining": {
     why: [p("Even coverage", "Spray and brush work together so gaps are not missed."), p("Protected surroundings", "Plants, pavement and neighbours are considered."), p("Repairs too", "Carpentry is available if boards need replacing.")],
-    options: [p("Semi-transparent", "Grain shows with added colour."), p("Solid", "Uniform colour on older fences."), p("Repair and stain", "Boards replaced, then finished to match.")],
+    options: [p("Semi-transparent", "Grain shows with added color."), p("Solid", "Uniform color on older fences."), p("Repair and stain", "Boards replaced, then finished to match.")],
     faqs: [],
   },
   "repair-maintenance": {
-    why: [p("One company", "Repairs and finishing are not split between contractors."), p("Daily oversight", "A project manager checks progress while work is active."), p("Honest limits", "Specialised remediation is referred to qualified providers.")],
+    why: [p("One company", "Repairs and finishing are not split between contractors."), p("Daily oversight", "A project manager checks progress while work is active."), p("Honest limits", "Specialized remediation is referred to qualified providers.")],
     options: [p("Walls and ceilings", "Drywall, texture and popcorn work."), p("Exterior", "Stucco, caulking and washing."), p("Air and moisture", "Mold, moisture and odor concerns.")],
     faqs: [],
   },

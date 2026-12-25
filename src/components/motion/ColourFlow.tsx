@@ -3,8 +3,8 @@ import { useEffect, useRef } from "react";
 import { registerGsap, prefersReducedMotion } from "@/lib/gsap";
 
 /**
- * Fixed, full-screen colour field (no video). As the page scrolls, soft brand
- * colour blobs tween to the tone of whichever section is on screen
+ * Fixed, full-screen color field (no video). As the page scrolls, soft brand
+ * color blobs tween to the tone of whichever section is on screen
  * ([data-tone="purple|magenta|teal|ink"]). Pure GPU-composited gradients.
  */
 const TONES: Record<string, [string, string]> = {

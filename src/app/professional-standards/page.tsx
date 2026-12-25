@@ -17,7 +17,7 @@ const checks = [
   { title: "Identify the surface", body: "Wood, drywall, masonry, fibre cement and previously coated surfaces each need a different approach. Condition is checked before a system is chosen." },
   { title: "Define the preparation", body: "Cleaning, scraping, sanding, patching, caulking and priming are written down rather than hidden inside the word paint." },
   { title: "Match the coating", body: "Primer, coating and sheen are selected for where the surface is and how it is used." },
-  { title: "Protect the property", body: "Floors, furniture, fixtures and landscaping are covered as appropriate and the worksite is kept organised." },
+  { title: "Protect the property", body: "Floors, furniture, fixtures and landscaping are covered as appropriate and the worksite is kept organized." },
   { title: "Communicate", body: "Questions, changes and progress are raised as they happen, and changes to scope or price are agreed before the work." },
   { title: "Finish with a walkthrough", body: "Completion is a defined step: the work is inspected with you and open items are settled." },
 ];

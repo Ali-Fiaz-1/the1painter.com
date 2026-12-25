@@ -183,7 +183,7 @@ export const guides: Guide[] = [
   {
     "slug": "interior-walls-ceilings",
     "title": "Walls and ceilings: problems and choices",
-    "summary": "Bubbling, peeling, stains, cracks, texture, popcorn and colour.",
+    "summary": "Bubbling, peeling, stains, cracks, texture, popcorn and color.",
     "seoTitle": "Interior Wall & Ceiling Problems | Tulsa Painting Guide",
     "services": [
       "interior-painting",
@@ -289,7 +289,7 @@ export const guides: Guide[] = [
   {
     "slug": "cabinet-painting",
     "title": "Cabinet painting guide",
-    "summary": "Finishes, colours, peeling, and whether to repaint or replace.",
+    "summary": "Finishes, colors, peeling, and whether to repaint or replace.",
     "seoTitle": "Cabinet Painting Guide | Finishes, Colors & Peeling",
     "services": [
       "cabinet-painting",

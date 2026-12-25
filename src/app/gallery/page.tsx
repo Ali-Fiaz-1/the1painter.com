@@ -12,8 +12,8 @@ export const metadata: Metadata = {
 };
 
 const ideas = [
-  { title: "Note what you like", body: "Colour, sheen, trim contrast or stain tone: point to a photo when you describe your project." },
-  { title: "Think about light", body: "The same colour reads differently indoors, outdoors and at different times of day. Ask for a sample area." },
+  { title: "Note what you like", body: "Color, sheen, trim contrast or stain tone: point to a photo when you describe your project." },
+  { title: "Think about light", body: "The same color reads differently indoors, outdoors and at different times of day. Ask for a sample area." },
   { title: "Plan the preparation", body: "The finish you see depends on repairs and priming underneath. Make sure they are in the scope." },
 ];
 

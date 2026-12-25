@@ -3,18 +3,17 @@ import Image from "next/image";
 import { useLayoutEffect, useRef } from "react";
 import { registerGsap } from "@/lib/gsap";
 
-// Project photos from the old site's gallery (ownership to be confirmed before launch).
-// Captions come from the file names only.
+// Client project photos from the supplied package, with the same captions as the gallery.
 const PROJECTS = [
-  { src: "/gallery/Exterior-Painting-2.jpg", label: "Exterior painting" },
-  { src: "/gallery/interiorpainting.webp", label: "Interior painting" },
-  { src: "/gallery/deck_staining_image_4.webp", label: "Deck staining" },
-  { src: "/gallery/drywall_repair_image_2.webp", label: "Drywall repair" },
-  { src: "/gallery/fence_staining_image_4.jpg", label: "Fence staining" },
-  { src: "/gallery/deck_staining_image_3.webp", label: "Deck staining" },
-  { src: "/gallery/Andrews-Copy--1024x538.png", label: "Project photo" },
-  { src: "/gallery/64-1024x538.png", label: "Project photo" },
-  { src: "/gallery/Rectangle-4376.jpg", label: "Project photo" },
+  { src: "/projects/p03.jpg", label: "White exterior with black trim" },
+  { src: "/projects/p01.jpg", label: "Painted brick home and garage" },
+  { src: "/projects/p08.jpg", label: "Stairway and entry" },
+  { src: "/projects/p09.jpg", label: "Sunroom walls and ceiling" },
+  { src: "/projects/p02.jpg", label: "Painted brick front elevation" },
+  { src: "/projects/p07.jpg", label: "Painted brick fireplace" },
+  { src: "/projects/p05.jpg", label: "Garage doors and trim" },
+  { src: "/projects/p06.jpg", label: "Skylight ceiling" },
+  { src: "/projects/p04.jpg", label: "Siding and brick repaint" },
 ];
 
 /**

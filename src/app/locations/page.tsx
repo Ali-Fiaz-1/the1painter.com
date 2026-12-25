@@ -46,9 +46,9 @@ export default function LocationsPage() {
         crumbs={[{ label: "Home", href: "/" }, { label: "Service Areas" }]}
         eyebrow="Greater Tulsa communities we serve"
         title="Painters and remodelers near you."
-        intro="Twelve communities around Tulsa, one place to request painting, repair and remodeling work. Choose yours to see its ZIP codes and neighbourhoods."
+        intro="Twelve communities around Tulsa, one place to request painting, repair and remodeling work. Choose yours to see its ZIP codes and neighborhoods."
         image="/services/areas-banner.jpg"
-        alt="Aerial view of a tree-lined residential neighbourhood"
+        alt="Aerial view of a tree-lined residential neighborhood"
         level="main"
       />
 

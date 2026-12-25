@@ -343,7 +343,7 @@ export const catalog: Item[] = [
     title: "Mold & Moisture Assessment",
     short: "Assess affected finishes and moisture conditions; specialized remediation may need a separate qualified provider.",
     intro: "Assessment of affected finishes and moisture conditions. Specialized remediation needs may require a separate qualified provider.",
-    include: ["Affected finish evaluation", "Moisture source and condition check", "Repair and coating plan", "Referral when specialised remediation is needed"],
+    include: ["Affected finish evaluation", "Moisture source and condition check", "Repair and coating plan", "Referral when specialized remediation is needed"],
     image: "/services/mold-moisture-assessment.jpg",
     alt: "Damp, peeling wall surface",
   },
@@ -389,7 +389,7 @@ export const catalog: Item[] = [
     intro: "Rental house and investment property repainting that gets a home ready for the next tenant.",
     include: ["Room-by-room touch-ups or full interior repaints", "Drywall patches, nail holes and texture blending", "Trim, doors and cabinet painting", "Exterior paint, maintenance and wood repairs"],
     image: "/services/rental-property-painting.jpg",
-    alt: "Empty rental living room with fresh grey walls",
+    alt: "Empty rental living room with fresh gray walls",
   },
   {
     slug: "airbnb-painting",

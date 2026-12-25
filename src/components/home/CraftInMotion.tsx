@@ -2,7 +2,7 @@ import Link from "next/link";
 import ClipVideo from "@/components/inner/ClipVideo";
 
 const tiles = [
-  { clip: "colour-fan", title: "Choosing the colour", sub: "Interior painting", href: "/services/interior-painting", span: "md:col-span-2 md:row-span-2" },
+  { clip: "colour-fan", title: "Choosing the color", sub: "Interior painting", href: "/services/interior-painting", span: "md:col-span-2 md:row-span-2" },
   { clip: "carpenter-drill", title: "Carpentry", sub: "Trim, repair, built-ins", href: "/services/carpentry", span: "" },
   { clip: "deck-frame", title: "Deck building", sub: "New decks and repair", href: "/services/deck-building", span: "" },
   { clip: "brick", title: "Brick and masonry", sub: "Brick painting", href: "/services/brick-painting", span: "" },

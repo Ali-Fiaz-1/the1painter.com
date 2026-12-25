@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { registerGsap } from "@/lib/gsap";
 
-// Generic colour names on purpose (no paint-brand trademarks).
+// Generic color names on purpose (no paint-brand trademarks).
 const SWATCHES = [
   { name: "Plum", hex: "#6b20c9" },
   { name: "Magenta", hex: "#e91e73" },
@@ -13,7 +13,7 @@ const SWATCHES = [
 ];
 
 const VERT = `attribute vec2 p; varying vec2 v; void main(){ v = p*0.5+0.5; gl_Position = vec4(p,0.,1.); }`;
-// Colours only the WALL: skin and warm clothing (saturated warm hues), hair and
+// Colors only the WALL: skin and warm clothing (saturated warm hues), hair and
 // shadows (dark) and the window blinds on the left are masked out per pixel.
 const FRAG = `precision mediump float;
 uniform sampler2D t; uniform vec3 col; uniform float amt; varying vec2 v;
@@ -38,7 +38,7 @@ function hexToRgb(hex: string): [number, number, number] {
 
 /**
  * The real wall-painting video stays untouched. A transparent WebGL layer on top
- * paints the chosen colour only where the frame is wall, blended with
+ * paints the chosen color only where the frame is wall, blended with
  * mix-blend-mode: color so the wall keeps its real texture and light.
  */
 export default function ColourTry() {
@@ -127,15 +127,15 @@ export default function ColourTry() {
     <section data-tone="purple" className="relative py-28 md:py-40">
       <div className="mx-auto grid max-w-[1500px] items-center gap-14 px-5 md:px-10 lg:grid-cols-[1fr_1.3fr]">
         <div>
-          <p data-reveal className="eyebrow">Try a colour</p>
+          <p data-reveal className="eyebrow">Try a color</p>
           <h2 data-reveal className="font-display mt-5 text-[clamp(2.4rem,5vw,4.6rem)] font-semibold leading-[1.02]">
             See the wall before the brush touches it.
           </h2>
           <p data-reveal className="mt-6 max-w-md text-lg text-cream/80">
-            Pick a colour and watch the room change. A preview only. We will help you finalize
-            colour and finish.
+            Pick a color and watch the room change. A preview only. We will help you finalize
+            color and finish.
           </p>
-          <div data-reveal className="mt-10 flex flex-wrap gap-4" role="radiogroup" aria-label="Wall colour">
+          <div data-reveal className="mt-10 flex flex-wrap gap-4" role="radiogroup" aria-label="Wall color">
             {SWATCHES.map((s, i) => (
               <button
                 key={s.name}

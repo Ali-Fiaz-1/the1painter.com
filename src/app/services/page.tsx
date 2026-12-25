@@ -52,7 +52,7 @@ const clients = [
 const tips = [
   { title: "Describe the surfaces", body: "Walls, ceilings, trim, cabinets, siding, brick or decking. Rough room counts or sizes are enough to start." },
   { title: "Point out damage", body: "Cracks, stains, peeling paint, soft wood or past leaks. Photos help us understand the preparation." },
-  { title: "Say what finish you want", body: "Colours and sheens you like, or that you would like advice. Note anything that must be matched." },
+  { title: "Say what finish you want", body: "Colors and sheens you like, or that you would like advice. Note anything that must be matched." },
   { title: "Share your timing", body: "Move dates, events, tenants or pets. Tell us your deadline so the schedule can be planned around it." },
 ];
 
@@ -65,7 +65,7 @@ const guide = [
   { problem: "The kitchen no longer works for you", slug: "kitchen-remodeling" },
   { problem: "Trim or boards feel soft", slug: "wood-repair" },
   { problem: "Deck boards or rails are loose", slug: "deck-building" },
-  { problem: "Fence or deck has turned grey", slug: "deck-staining" },
+  { problem: "Fence or deck has turned gray", slug: "deck-staining" },
   { problem: "Holes or cracks in the walls", slug: "drywall-repair" },
   { problem: "Textured ceiling looks old", slug: "popcorn-ceiling-removal" },
   { problem: "Stains or musty smell keep returning", slug: "mold-moisture-assessment" },
@@ -114,7 +114,7 @@ export default function ServicesPage() {
           <div className="min-w-0 space-y-5 text-lg leading-relaxed text-cream/80">
             <p data-reveal>Most projects are more than a coat of paint. A room may need drywall repair first, an exterior may hide soft trim, and a kitchen refresh can involve cabinets, walls and carpentry at once. These services are listed together so you can describe the whole job in one place.</p>
             <p data-reveal>You tell us what you need. We evaluate the project, explain the written scope, price and schedule, then manage the work with daily visits from your project manager.</p>
-            <p data-reveal>Not sure which service fits? Describe the problem in your own words, such as a stain that keeps coming back or a deck that has turned grey. We can work out where it belongs from there.</p>
+            <p data-reveal>Not sure which service fits? Describe the problem in your own words, such as a stain that keeps coming back or a deck that has turned gray. We can work out where it belongs from there.</p>
           </div>
         </div>
       </section>

@@ -21,7 +21,7 @@ export default function CostCalculatorPage() {
         title="Painting cost calculator."
         intro="A quick planning range before you request a written estimate."
         image="/media/cost-banner.jpg"
-        alt="Chart of paint colour samples"
+        alt="Chart of paint color samples"
         level="category"
       />
       <section data-tone="ink" className="section-light relative py-20 md:py-28">

@@ -108,7 +108,7 @@ export default async function CityPage({ params }: Props) {
       {c.areas && (
         <section data-tone="magenta" className="relative py-20 md:py-28">
           <div className="mx-auto max-w-[1500px] px-5 md:px-10">
-            <Head eyebrow="Neighbourhoods" title={`Where we work around ${c.name}.`} dark />
+            <Head eyebrow="Neighborhoods" title={`Where we work around ${c.name}.`} dark />
             <div className="mt-12 grid gap-5 md:grid-cols-3">
               {c.areas.map((a) => (
                 <article key={a} id={a.toLowerCase().replace(/[^a-z0-9]+/g, "-")} data-reveal className="glass glass-dark scroll-mt-28 rounded-3xl p-7">
