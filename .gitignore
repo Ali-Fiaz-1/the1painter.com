@@ -49,3 +49,6 @@ next-env.d.ts
 
 # Client source package (large, not for Git)
 /Client given assets/
+
+# Upload package for the live site (rebuilt on demand)
+/launch/
