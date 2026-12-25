@@ -6,12 +6,18 @@ import Videos from "@/components/home/Videos";
 import Faqs from "@/components/inner/Faqs";
 import { Cards, Split, Head } from "@/components/inner/Parts";
 import { questions } from "@/content/site";
+import Extra from "@/components/cms/Extra";
+import { loadContent } from "@/lib/cms/content";
+import { pageHero, withSeo } from "@/lib/cms/seo";
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  await loadContent();
+  return withSeo("page", "professional-standards", {
   title: "Painter Certification & Quality Control",
   description: "The standard behind the finish: surface preparation, coating selection, property protection, final walkthrough and a 5-year workmanship warranty.",
   alternates: { canonical: "/professional-standards" },
-};
+});
+}
 
 const checks = [
   { title: "Identify the surface", body: "Wood, drywall, masonry, fiber cement and previously coated surfaces each need a different approach. Condition is checked before a system is chosen." },
@@ -24,10 +30,12 @@ const checks = [
 const covered = ["Peeling, bubbling or adhesion failure caused by improper preparation or application", "Workmanship-related blistering, cracking or flaking", "Installation or finish defects within an agreed remodeling scope", "Other conditions named in your written warranty"];
 const excluded = ["Ordinary wear", "Accidents, abuse or neglect", "Natural disasters", "Structural problems", "Changes to the surface after completion"];
 
-export default function StandardsPage() {
+export default async function StandardsPage() {
+  const hero = await pageHero("professional-standards");
   return (
     <>
       <InnerHero
+        override={hero}
         crumbs={[{ label: "Home", href: "/" }, { label: "Our Standard" }]}
         eyebrow="The standard behind the finish"
         title="Quality is a process, not a label."
@@ -68,6 +76,7 @@ export default function StandardsPage() {
       </section>
       <Videos />
       <Faqs eyebrow="Questions to ask" title="Before you hire anyone." items={questions.slice(0, 3).concat(questions.slice(5, 8))} />
+      <Extra type="page" slug="professional-standards" />
       <CtaBand />
     </>
   );

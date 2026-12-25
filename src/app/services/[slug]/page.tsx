@@ -17,24 +17,30 @@ import { serviceContent } from "@/content/serviceContent";
 import { cities } from "@/content/cities";
 import TrustMarquee from "@/components/home/TrustMarquee";
 import { questions } from "@/content/site";
+import Extra from "@/components/cms/Extra";
+import { itemData, loadContent } from "@/lib/cms/content";
+import { withSeo } from "@/lib/cms/seo";
 
-export const dynamicParams = false;
-export const generateStaticParams = () => catalog.map((i) => ({ slug: i.slug }));
+export async function generateStaticParams() {
+  await loadContent();
+  return catalog.map((i) => ({ slug: i.slug }));
+}
 
 type Props = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
+  await loadContent();
   const item = itemBySlug(slug);
   if (!item) return {};
   const { seoTitle, description } = serviceContent[slug];
   const url = `/services/${slug}`;
-  return {
+  return withSeo("service", slug, {
     title: pageTitle(seoTitle),
     description,
     alternates: { canonical: url },
     openGraph: { title: seoTitle, description, url, images: [`/services/${slug}-banner.jpg`] },
-  };
+  });
 }
 
 // Services whose overview shows the old-to-new slider instead of a photo.
@@ -44,13 +50,14 @@ const transformKey: Record<string, string> = {
   "bathroom-remodeling": "bathroom",
 };
 
-/** Individual services (no group pages), used by the "Other services" slider. */
-const leaves = catalog.filter((i) => childrenOf(i.slug).length === 0);
 
 export default async function ServicePage({ params }: Props) {
   const { slug } = await params;
+  await loadContent();
   const item = itemBySlug(slug);
   if (!item) notFound();
+  // Individual services (no group pages), used by the "Other services" slider.
+  const leaves = catalog.filter((i) => childrenOf(i.slug).length === 0);
   const detail = serviceDetails[item.slug];
   const content = serviceContent[item.slug];
   // Lower-case the title inside sentences, keeping names such as Airbnb and DIY.
@@ -89,6 +96,7 @@ export default async function ServicePage({ params }: Props) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       <span aria-hidden className="scroll-progress" />
       <InnerHero
+        override={await itemData("service", slug)}
         crumbs={[
           { label: "Home", href: "/" },
           { label: "Services", href: "/services" },
@@ -283,6 +291,7 @@ export default async function ServicePage({ params }: Props) {
         </div>
       </section>
 
+      <Extra type="service" slug={slug} />
       <CtaBand title={`Ready to talk about ${phrase}?`} />
     </>
   );

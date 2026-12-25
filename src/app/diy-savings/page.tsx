@@ -5,17 +5,25 @@ import CtaBand from "@/components/inner/CtaBand";
 import { SavingsCalculator } from "@/components/inner/Calculators";
 import { Head } from "@/components/inner/Parts";
 import { pageTitle } from "@/lib/title";
+import Extra from "@/components/cms/Extra";
+import { loadContent } from "@/lib/cms/content";
+import { pageHero, withSeo } from "@/lib/cms/seo";
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  await loadContent();
+  return withSeo("page", "diy-savings", {
   title: pageTitle("DIY Painting Savings Calculator"),
   description: "See what you might save by painting the easier areas yourself while our team handles the high, technical and finish-critical work.",
   alternates: { canonical: "/diy-savings" },
-};
+});
+}
 
-export default function DiySavingsPage() {
+export default async function DiySavingsPage() {
+  const hero = await pageHero("diy-savings");
   return (
     <>
       <InnerHero
+        override={hero}
         crumbs={[{ label: "Home", href: "/" }, { label: "DIY Savings" }]}
         eyebrow="DIY partnership"
         title="DIY savings calculator."
@@ -36,6 +44,7 @@ export default function DiySavingsPage() {
           </p>
         </div>
       </section>
+      <Extra type="page" slug="diy-savings" />
       <CtaBand />
     </>
   );

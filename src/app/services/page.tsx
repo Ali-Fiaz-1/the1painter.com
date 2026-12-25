@@ -11,13 +11,19 @@ import BookingSteps from "@/components/inner/BookingSteps";
 import { cities } from "@/content/cities";
 import { catalog, itemBySlug, topLevel, childrenOf } from "@/content/catalog";
 import { site, standardChecklist } from "@/content/site";
+import Extra from "@/components/cms/Extra";
+import { loadContent } from "@/lib/cms/content";
+import { pageHero, withSeo } from "@/lib/cms/seo";
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  await loadContent();
+  return withSeo("page", "services", {
   alternates: { canonical: "/services" },
   title: pageTitle("Painting & Remodeling Services in Greater Tulsa"),
   description:
     "Painting, home remodeling, carpentry, repairs and property make-ready services in Greater Tulsa. Hire one company directly, with a 5-year workmanship warranty.",
-};
+});
+}
 
 const reasons = [
   { title: "Certified painters", body: "Every painter completes our extensive internal certification process before performing painting work." },
@@ -82,7 +88,8 @@ const seasons = [
   { title: "Winter", body: "A good time for interiors, cabinets, drywall and ceiling work, and for planning remodels." },
 ];
 
-export default function ServicesPage() {
+export default async function ServicesPage() {
+  const hero = await pageHero("services");
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.the1painter.com";
   const list = {
     "@context": "https://schema.org",
@@ -93,6 +100,7 @@ export default function ServicesPage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(list) }} />
       <InnerHero
+        override={hero}
         crumbs={[{ label: "Home", href: "/" }, { label: "Services" }]}
         eyebrow="Painting, repairs & remodeling"
         title="Our residential & commercial services."
@@ -175,7 +183,7 @@ export default function ServicesPage() {
               <div key={g.slug} data-reveal className="h-full">
                 <Link href={`/services/${g.slug}`} className="group flex h-full flex-col justify-between gap-6 rounded-3xl bg-white/10 p-6 ring-1 ring-white/15 transition-all duration-500 hover:-translate-y-2 hover:bg-cream hover:text-ink">
                   <span className="font-display text-xl font-semibold leading-snug">{g.problem}</span>
-                  <span className="text-sm font-bold text-teal group-hover:text-magenta">{itemBySlug(g.slug)!.title} &rarr;</span>
+                  <span className="text-sm font-bold text-teal group-hover:text-magenta">{itemBySlug(g.slug)?.title} &rarr;</span>
                 </Link>
               </div>
             ))}
@@ -316,6 +324,7 @@ export default function ServicesPage() {
 
       <Reviews />
       <Faq />
+      <Extra type="page" slug="services" />
       <CtaBand />
     </>
   );

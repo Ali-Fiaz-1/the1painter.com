@@ -2,19 +2,9 @@
 import Image from "next/image";
 import { useLayoutEffect, useRef } from "react";
 import { registerGsap } from "@/lib/gsap";
+import { homeProjects as PROJECTS } from "@/content/gallery";
 
-// Client project photos from the supplied package, with the same captions as the gallery.
-const PROJECTS = [
-  { src: "/projects/p03.jpg", label: "White exterior with black trim" },
-  { src: "/projects/p01.jpg", label: "Painted brick home and garage" },
-  { src: "/projects/p08.jpg", label: "Stairway and entry" },
-  { src: "/projects/p09.jpg", label: "Sunroom walls and ceiling" },
-  { src: "/projects/p02.jpg", label: "Painted brick front elevation" },
-  { src: "/projects/p07.jpg", label: "Painted brick fireplace" },
-  { src: "/projects/p05.jpg", label: "Garage doors and trim" },
-  { src: "/projects/p06.jpg", label: "Skylight ceiling" },
-  { src: "/projects/p04.jpg", label: "Siding and brick repaint" },
-];
+
 
 /**
  * Pinned horizontal scroll: scrolling down moves the photo track sideways.

@@ -8,21 +8,28 @@ import ServiceCard from "@/components/inner/ServiceCard";
 import { Head } from "@/components/inner/Parts";
 import { guides, guideBySlug } from "@/content/guides";
 import { itemBySlug } from "@/content/catalog";
+import Extra from "@/components/cms/Extra";
+import { itemData, loadContent } from "@/lib/cms/content";
+import { withSeo } from "@/lib/cms/seo";
 
-export const dynamicParams = false;
-export const generateStaticParams = () => guides.map((g) => ({ slug: g.slug }));
+export async function generateStaticParams() {
+  await loadContent();
+  return guides.map((g) => ({ slug: g.slug }));
+}
 
 type Props = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
+  await loadContent();
   const g = guideBySlug(slug);
   if (!g) return {};
-  return { title: pageTitle(g.seoTitle), description: `${g.summary} ${g.items.length} short answers from The Number 1 Painter.`, alternates: { canonical: `/learn/${slug}` } };
+  return withSeo("guide", slug, { title: pageTitle(g.seoTitle), description: `${g.summary} ${g.items.length} short answers from The Number 1 Painter.`, alternates: { canonical: `/learn/${slug}` } });
 }
 
 export default async function GuidePage({ params }: Props) {
   const { slug } = await params;
+  await loadContent();
   const g = guideBySlug(slug);
   if (!g) notFound();
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.the1painter.com";
@@ -35,6 +42,7 @@ export default async function GuidePage({ params }: Props) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       <span aria-hidden className="scroll-progress" />
       <InnerHero
+        override={await itemData("guide", g.slug)}
         crumbs={[{ label: "Home", href: "/" }, { label: "Learning Center", href: "/learn" }, { label: g.title }]}
         eyebrow="Painting guide"
         title={g.title}
@@ -67,10 +75,11 @@ export default async function GuidePage({ params }: Props) {
         <div className="mx-auto max-w-[1500px] px-5 md:px-10">
           <Head eyebrow="Related services" title="Ready to hand it over?" dark />
           <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {g.services.slice(0, 3).map((s) => <ServiceCard key={s} item={itemBySlug(s)!} />)}
+            {g.services.map(itemBySlug).filter((s) => s !== undefined).slice(0, 3).map((s) => <ServiceCard key={s.slug} item={s} />)}
           </div>
         </div>
       </section>
+      <Extra type="guide" slug={g.slug} />
       <CtaBand />
     </>
   );

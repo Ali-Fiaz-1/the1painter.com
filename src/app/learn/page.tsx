@@ -6,17 +6,25 @@ import TrustMarquee from "@/components/home/TrustMarquee";
 import Videos from "@/components/home/Videos";
 import { Head } from "@/components/inner/Parts";
 import { guides } from "@/content/guides";
+import Extra from "@/components/cms/Extra";
+import { loadContent } from "@/lib/cms/content";
+import { pageHero, withSeo } from "@/lib/cms/seo";
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  await loadContent();
+  return withSeo("page", "learn", {
   title: "Painting Guides & Learning Center | Tulsa",
   description: "Straight answers about paint costs, peeling and fading, cabinets, decks, drywall and brick for Tulsa-area properties, plus short training videos.",
   alternates: { canonical: "/learn" },
-};
+});
+}
 
-export default function LearnPage() {
+export default async function LearnPage() {
+  const hero = await pageHero("learn");
   return (
     <>
       <InnerHero
+        override={hero}
         crumbs={[{ label: "Home", href: "/" }, { label: "Learning Center" }]}
         eyebrow="Customer learning center"
         title="Know what you are buying."
@@ -44,6 +52,7 @@ export default function LearnPage() {
         </div>
       </section>
       <Videos />
+      <Extra type="page" slug="learn" />
       <CtaBand />
     </>
   );

@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { site } from "@/content/site";
+import NotFoundBeacon from "@/components/cms/NotFoundBeacon";
+import { loadContent } from "@/lib/cms/content";
 
 export const metadata: Metadata = { title: "Page Not Found" };
 
@@ -13,9 +15,11 @@ const links = [
   { label: "Contact us", href: "/contact" },
 ];
 
-export default function NotFound() {
+export default async function NotFound() {
+  await loadContent();
   return (
     <section data-tone="ink" className="relative flex min-h-[80svh] items-center px-5 pb-20 pt-36 md:px-10">
+      {process.env.NEXT_PUBLIC_CMS && <NotFoundBeacon />}
       <div className="mx-auto w-full max-w-[900px] text-center">
         <p className="eyebrow justify-center">Error 404</p>
         <h1 className="font-display mt-5 text-[clamp(2.4rem,6vw,4.8rem)] font-semibold leading-[1.02]">That page has been painted over.</h1>

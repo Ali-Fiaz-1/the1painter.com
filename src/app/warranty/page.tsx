@@ -7,12 +7,18 @@ import TrustMarquee from "@/components/home/TrustMarquee";
 import Faqs from "@/components/inner/Faqs";
 import { Cards, Head } from "@/components/inner/Parts";
 import { site } from "@/content/site";
+import Extra from "@/components/cms/Extra";
+import { loadContent } from "@/lib/cms/content";
+import { pageHero, withSeo } from "@/lib/cms/seo";
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  await loadContent();
+  return withSeo("page", "warranty", {
   title: pageTitle("5-Year Painting & Remodeling Workmanship Warranty"),
   description: "Our painting and remodeling projects carry a 5-year workmanship warranty. See what it may cover, what it does not and how to request help.",
   alternates: { canonical: "/warranty" },
-};
+});
+}
 
 const lists = [
   { title: "Painting coverage may include", items: ["Peeling, bubbling or adhesion failure caused by improper preparation or application", "Workmanship-related blistering, cracking or flaking", "Other conditions in your written warranty, including qualifying fading or chalking beyond ordinary wear"] },
@@ -26,10 +32,12 @@ const claim = [
   { title: "We correct it", body: "If covered, we arrange the corrective work under your written warranty terms." },
 ];
 
-export default function WarrantyPage() {
+export default async function WarrantyPage() {
+  const hero = await pageHero("warranty");
   return (
     <>
       <InnerHero
+        override={hero}
         crumbs={[{ label: "Home", href: "/" }, { label: "Warranty" }]}
         eyebrow="Painting & remodeling"
         title="Five-year workmanship warranty."
@@ -65,6 +73,7 @@ export default function WarrantyPage() {
           { q: "Whom do I contact?", a: `Call ${site.phone}. You hired our company directly, so you deal with us.` },
         ]}
       />
+      <Extra type="page" slug="warranty" />
       <CtaBand />
     </>
   );

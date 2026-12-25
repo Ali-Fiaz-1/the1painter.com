@@ -64,5 +64,5 @@ export const reviews: Review[] = [
   r("robert proctor", "Service", "very nice and friendly staff! They did a professional job and will recommend this company for all your painting needs plus more! Reasonable pricing too! Thank you, KAYLA PROCTOR"),
 ];
 
-const featured = ["Krista Seffel", "Amanda Priest", "Jason dill", "Linda Garrett", "Russell Phillips", "Maria Smith", "Lisa Scavezze"];
+export const featured = ["Krista Seffel", "Amanda Priest", "Jason dill", "Linda Garrett", "Russell Phillips", "Maria Smith", "Lisa Scavezze"];
 export const featuredReviews = featured.map((n) => reviews.find((x) => x.name === n)!);

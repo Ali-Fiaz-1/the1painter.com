@@ -12,10 +12,16 @@ const heights = { main: "min-h-[90svh]", category: "min-h-[85svh]", detail: "min
  * banner: slow push-in on the image and headline words rising one by one.
  */
 export default function InnerHero({
-  crumbs, eyebrow, title, intro, image, alt, level = "detail", showCtas = true,
+  override, level = "detail", showCtas = true, ...props
 }: {
+  override?: Record<string, unknown> & { h1?: string; intro?: string; eyebrow?: string; banner?: string };
   crumbs: Crumb[]; eyebrow: string; title: string; intro: string; image?: string; alt?: string; level?: keyof typeof heights; showCtas?: boolean;
 }) {
+  const { crumbs, alt } = props;
+  const title = override?.h1 || props.title;
+  const intro = override?.intro || props.intro;
+  const eyebrow = override?.eyebrow || props.eyebrow;
+  const image = override?.banner || props.image;
   const media = Boolean(image);
   return (
     <section data-tone="ink" className={`relative flex overflow-hidden ${media ? `${heights[level]} items-end pb-10 pt-28 md:pb-14` : "pb-16 pt-40 md:pb-24 md:pt-48"}`}>

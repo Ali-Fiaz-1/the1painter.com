@@ -3,12 +3,12 @@ import { useState } from "react";
 import { ReviewCard } from "@/components/home/Reviews";
 import { reviews } from "@/content/reviews";
 
-const TOPICS = ["All", ...Array.from(new Set(reviews.map((r) => r.topic)))];
 const STEP = 18;
 
 /** Every review, filterable by topic. All are in the page source for search engines. */
 export default function ReviewWall() {
   const [topic, setTopic] = useState("All");
+  const TOPICS = ["All", ...Array.from(new Set(reviews.map((r) => r.topic)))];
   const [limit, setLimit] = useState(STEP);
   const match = reviews.filter((r) => topic === "All" || r.topic === topic);
   const visible = new Set(match.slice(0, limit).map((r) => r.name));

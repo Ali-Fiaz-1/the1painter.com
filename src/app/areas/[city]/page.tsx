@@ -12,25 +12,32 @@ import { Cards, Head } from "@/components/inner/Parts";
 import { cities, cityBySlug } from "@/content/cities";
 import { itemBySlug, topLevel, childrenOf } from "@/content/catalog";
 import { site } from "@/content/site";
+import Extra from "@/components/cms/Extra";
+import { itemData, loadContent } from "@/lib/cms/content";
+import { withSeo } from "@/lib/cms/seo";
 
-export const dynamicParams = false;
-export const generateStaticParams = () => cities.map((c) => ({ city: c.slug }));
+export async function generateStaticParams() {
+  await loadContent();
+  return cities.map((c) => ({ city: c.slug }));
+}
 
 type Props = { params: Promise<{ city: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { city } = await params;
+  await loadContent();
   const c = cityBySlug(city);
   if (!c) return {};
   const title = `House Painters & Remodeling in ${c.name}, OK`;
   const description = `Hire painters and remodelers directly in ${c.name}, OK (${c.zips?.slice(0, 3).join(", ")}). Interior, exterior, cabinets, repairs and make-ready. 5-year workmanship warranty.`;
-  return { title: pageTitle(title), description, alternates: { canonical: `/areas/${c.slug}` }, openGraph: { title, description, images: [`/areas/${c.slug}.jpg`] } };
+  return withSeo("area", city, { title: pageTitle(title), description, alternates: { canonical: `/areas/${c.slug}` }, openGraph: { title, description, images: [`/areas/${c.slug}.jpg`] } });
 }
 
 const popular = ["interior-painting", "exterior-painting", "cabinet-painting", "bathroom-remodeling", "kitchen-remodeling", "deck-staining", "drywall-repair", "popcorn-ceiling-removal"];
 
 export default async function CityPage({ params }: Props) {
   const { city } = await params;
+  await loadContent();
   const c = cityBySlug(city);
   if (!c) notFound();
   const others = cities.filter((x) => x.slug !== c.slug);
@@ -73,6 +80,7 @@ export default async function CityPage({ params }: Props) {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       <InnerHero
+        override={await itemData("area", c.slug)}
         crumbs={[{ label: "Home", href: "/" }, { label: "Service Areas", href: "/locations" }, { label: c.name }]}
         eyebrow={`${c.name}, Oklahoma`}
         title={`Painting & remodeling in ${c.name}.`}
@@ -128,7 +136,8 @@ export default async function CityPage({ params }: Props) {
           <Head eyebrow="Popular requests" title={`What ${c.name} customers can book.`} />
           <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {popular.map((slug) => {
-              const s = itemBySlug(slug)!;
+              const s = itemBySlug(slug);
+              if (!s) return null;
               return (
                 <li key={slug} data-reveal>
                   <Link href={`/services/${slug}`} className="group flex h-full flex-col rounded-3xl bg-white p-6 shadow-[0_24px_50px_-32px_rgba(27,11,58,0.55)] transition-transform duration-500 hover:-translate-y-2">
@@ -176,6 +185,7 @@ export default async function CityPage({ params }: Props) {
         </div>
       </section>
 
+      <Extra type="area" slug={c.slug} />
       <CtaBand title={`Ready to start your ${c.name} project?`} />
     </>
   );

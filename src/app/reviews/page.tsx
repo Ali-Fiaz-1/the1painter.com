@@ -7,12 +7,19 @@ import ReviewWall from "@/components/inner/ReviewWall";
 import { Cards, Head } from "@/components/inner/Parts";
 import { reviews } from "@/content/reviews";
 import { site } from "@/content/site";
+import Extra from "@/components/cms/Extra";
+import { loadContent } from "@/lib/cms/content";
+import { pageHero, withSeo } from "@/lib/cms/seo";
+import ContentSync from "@/components/cms/ContentSync";
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  await loadContent();
+  return withSeo("page", "reviews", {
   title: pageTitle("Customer Reviews | Tulsa Painters & Remodelers"),
   description: `Read ${reviews.length} Google reviews of our painting and remodeling team: preparation, communication, carpentry, brick, cabinets and exteriors.`,
   alternates: { canonical: "/reviews" },
-};
+});
+}
 
 const tips = [
   { title: "Look for your kind of job", body: "Filter by exterior, interior, brick, cabinets or repairs to read about work like yours." },
@@ -20,10 +27,12 @@ const tips = [
   { title: "Ask us anything", body: "Raise any question during your estimate. Our owners are available 24/7 for concerns." },
 ];
 
-export default function ReviewsPage() {
+export default async function ReviewsPage() {
+  const hero = await pageHero("reviews");
   return (
     <>
       <InnerHero
+        override={hero}
         crumbs={[{ label: "Home", href: "/" }, { label: "Reviews" }]}
         eyebrow="Customer feedback"
         title="What homeowners say."
@@ -39,11 +48,13 @@ export default function ReviewsPage() {
           <p data-reveal className="mt-5 max-w-2xl text-ink/70">
             These are reviews left on Google, shown as written. Many refer to our team under its earlier name, That 1 Painter.
           </p>
+          <ContentSync data={(await loadContent()) && { reviews }} />
           <ReviewWall />
           <a href={site.gmbUrl} target="_blank" rel="noopener noreferrer" className="btn btn-primary mt-12">See us on Google</a>
         </div>
       </section>
       <Cards eyebrow="Reading reviews" title="How to get the most from them." items={tips} />
+      <Extra type="page" slug="reviews" />
       <CtaBand title="Let us show you the difference." />
     </>
   );

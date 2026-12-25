@@ -8,12 +8,20 @@ import Faqs from "@/components/inner/Faqs";
 import { Cards, Head } from "@/components/inner/Parts";
 import { cities } from "@/content/cities";
 import { questions, site } from "@/content/site";
+import Extra from "@/components/cms/Extra";
+import { loadContent } from "@/lib/cms/content";
+import { pageHero, withSeo } from "@/lib/cms/seo";
+import QuoteForm from "@/components/cms/QuoteForm";
+import { quoteFormOn } from "@/lib/cms/public";
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  await loadContent();
+  return withSeo("page", "contact", {
   title: pageTitle("Contact Us & Free Estimate | Tulsa Painters"),
-  description: "Contact The Number 1 Painter & Remodeling: call 918-800-2714 or book a free estimate online. Serving Tulsa and Northeast Oklahoma.",
+    description: "Contact The Number 1 Painter & Remodeling: call " + site.phone + " or book a free estimate online. Serving Tulsa and Northeast Oklahoma.",
   alternates: { canonical: "/contact" },
-};
+});
+}
 
 const ready = [
   { title: "The property address", body: "We confirm service availability by street address, not only by mailing ZIP code." },
@@ -24,11 +32,13 @@ const ready = [
   { title: "Who decides", body: "For rentals and businesses, tell us who approves the scope and how we get access." },
 ];
 
-export default function ContactPage() {
+export default async function ContactPage() {
+  const hero = await pageHero("contact");
   const card = "group flex h-full flex-col rounded-3xl bg-white p-8 shadow-[0_30px_60px_-32px_rgba(27,11,58,0.55)] transition-transform duration-500 hover:-translate-y-2";
   return (
     <>
       <InnerHero
+        override={hero}
         crumbs={[{ label: "Home", href: "/" }, { label: "Contact" }]}
         eyebrow="Talk to us"
         title="Let’s talk about your project."
@@ -92,6 +102,8 @@ export default function ContactPage() {
       </section>
 
       <Faqs eyebrow="Questions" title="Before you book." items={[{ q: "I have a question about a past project. Who do I call?", a: `${site.owners} now operate ${site.fullName}. Call ${site.phone} with your project information and original written agreement so we can review the concern and help identify the next step.` }, ...questions]} />
+      <Extra type="page" slug="contact" />
+      {(await quoteFormOn()) && <QuoteForm />}
     </>
   );
 }

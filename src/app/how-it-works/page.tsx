@@ -6,12 +6,18 @@ import ProcessStack from "@/components/home/ProcessStack";
 import Faqs from "@/components/inner/Faqs";
 import { Cards, Split } from "@/components/inner/Parts";
 import { questions } from "@/content/site";
+import Extra from "@/components/cms/Extra";
+import { loadContent } from "@/lib/cms/content";
+import { pageHero, withSeo } from "@/lib/cms/seo";
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  await loadContent();
+  return withSeo("page", "how-it-works", {
   title: "How It Works",
   description: "What happens when you hire us: request an estimate, agree a written scope, daily project manager visits and a final walkthrough.",
   alternates: { canonical: "/how-it-works" },
-};
+});
+}
 
 const stages = [
   { title: "Before you call", body: "Note the rooms or surfaces, any damage you can see and your timing. A few photos help." },
@@ -22,10 +28,12 @@ const stages = [
   { title: "At the finish", body: "We walk through the work together, address agreed items and explain the warranty terms." },
 ];
 
-export default function HowItWorksPage() {
+export default async function HowItWorksPage() {
+  const hero = await pageHero("how-it-works");
   return (
     <>
       <InnerHero
+        override={hero}
         crumbs={[{ label: "Home", href: "/" }, { label: "How It Works" }]}
         eyebrow="From idea to finished home"
         title="Simple steps from request to result."
@@ -49,6 +57,7 @@ export default function HowItWorksPage() {
       <ProcessStack />
       <Cards tone="magenta" eyebrow="Good to know" title="What to expect at each stage." items={stages} />
       <Faqs eyebrow="Process FAQs" title="Questions about how it works." items={questions.slice(3, 9)} />
+      <Extra type="page" slug="how-it-works" />
       <CtaBand />
     </>
   );

@@ -6,12 +6,18 @@ import CtaBand from "@/components/inner/CtaBand";
 import TrustMarquee from "@/components/home/TrustMarquee";
 import { Cards, Head } from "@/components/inner/Parts";
 import { site } from "@/content/site";
+import Extra from "@/components/cms/Extra";
+import { loadContent } from "@/lib/cms/content";
+import { pageHero, withSeo } from "@/lib/cms/seo";
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  await loadContent();
+  return withSeo("page", "maid-joyful", {
   title: "Maid Joyful Cleaning | Our Sister Company",
   description: "Maid Joyful Cleaning Co. is our sister company: post-construction, move-in, move-out and turnover cleaning, with offers on qualifying projects.",
   alternates: { canonical: "/maid-joyful" },
-};
+});
+}
 
 const services = [
   { title: "Post-construction cleanup", body: "Ordinary job-related dust removed after painting or remodeling." },
@@ -22,10 +28,12 @@ const services = [
   { title: "Sister-company discounts", body: "Ask about savings when you use both companies." },
 ];
 
-export default function MaidJoyfulPage() {
+export default async function MaidJoyfulPage() {
+  const hero = await pageHero("maid-joyful");
   return (
     <>
       <InnerHero
+        override={hero}
         crumbs={[{ label: "Home", href: "/" }, { label: "Maid Joyful" }]}
         eyebrow="Our sister company"
         title="Clean homes. Joyful hearts."
@@ -56,6 +64,7 @@ export default function MaidJoyfulPage() {
         </div>
       </section>
       <Cards eyebrow="Cleaning services" title="For homes and rental properties." items={services} />
+      <Extra type="page" slug="maid-joyful" />
       <CtaBand title="Finished, and ready to enjoy." />
     </>
   );

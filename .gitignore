@@ -52,3 +52,7 @@ next-env.d.ts
 
 # Upload package for the live site (rebuilt on demand)
 /launch/
+
+# Local database and uploads for the dashboard
+/.data/
+/public/uploads/

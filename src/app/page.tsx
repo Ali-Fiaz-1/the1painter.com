@@ -14,10 +14,16 @@ import Videos from "@/components/home/Videos";
 import Areas from "@/components/home/Areas";
 import Faq from "@/components/home/Faq";
 import FinalCta from "@/components/home/FinalCta";
+import Extra from "@/components/cms/Extra";
+import { loadContent } from "@/lib/cms/content";
+import { withSeo } from "@/lib/cms/seo";
 
-export const metadata: Metadata = { alternates: { canonical: "/" } };
+export async function generateMetadata(): Promise<Metadata> {
+  return withSeo("page", "home", { alternates: { canonical: "/" } });
+}
 
-export default function Home() {
+export default async function Home() {
+  await loadContent();
   return (
     <>
       <Hero />
@@ -35,6 +41,7 @@ export default function Home() {
       <Areas />
       <Faq />
       <FinalCta />
+      <Extra type="page" slug="home" />
     </>
   );
 }

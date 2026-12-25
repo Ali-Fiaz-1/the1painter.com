@@ -10,12 +10,18 @@ import TrustMarquee from "@/components/home/TrustMarquee";
 import { cities } from "@/content/cities";
 import { topLevel, childrenOf } from "@/content/catalog";
 import { site } from "@/content/site";
+import Extra from "@/components/cms/Extra";
+import { loadContent } from "@/lib/cms/content";
+import { pageHero, withSeo } from "@/lib/cms/seo";
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  await loadContent();
+  return withSeo("page", "locations", {
   title: "Service Areas in Greater Tulsa, Oklahoma",
   description: "House painters and remodelers serving Tulsa, Broken Arrow, Bixby, Jenks, Owasso, Sapulpa, Sand Springs, Glenpool, Coweta, Wagoner, Catoosa and Claremore.",
   alternates: { canonical: "/locations" },
-};
+});
+}
 
 const conditions = [
   { title: "Strong summer sun", body: "Sun-facing walls, doors, decks and fences tend to fade and dry out first. Ask which exterior coating or stain suits those sides." },
@@ -39,10 +45,12 @@ const faqs = [
   { q: "Who will do the work at my home?", a: "Our own team. We assign a dedicated project manager and discuss pricing, scheduling and the details with you." },
 ];
 
-export default function LocationsPage() {
+export default async function LocationsPage() {
+  const hero = await pageHero("locations");
   return (
     <>
       <InnerHero
+        override={hero}
         crumbs={[{ label: "Home", href: "/" }, { label: "Service Areas" }]}
         eyebrow="Greater Tulsa communities we serve"
         title="Painters and remodelers near you."
@@ -180,6 +188,7 @@ export default function LocationsPage() {
       </section>
 
       <Faqs eyebrow="Service area FAQs" title="Questions about where we work." items={faqs} />
+      <Extra type="page" slug="locations" />
       <CtaBand />
     </>
   );

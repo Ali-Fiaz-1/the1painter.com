@@ -17,10 +17,11 @@ declare global {
  */
 export default function SmoothScroll({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
+  const admin = pathname.startsWith("/admin");
 
   useEffect(() => {
     const { gsap, ScrollTrigger } = registerGsap();
-    if (prefersReducedMotion()) return;
+    if (admin || prefersReducedMotion()) return;
 
     const lenis = new Lenis({ lerp: 0.09, smoothWheel: true, autoRaf: false });
     window.__lenis = lenis;
@@ -33,7 +34,7 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
       lenis.destroy();
       window.__lenis = undefined;
     };
-  }, []);
+  }, [admin]);
 
   // Generic reveals, rebuilt on each route change.
   useEffect(() => {

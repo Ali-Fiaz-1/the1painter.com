@@ -5,17 +5,25 @@ import CtaBand from "@/components/inner/CtaBand";
 import { CostCalculator } from "@/components/inner/Calculators";
 import { Head } from "@/components/inner/Parts";
 import { pageTitle } from "@/lib/title";
+import Extra from "@/components/cms/Extra";
+import { loadContent } from "@/lib/cms/content";
+import { pageHero, withSeo } from "@/lib/cms/seo";
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  await loadContent();
+  return withSeo("page", "cost-calculator", {
   title: pageTitle("House Painting Cost Calculator"),
   description: "Get a planning range for interior, exterior, cabinet, deck and fence painting, then request a written estimate from our Tulsa-area team.",
   alternates: { canonical: "/cost-calculator" },
-};
+});
+}
 
-export default function CostCalculatorPage() {
+export default async function CostCalculatorPage() {
+  const hero = await pageHero("cost-calculator");
   return (
     <>
       <InnerHero
+        override={hero}
         crumbs={[{ label: "Home", href: "/" }, { label: "Cost Calculator" }]}
         eyebrow="Plan your budget"
         title="Painting cost calculator."
@@ -36,6 +44,7 @@ export default function CostCalculatorPage() {
           </p>
         </div>
       </section>
+      <Extra type="page" slug="cost-calculator" />
       <CtaBand />
     </>
   );

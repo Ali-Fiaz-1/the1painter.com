@@ -5,7 +5,7 @@ import { site } from "@/content/site";
 export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.the1painter.com";
 
 /** Business and website entities, referenced by @id from page-level structured data. */
-export const businessSchema = {
+export const businessSchema = () => ({
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -14,7 +14,7 @@ export const businessSchema = {
       name: site.fullName,
       alternateName: ["The #1 Painter & Remodeling", site.name],
       url: `${siteUrl}/`,
-      telephone: "+1-918-800-2714",
+      telephone: `+1-${site.phone}`,
       slogan: site.tagline,
       description: "Locally owned residential and commercial painting and remodeling company in Greater Tulsa, with certified painters, daily quality checks and a 5-year workmanship warranty.",
       image: `${siteUrl}/img/approved-home-hero.jpg`,
@@ -26,4 +26,4 @@ export const businessSchema = {
     },
     { "@type": "WebSite", "@id": `${siteUrl}/#website`, url: `${siteUrl}/`, name: site.fullName, publisher: { "@id": `${siteUrl}/#business` }, inLanguage: "en-US" },
   ],
-};
+});

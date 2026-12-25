@@ -3,11 +3,13 @@ import { cities } from "@/content/cities";
 import { guides } from "@/content/guides";
 import { questions, site } from "@/content/site";
 import { siteUrl } from "@/lib/schema";
+import { loadContent } from "@/lib/cms/content";
 
 export const dynamic = "force-static";
 
 /** Plain-text summary of the business for AI assistants and answer engines. */
-export function GET() {
+export async function GET() {
+  await loadContent();
   const link = (path: string, name: string, note = "") => `- [${name}](${siteUrl}${path}/)${note ? `: ${note}` : ""}`;
   const text = [
     `# ${site.fullName}`,

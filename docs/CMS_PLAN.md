@@ -1,6 +1,6 @@
 # Admin dashboard (CMS) plan: The Number 1 Painter
 
-Status: proposed on 2026-12-25. Nothing has been built. Waiting for approval.
+Status: approved and built on 2026-12-26 (branch `cms`). See DASHBOARD.md and DASHBOARD_TEST_REPORT.md.
 
 ## 1. Site type
 

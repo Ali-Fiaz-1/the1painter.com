@@ -10,12 +10,18 @@ import { Cards, Head, Split } from "@/components/inner/Parts";
 import { cities } from "@/content/cities";
 import { topLevel } from "@/content/catalog";
 import { site } from "@/content/site";
+import Extra from "@/components/cms/Extra";
+import { loadContent } from "@/lib/cms/content";
+import { pageHero, withSeo } from "@/lib/cms/seo";
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  await loadContent();
+  return withSeo("page", "about-us", {
   title: pageTitle("About Us | Locally Owned Tulsa Painting Company"),
   description: `Meet ${site.owners}, owners of The Number 1 Painter & Remodeling. Certified painters, daily quality checks and owner access 24/7.`,
   alternates: { canonical: "/about-us" },
-};
+});
+}
 
 const values = [
   { title: "Direct company accountability", body: "You hire us. Responsibility for the finished work stays with us." },
@@ -26,10 +32,12 @@ const values = [
   { title: "Customer-friendly", body: "Our goal is to be the most customer-friendly painting company in Northeast Oklahoma. We want to show you, not just tell you." },
 ];
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const hero = await pageHero("about-us");
   return (
     <>
       <InnerHero
+        override={hero}
         crumbs={[{ label: "Home", href: "/" }, { label: "About" }]}
         eyebrow="Locally owned"
         title="Meet The Number 1 Painter."
@@ -84,6 +92,7 @@ export default function AboutPage() {
       </section>
 
       <Reviews />
+      <Extra type="page" slug="about-us" />
       <CtaBand title="Let us show you the difference." />
     </>
   );
