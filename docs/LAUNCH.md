@@ -1,4 +1,12 @@
 # Launch checklist: www.the1painter.com
+## Quote form
+
+The Contact page form posts to `lead.php`, so the host must run PHP (not yet confirmed for Network Solutions).
+
+1. Create `lead-config.php` in the folder **above** the public web folder: `<?php return ['to' => 'where-requests-go@example.com', 'from' => 'website@the1painter.com'];`
+2. Send one test request and check it arrives (look in spam too).
+3. Every request is also saved to `leads/leads.csv` in that same upper folder. If neither email nor the file works, the visitor is told to call.
+
 
 Upload package: `launch/the1painter-www.zip` (about 70 MB, not stored in Git). It is built to be indexed by Google, with all addresses on https://www.the1painter.com.
 

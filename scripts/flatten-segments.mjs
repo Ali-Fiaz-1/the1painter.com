@@ -25,4 +25,6 @@ const walk = (dir) => {
 };
 
 walk("out");
+// The quote form handler, for hosts that run PHP.
+copyFileSync("hosting/lead.php", "out/lead.php");
 console.log(`flattened ${count} navigation files`);

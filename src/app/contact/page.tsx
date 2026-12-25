@@ -8,6 +8,8 @@ import Faqs from "@/components/inner/Faqs";
 import { Cards, Head } from "@/components/inner/Parts";
 import { cities } from "@/content/cities";
 import { questions, site } from "@/content/site";
+import QuoteForm from "@/components/inner/QuoteForm";
+import { catalog } from "@/content/catalog";
 
 export const metadata: Metadata = {
   title: pageTitle("Contact Us & Free Estimate | Tulsa Painters"),
@@ -72,6 +74,8 @@ export default function ContactPage() {
           <BookingSteps />
         </div>
       </section>
+
+      <QuoteForm action="/lead.php" services={catalog.filter((s) => !s.parent).map((s) => s.title)} towns={cities.map((c) => c.name)} phone={site.phone} phoneHref={site.phoneHref} />
 
       <Cards eyebrow="Before you call" title="Have these ready for a faster estimate." items={ready} />
 
