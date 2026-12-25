@@ -42,7 +42,6 @@ next-env.d.ts
 
 # project
 /media-src/
-/out/
 .env*
 !.env.example
 *.tsbuildinfo

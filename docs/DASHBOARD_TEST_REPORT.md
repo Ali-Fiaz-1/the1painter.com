@@ -2,7 +2,7 @@
 
 Tested on a local production build with a private test database. **Not tested on any hosting.**
 
-## Round-trip and security tests: 81 passed, 0 failed
+## Round-trip and security tests: 83 passed, 0 failed
 
 Script: `scripts/test-cms.mjs`. Every check reads the public page or the response, not the preview.
 
@@ -66,7 +66,7 @@ Bugs the tests found, now fixed: redirects took a few seconds to apply; new gall
 
 ## Not built
 
-- Emailing quote requests (no address or mail service chosen; they are saved under Enquiries). The form is off until switched on.
+- Email alerts are built but tested only against a local mail catcher; they need the client's mail server (`SMTP_URL`, `LEAD_TO`).
 - Autosave and preview of a draft before publishing.
 - Reusable blocks, a footer menu separate from the main menu, default share image and title ending, site-wide head code.
 - Consent banner for analytics (ask the client whether it is needed).

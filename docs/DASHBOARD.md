@@ -19,7 +19,7 @@ The dashboard is at `/admin`. One account. Nothing on the public site links to i
 | SEO tools | Analytics, Search Console, robots.txt, noindex switch, quote form, backup |
 | Redirects and 404s | Old addresses, and missing pages visitors asked for |
 | Suggestions | Press "Check the site now" for a list of things to fix |
-| Enquiries | Quote form messages and calls added by hand |
+| Enquiries | Every website form message, calls added by hand, and import of the plain site's `leads.csv` |
 | Activity | Who did what and when |
 
 ## Saving
@@ -53,6 +53,7 @@ The dashboard needs a server that runs **Node 20.9 or newer** and a **MySQL or M
 | `DATABASE_URL` | `mysql://user:password@host:port/database`. Without it the site builds as before, with no dashboard |
 | `NEXT_PUBLIC_SITE_URL` | `https://www.the1painter.com` |
 | `NEXT_PUBLIC_INDEXABLE` | `true` on the live site only |
+| `SMTP_URL`, `LEAD_TO`, `LEAD_FROM` | Email alert for quote requests, for example `smtps://user:password@mail.host:465`. Without them requests only appear under Enquiries |
 | `CMS_ORIGIN` | Only if the server cannot call itself on `http://127.0.0.1:PORT` |
 
 **First install**

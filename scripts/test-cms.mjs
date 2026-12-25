@@ -296,18 +296,25 @@ check("17 warning bar and noindex", (await pub("/admin/")).includes("not to inde
 await seo({ robots: "", discourage: null, quoteForm: "on" });
 
 // Enquiries
-check("quote form appears when switched on", (await pub("/contact/")).includes("Request a quote"));
+check("quote form appears when switched on", (await pub("/contact/")).includes('id="quote"'));
 const lead = new FormData();
-for (const [k, v] of [["name", "=Test Person"], ["phone", "555"], ["message", "<img src=x onerror=alert(1)>"]]) lead.append(k, v);
+for (const [k, v] of [["name", "=Test Person"], ["phone", "555"], ["message", "<img src=x onerror=alert(1)>"], ["town", "Jenks"], ["service", "Painting"]]) lead.append(k, v);
 check("form creates an enquiry", (await req("/api/lead/", { method: "POST", body: lead })).status === 200);
 html = await pub("/admin/enquiries/");
 check("enquiry listed and escaped", html.includes("Test Person") && !html.includes("<img src=x"));
+check("enquiry keeps the service and town", html.includes("Service: Painting") && html.includes("Town: Jenks"));
 await submit("/admin/enquiries/", (f) => f.fields.status !== undefined && f.fields.notes !== undefined, { status: "contacted", notes: "called" });
 check("enquiry status changes", (await pub("/admin/enquiries/")).includes("1 contacted"));
 const csv = await (await req("/admin/export/enquiries/")).text();
 check("CSV export is formula safe", csv.includes("\"'=Test Person\""));
+const sheet = '2026-12-01T10:00:00+00:00,"Sheet Person",555-0111,,Bixby,Painting,"Line one\nLine two, with a comma"\n';
+const importIt = () => submit("/admin/enquiries/", (f) => f.inner.includes('value="import"'), { file: new File([sheet], "leads.csv"), what: "import" });
+await importIt();
+const again = await importIt();
+html = await pub("/admin/enquiries/");
+check("old form file imports once, with line breaks", html.replace(/<script[\s\S]*?<\/script>/g, "").split("Sheet Person").length === 2 && html.includes("Line two, with a comma") && again.location.includes("0%20imported"), again.location);
 await seo({ quoteForm: null });
-check("quote form hidden again", !(await pub("/contact/")).includes("Request a quote"));
+check("quote form hidden again", !(await pub("/contact/")).includes('id="quote"'));
 const backup = await (await req("/admin/export/backup/")).text();
 check("backup has content and no password", backup.includes('"items"') && !backup.includes("scrypt$"));
 

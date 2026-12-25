@@ -3,7 +3,8 @@ import { redirect } from "next/navigation";
 import type { Result } from "@/components/admin/Editor";
 import { requireForm, signIn, signOut } from "@/lib/cms/auth";
 import { runChecks } from "@/lib/cms/checks";
-import { getSetting, log, run, setSetting } from "@/lib/cms/db";
+import { parseCsv } from "@/lib/cms/csv";
+import { getSetting, log, rows, run, setSetting } from "@/lib/cms/db";
 import { addMedia, deleteMedia, replaceMedia } from "@/lib/cms/media";
 import * as store from "@/lib/cms/store";
 import { BUSINESS, HOME, MENU, kindOf, type Data } from "@/lib/cms/types";
@@ -167,7 +168,6 @@ export async function itemCommand(form: FormData) {
     redirect(list);
   }
   if (what === "revision") {
-    const { rows } = await import("@/lib/cms/db");
     const [rev] = await rows<{ data: string }>("SELECT data FROM revisions WHERE id = ? AND item_id = ?", [Number(form.get("revision")), id]);
     if (rev) await store.saveDraft(id, JSON.parse(rev.data));
     back(`${list}/${id}`, "Older version loaded as a draft. Publish to use it.");
@@ -249,6 +249,23 @@ export async function leadCommand(form: FormData) {
   if (what === "add") {
     if (!str(form, "name")) back("/admin/enquiries", undefined, "Add at least a name.");
     await run("INSERT INTO leads (name, phone, email, message, source, notes, at) VALUES (?, ?, ?, ?, ?, '', ?)", [str(form, "name").slice(0, 120), str(form, "phone").slice(0, 40), str(form, "email").slice(0, 160), str(form, "message").slice(0, 3000), str(form, "source").slice(0, 20) || "call", Date.now()]);
+  } else if (what === "import") {
+    // leads.csv written by lead.php: date, name, phone, email, town, service, message.
+    const file = form.get("file") as File | null;
+    if (!file?.size || file.size > 2 * 1024 * 1024) back("/admin/enquiries", undefined, "Choose the leads.csv file (up to 2 MB).");
+    let added = 0;
+    for (const row of parseCsv(await file!.text()).slice(0, 5000)) {
+      const [date = "", name = "", phone = "", email = "", town = "", service = "", message = ""] = row.map((v) => v.replace(/^'(?=[=+\-@])/, ""));
+      const at = Date.parse(date);
+      if (!at || !name) continue;
+      const [{ n }] = await rows<{ n: number }>("SELECT COUNT(*) AS n FROM leads WHERE at = ? AND phone = ?", [at, phone.slice(0, 40)]);
+      if (n) continue;
+      const details = [["Service", service], ["Town", town]].filter(([, v]) => v).map(([k, v]) => `${k}: ${v}\n`).join("") + message;
+      await run("INSERT INTO leads (name, phone, email, message, source, notes, at) VALUES (?, ?, ?, ?, 'form', '', ?)", [name.slice(0, 120), phone.slice(0, 40), email.slice(0, 160), details.slice(0, 3200), at]);
+      added++;
+    }
+    await log("enquiries imported", String(added));
+    back("/admin/enquiries", `${added} imported.`);
   } else if (what === "delete") await run("DELETE FROM leads WHERE id = ?", [id]);
   else await run("UPDATE leads SET status = ?, notes = ? WHERE id = ?", [str(form, "status").slice(0, 12), str(form, "notes").slice(0, 3000), id]);
   back("/admin/enquiries", "Saved.");

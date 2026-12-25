@@ -12,7 +12,7 @@ export default async function SeoPage({ searchParams }: { searchParams: Promise<
     <label className={label}>{text}<input name={name} defaultValue={s[name] ?? ""} className={input} /></label>
   );
   const tick = (name: "discourage" | "quoteForm", text: string) => (
-    <label className="flex min-h-11 items-center gap-3 text-sm font-semibold"><input type="checkbox" name={name} defaultChecked={s[name]} className="h-5 w-5" /> {text}</label>
+    <label className="flex min-h-11 items-center gap-3 text-sm font-semibold"><input type="checkbox" name={name} defaultChecked={name === "quoteForm" ? s.quoteForm !== false : s[name]} className="h-5 w-5" /> {text}</label>
   );
   return (
     <>

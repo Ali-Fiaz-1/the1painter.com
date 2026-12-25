@@ -42,5 +42,6 @@ export async function robotsRules(): Promise<{ disallow?: string[] }> {
 }
 
 export async function quoteFormOn() {
-  return Boolean((await seoSettings()).quoteForm);
+  // On unless the owner switches it off.
+  return (await seoSettings()).quoteForm !== false;
 }

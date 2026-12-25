@@ -29,6 +29,14 @@ export default async function Enquiries({ searchParams }: { searchParams: Promis
           <button name="what" value="add" className={`${button} justify-self-start`}>Add</button>
         </form>
       </details>
+      <details className={`${card} mt-3`}>
+        <summary className="font-bold">Import from the plain website&rsquo;s form</summary>
+        <form action={leadCommand} className="mt-3 grid gap-2">
+          {token}
+          <label className="text-sm">The leads.csv file from the folder above the public web folder<input type="file" name="file" accept=".csv" required className={input} /></label>
+          <button name="what" value="import" className={`${button} justify-self-start`}>Import</button>
+        </form>
+      </details>
       {all.map((l) => (
         <article key={l.id} className={`${card} mt-3`}>
           <p className="font-bold">{l.name} <span className="font-normal text-neutral-500">· {l.source} · {when(l.at)}</span></p>

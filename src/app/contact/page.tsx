@@ -11,7 +11,8 @@ import { questions, site } from "@/content/site";
 import Extra from "@/components/cms/Extra";
 import { loadContent } from "@/lib/cms/content";
 import { pageHero, withSeo } from "@/lib/cms/seo";
-import QuoteForm from "@/components/cms/QuoteForm";
+import QuoteForm from "@/components/inner/QuoteForm";
+import { catalog } from "@/content/catalog";
 import { quoteFormOn } from "@/lib/cms/public";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -83,6 +84,9 @@ export default async function ContactPage() {
         </div>
       </section>
 
+      {/* Plain hosting runs lead.php; the dashboard server takes the request itself. */}
+      {(await quoteFormOn()) && <QuoteForm action={process.env.NEXT_PUBLIC_CMS ? "/api/lead/" : "/lead.php"} services={catalog.filter((s) => !s.parent).map((s) => s.title)} towns={cities.map((c) => c.name)} phone={site.phone} phoneHref={site.phoneHref} />}
+
       <Cards eyebrow="Before you call" title="Have these ready for a faster estimate." items={ready} />
 
       <section data-tone="ink" className="section-light relative py-20 md:py-28">
@@ -103,7 +107,6 @@ export default async function ContactPage() {
 
       <Faqs eyebrow="Questions" title="Before you book." items={[{ q: "I have a question about a past project. Who do I call?", a: `${site.owners} now operate ${site.fullName}. Call ${site.phone} with your project information and original written agreement so we can review the concern and help identify the next step.` }, ...questions]} />
       <Extra type="page" slug="contact" />
-      {(await quoteFormOn()) && <QuoteForm />}
     </>
   );
 }
