@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 };
 
 const checks = [
-  { title: "Identify the surface", body: "Wood, drywall, masonry, fibre cement and previously coated surfaces each need a different approach. Condition is checked before a system is chosen." },
+  { title: "Identify the surface", body: "Wood, drywall, masonry, fiber cement and previously coated surfaces each need a different approach. Condition is checked before a system is chosen." },
   { title: "Define the preparation", body: "Cleaning, scraping, sanding, patching, caulking and priming are written down rather than hidden inside the word paint." },
   { title: "Match the coating", body: "Primer, coating and sheen are selected for where the surface is and how it is used." },
   { title: "Protect the property", body: "Floors, furniture, fixtures and landscaping are covered as appropriate and the worksite is kept organized." },

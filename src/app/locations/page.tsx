@@ -62,7 +62,7 @@ export default function LocationsPage() {
             <h2 data-reveal className="font-display mt-5 text-[clamp(2.3rem,4.8vw,4.4rem)] font-semibold leading-[1.02] text-ink">Painting and remodeling across {site.region}.</h2>
             <div className="mt-7 max-w-2xl space-y-4 text-lg leading-relaxed text-ink/70">
               <p data-reveal>{site.fullName} paints and remodels for homeowners, landlords and businesses in and around Tulsa. You hire us directly.</p>
-              <p data-reveal>Homes here differ a great deal, from older houses with wood trim and plaster to new subdivisions with drywall and fibre siding. That is why each request starts with your property: where it is, what condition it is in and what you want done.</p>
+              <p data-reveal>Homes here differ a great deal, from older houses with wood trim and plaster to new subdivisions with drywall and fiber siding. That is why each request starts with your property: where it is, what condition it is in and what you want done.</p>
               <p data-reveal>Tell us the address and the work. We confirm availability for your address and arrange your estimate.</p>
             </div>
             <div data-reveal className="mt-9 flex flex-wrap gap-4">
